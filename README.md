@@ -2,7 +2,9 @@
 
 ### Fully free phone + laptop AI assistant — Tanglish voice, theme picker, one-command control
 
-![Fully Free](https://img.shields.io/badge/Fully-Free-00E5FF) ![Phone + Laptop](https://img.shields.io/badge/Phone-%2B-Laptop-0A1128) ![Tanglish](https://img.shields.io/badge/Voice-Tanglish-purple) ![Personal Project](https://img.shields.io/badge/Personal%20Project-AI%20Assisted-gold)
+**🌐 Live website:** https://azii-jarvis.vercel.app
+
+![Fully Free](https://img.shields.io/badge/Fully-Free-00E5FF) ![Phone + Laptop](https://img.shields.io/badge/Devices-Phone%20%2B%20Laptop-0A1128) ![Tanglish](https://img.shields.io/badge/Voice-Tanglish-purple) ![Personal Project](https://img.shields.io/badge/Personal%20Project-AI%20Assisted-gold)
 
 **Azii Jarvis** is my personal Jarvis-style assistant for phone and laptop. One command in Tanglish — it opens apps, reads the screen, taps, types and scrolls, answers coding/study questions, and keeps notes. Built to run **fully free**: no paid plan, no card, paid models locked out in code.
 
