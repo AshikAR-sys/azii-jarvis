@@ -1,8 +1,8 @@
 {
-  "versionCode": 12,
-  "versionName": "2.1",
-  "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Arc.apk.b64",
-  "laptop_version": "2.0",
-  "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Arc-Laptop.zip.b64",
-  "notes": "Azii Arc rename: website, desktop v2.0, phone v2.1. Full free."
+  "versionCode": 13,
+  "versionName": "2.2",
+  "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
+  "laptop_version": "2.1",
+  "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
+  "notes": "Azii Zoha rename: website, desktop v2.1, phone v2.2. Full free."
 }
