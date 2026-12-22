@@ -525,7 +525,10 @@ if(["syncopate","michroma","cinzel","audiowide"].indexOf(f)>-1)document.document
     music:     { name:"Azii Music",   url:"https://ashik-free-music-ashik-177a.vercel.app" },
     madrasa:   { name:"Madrasa site", url:"https://noor-madrasa.vercel.app/" },
     portfolio: { name:"Portfolio",    url:"https://ashikar-sys.github.io/" },
-    github:    { name:"GitHub",       url:"https://github.com/AshikAR-sys" }
+    github:    { name:"GitHub",       url:"https://github.com/AshikAR-sys" },
+    youtube:   { name:"YouTube",      url:"https://www.youtube.com" },
+    whatsapp:  { name:"WhatsApp Web", url:"https://web.whatsapp.com" },
+    google:    { name:"Google",       url:"https://www.google.com" }
   };
   var PROVIDERS = {
     openrouter: {
@@ -1074,6 +1077,8 @@ if(["syncopate","michroma","cinzel","audiowide"].indexOf(f)>-1)document.document
   function helpReply(){
     reply(
       "Idhellam key illamaave seiven Ashik:\n" +
+      "- **YouTube open pannu** / **YouTube-la song search pannu** <song>\n" +
+      "- **WhatsApp open pannu** / **Chrome open pannu**\n" +
       "- **Azii Music open pannu**\n" +
       "- **Madrasa site open pannu**\n" +
       "- **Portfolio open pannu** / **GitHub open pannu**\n" +
@@ -1135,6 +1140,17 @@ if(["syncopate","michroma","cinzel","audiowide"].indexOf(f)>-1)document.document
     if(/\b(balance|quota|பேலன்ஸ்)\b/.test(t) || /\b(limit|remaining|requests?)\s+(evlo|evvalavu|check)\b/.test(t) || /\bevlo\s+(balance|quota|limit|remaining|requests?)\b/.test(t) || /^\s*evlo iruku\s*$/.test(text.toLowerCase())){
       checkBalance("chat"); return true;
     }
+    var ytSearch = text.match(/youtube(?:-la|\s+la)?\s+(?:song\s+)?search\s+(?:pannu\s+)?(.+)$/i)
+      || text.match(/youtube(?:-la|\s+la)?\s+(.+?)\s+search\s+pannu/i)
+      || text.match(/youtube\s+search\s+(.+)$/i);
+    if(ytSearch && ytSearch[1].trim()){
+      var q = ytSearch[1].trim().replace(/\s+(da|please)$/i,"");
+      openLink({ name:"YouTube search: " + q, url:"https://www.youtube.com/results?search_query=" + encodeURIComponent(q) });
+      return true;
+    }
+    if(/\byoutube\b/.test(t) && /\b(open|thira|podu|start)\b/.test(t)){ openLink(LINKS.youtube); return true; }
+    if(/\bwhatsapp\b/.test(t) && /\b(open|thira|web|start)\b/.test(t)){ openLink(LINKS.whatsapp); return true; }
+    if(/\b(chrome|google|browser)\b/.test(t) && /\b(open|thira|start)\b/.test(t)){ openLink(LINKS.google); return true; }
     if(/\b(azii|music|paattu|song)\b/.test(t) && /\b(open|play|podu|kelu|start)\b/.test(t) || /\bazii music\b/.test(t)){
       openLink(LINKS.music); return true;
     }

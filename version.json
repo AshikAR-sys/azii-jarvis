@@ -1,8 +1,8 @@
 {
-  "versionCode": 8,
-  "versionName": "1.7",
+  "versionCode": 9,
+  "versionName": "1.8",
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Jarvis.apk.b64",
-  "laptop_version": "1.6",
+  "laptop_version": "1.7",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Jarvis-Laptop.zip.b64",
-  "notes": "v1.7: Settings clean premium (Manrope, no overlap/clip), key nag once only, chat spacing fix. Full free."
+  "notes": "Open commands fix: YouTube/WhatsApp/Chrome/Azii Music/Madrasa/Portfolio/GitHub direct open, YouTube song search. No AI call. Full free."
 }
