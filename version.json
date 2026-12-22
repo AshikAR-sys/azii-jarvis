@@ -2,7 +2,7 @@
   "versionCode": 11,
   "versionName": "2.0",
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Jarvis.apk.b64",
-  "laptop_version": "1.8",
+  "laptop_version": "1.9",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Jarvis-Laptop.zip.b64",
-  "notes": "Cursor debug fix: any play/podu command opens YouTube, Cursor test + debug status. Full free."
+  "notes": "Desktop v1.9: UI JS fix, first-run checklist, key+cursor test, song play Jarvis cursor. Full free."
 }
