@@ -536,7 +536,7 @@ if(["syncopate","michroma","cinzel","audiowide"].indexOf(f)>-1)document.document
     },
     nvidia: {
       label:"NVIDIA",
-      endpoint:"https://integrate.api.nvidia.com/v1/chat/completions",
+      endpoint:"/api/chat",
       model:"nvidia/nemotron-3-ultra-550b-a55b",
       storeKey:"jarvis_nvidia_key"
     }
@@ -1240,18 +1240,15 @@ if(["syncopate","michroma","cinzel","audiowide"].indexOf(f)>-1)document.document
       }
       var p = PROVIDERS[usable[i]];
       bumpUsage(usable[i]);
+      var isNv = usable[i] === "nvidia";
       fetch(p.endpoint, {
         method:"POST",
-        headers:{
-          "Content-Type":"application/json",
-          "Authorization":"Bearer " + getKey(usable[i])
-        },
-        body: JSON.stringify({
-          model: p.model,
-          messages: messages,
-          max_tokens: 800,
-          temperature: 0.5
-        })
+        headers: isNv
+          ? { "Content-Type":"application/json" }
+          : { "Content-Type":"application/json", "Authorization":"Bearer " + getKey(usable[i]) },
+        body: JSON.stringify(isNv
+          ? { provider:"nvidia", key:getKey(usable[i]), model:p.model, messages:messages, max_tokens:800, temperature:0.5 }
+          : { model:p.model, messages:messages, max_tokens:800, temperature:0.5 })
       }).then(function(res){
         if(!res.ok){
           errors.push({ provider:p.label, status:res.status });
