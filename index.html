@@ -48,7 +48,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
 
   /* ---------- full-bleed cinematic hero ---------- */
   .hero{position:relative;order:2;flex:none;margin:auto auto 4px;width:min(88%,400px,36dvh);aspect-ratio:1;pointer-events:none}
-  .core-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;filter:brightness(1.08) saturate(1.12) contrast(1.03);transition:opacity .3s ease}
+  .core-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;border-radius:50%;-webkit-mask-image:radial-gradient(circle,#000 56%,rgba(0,0,0,.85) 66%,transparent 74%);mask-image:radial-gradient(circle,#000 56%,rgba(0,0,0,.85) 66%,transparent 74%);filter:brightness(1.08) saturate(1.12) contrast(1.03);transition:opacity .3s ease}
   .core-img.swap{opacity:0}
   .hero-fade{display:none}
   .hero .halo{position:absolute;left:50%;top:50%;width:104%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(var(--glow-rgb),.34),transparent 62%);animation:breathe 4.4s ease-in-out infinite}
@@ -100,7 +100,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   .state-chip[data-state="speaking"] i{background:#fff;box-shadow:0 0 11px var(--accent2)}
   .status{margin-top:11px;text-align:center;font-family:var(--font-ui);font-size:16.5px;font-weight:500;letter-spacing:.02em;color:var(--heading);text-shadow:0 2px 16px rgba(0,0,0,.85)}
   .status .sub{display:block;margin-top:3px;font-size:12.5px;font-weight:300;letter-spacing:.04em;color:var(--muted)}
-  .latest{margin-top:11px;width:100%;max-height:19dvh;overflow-y:auto;scrollbar-width:none;padding:13px 16px;border-radius:20px;background:linear-gradient(155deg,rgba(255,255,255,.09),rgba(255,255,255,.015) 45%),rgba(5,5,10,.58);border:1px solid rgba(var(--accent2-rgb),.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 18px 40px rgba(0,0,0,.55);font-size:15.5px;font-weight:400;letter-spacing:.01em;line-height:1.62;overflow-wrap:anywhere}
+  .latest{margin-top:11px;width:100%;max-height:23dvh;overflow-y:auto;scrollbar-width:thin;padding:14px 16px 20px;scroll-padding-bottom:20px;border-radius:20px;background:linear-gradient(155deg,rgba(255,255,255,.09),rgba(255,255,255,.015) 45%),rgba(5,5,10,.58);border:1px solid rgba(var(--accent2-rgb),.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 18px 40px rgba(0,0,0,.55);font-size:15.5px;font-weight:400;letter-spacing:.01em;line-height:1.62;overflow-wrap:anywhere}
   .latest::-webkit-scrollbar{display:none}
   .latest .who,.msg .who{display:block;font-family:var(--font-ui);font-size:10.5px;font-weight:500;letter-spacing:.36em;text-transform:uppercase;margin-bottom:5px;color:var(--accent2)}
   .latest p,.msg p{margin:0 0 7px}.latest p:last-child,.msg p:last-child{margin-bottom:0}
@@ -114,7 +114,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   .typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
   @keyframes blink{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
 
-  .composer{margin-top:11px;width:100%;display:flex;align-items:center;gap:6px;border:1px solid rgba(var(--accent2-rgb),.3);border-radius:999px;padding:5px 5px 5px 20px;background:rgba(8,8,14,.66);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 14px 34px rgba(0,0,0,.5)}
+  .composer{margin-top:14px;flex:none;width:100%;display:flex;align-items:center;gap:6px;border:1px solid rgba(var(--accent2-rgb),.3);border-radius:999px;padding:5px 5px 5px 20px;background:rgba(8,8,14,.66);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 14px 34px rgba(0,0,0,.5)}
   .composer:focus-within{border-color:var(--line2);box-shadow:0 0 0 3px rgba(var(--glow-rgb),.16),0 14px 34px rgba(0,0,0,.5)}
   #textInput{flex:1;min-width:0;border:0;background:transparent;resize:none;font-size:16px;font-weight:400;letter-spacing:.01em;line-height:1.45;padding:9px 0;max-height:84px;color:var(--text)}
   #textInput::placeholder{color:var(--faint);font-weight:300;letter-spacing:.07em}
@@ -218,7 +218,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   .theme-opt:active{transform:scale(.98)}
   .theme-opt[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px rgba(var(--glow-rgb),.3)}
   .theme-thumb{height:150px;border-radius:13px;overflow:hidden;flex:none;position:relative;background:#000}
-  .theme-thumb img{width:100%;height:100%;object-fit:contain;display:block;filter:brightness(1.08) saturate(1.12)}
+  .theme-thumb img{width:100%;height:100%;object-fit:contain;display:block;border-radius:50%;-webkit-mask-image:radial-gradient(circle,#000 58%,transparent 74%);mask-image:radial-gradient(circle,#000 58%,transparent 74%);filter:brightness(1.08) saturate(1.12)}
   .theme-thumb::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 62%,rgba(0,0,0,.4))}
   .theme-opt .t-name{font-family:var(--font-display);font-weight:var(--disp-weight);font-size:11px;letter-spacing:.15em;line-height:1.3;display:flex;align-items:center;gap:7px;text-transform:uppercase}
   .theme-opt .t-check{margin-left:auto;flex:none;width:22px;height:22px;border-radius:50%;display:none;place-items:center;font-size:13px;font-weight:800;background:var(--accent);color:var(--on-accent)}
@@ -274,7 +274,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     .mic-btn{width:64px;height:64px}
     .mic-label{display:none}
     .status .sub{display:none}
-    .latest{max-height:15dvh;padding:12px 15px;font-size:15px}
+    .latest{max-height:19dvh;padding:12px 15px 18px;font-size:15px}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
@@ -283,6 +283,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   }
 
   /* 3 premium styles */
+  :root[data-style="hologram"] .core-img{-webkit-mask-image:radial-gradient(circle,#000 52%,rgba(0,0,0,.7) 63%,transparent 72%);mask-image:radial-gradient(circle,#000 52%,rgba(0,0,0,.7) 63%,transparent 72%)}
   :root[data-style="hologram"] body{background-image:linear-gradient(rgba(var(--glow-rgb),.07) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--glow-rgb),.07) 1px,transparent 1px);background-size:34px 34px}
   :root[data-style="hologram"] .sheet,:root[data-style="hologram"] .bubble,:root[data-style="hologram"] .composer{border-radius:10px;box-shadow:0 0 0 1px var(--line),0 0 28px rgba(var(--glow-rgb),.22) inset}
   :root[data-style="liquid"] .sheet,:root[data-style="liquid"] .bubble,:root[data-style="liquid"] .composer{border-radius:30px;backdrop-filter:blur(22px) saturate(1.5);background:linear-gradient(145deg,rgba(var(--glow-rgb),.20),rgba(0,0,0,.45) 55%,rgba(var(--accent2-rgb),.14))}
@@ -291,7 +292,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   @media(min-width:560px){.style-grid{grid-template-columns:repeat(3,1fr)}}
   .style-opt{text-align:left;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;font-family:var(--font-body)}
   .style-opt[aria-pressed="true"]{border-color:var(--line2);box-shadow:0 0 18px rgba(var(--glow-rgb),.35)}
-  .style-opt .t-name{display:block;font-weight:700}.style-opt .t-desc{display:block;color:var(--muted);font-size:.85em;margin-top:4px}
+  .style-opt .t-name{display:flex;align-items:center;gap:7px;font-weight:700}.style-opt .t-check{margin-left:auto;width:22px;height:22px;border-radius:50%;display:none;place-items:center;font-size:13px;font-weight:800;background:var(--accent);color:var(--on-accent)}.style-opt[aria-pressed="true"] .t-check{display:grid}.style-opt .t-desc{display:block;color:var(--muted);font-size:.85em;margin-top:4px}
 </style>
 </head>
 <body>
@@ -496,9 +497,9 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   </div>
   <h3>Look / Style</h3>
   <div class="style-grid" role="group" aria-label="Style options">
-    <button class="style-opt" type="button" data-style-option="cinematic" aria-pressed="true"><span class="t-name">Cinematic Core ✓</span><span class="t-desc">Periya glowing emblem, movie look.</span></button>
-    <button class="style-opt" type="button" data-style-option="hologram" aria-pressed="false"><span class="t-name">Hologram HUD</span><span class="t-desc">HUD grid + scan glow panels.</span></button>
-    <button class="style-opt" type="button" data-style-option="liquid" aria-pressed="false"><span class="t-name">Liquid Glass Armor</span><span class="t-desc">Liquid glass, soft premium shine.</span></button>
+    <button class="style-opt" type="button" data-style-option="cinematic" aria-pressed="true"><span class="t-name">Cinematic Core <span class="t-check" aria-hidden="true">✓</span></span><span class="t-desc">Periya glowing emblem, movie look.</span></button>
+    <button class="style-opt" type="button" data-style-option="hologram" aria-pressed="false"><span class="t-name">Hologram HUD <span class="t-check" aria-hidden="true">✓</span></span><span class="t-desc">HUD grid + scan glow panels.</span></button>
+    <button class="style-opt" type="button" data-style-option="liquid" aria-pressed="false"><span class="t-name">Liquid Glass Armor <span class="t-check" aria-hidden="true">✓</span></span><span class="t-desc">Liquid glass, soft premium shine.</span></button>
   </div>
   <h3>Font</h3>
   <div class="font-grid" role="group" aria-label="Font options">
