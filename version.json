@@ -1,8 +1,8 @@
 {
-  "versionCode": 11,
-  "versionName": "2.0",
-  "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Jarvis.apk.b64",
-  "laptop_version": "1.9",
-  "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Jarvis-Laptop.zip.b64",
-  "notes": "Desktop v1.9: UI JS fix, first-run checklist, key+cursor test, song play Jarvis cursor. Full free."
+  "versionCode": 12,
+  "versionName": "2.1",
+  "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Arc.apk.b64",
+  "laptop_version": "2.0",
+  "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Arc-Laptop.zip.b64",
+  "notes": "Azii Arc rename: website, desktop v2.0, phone v2.1. Full free."
 }
