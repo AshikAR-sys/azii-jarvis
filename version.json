@@ -1,8 +1,8 @@
 {
-  "versionCode": 10,
-  "versionName": "1.9",
+  "versionCode": 11,
+  "versionName": "2.0",
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Jarvis.apk.b64",
   "laptop_version": "1.8",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Jarvis-Laptop.zip.b64",
-  "notes": "Jarvis cursor + YouTube song play: separate glowing cursor moves and clicks first video. Full free."
+  "notes": "Cursor debug fix: any play/podu command opens YouTube, Cursor test + debug status. Full free."
 }
