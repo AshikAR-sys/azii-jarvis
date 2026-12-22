@@ -1,8 +1,8 @@
 {
-  "versionCode": 9,
-  "versionName": "1.8",
+  "versionCode": 10,
+  "versionName": "1.9",
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Jarvis.apk.b64",
-  "laptop_version": "1.7",
+  "laptop_version": "1.8",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Jarvis-Laptop.zip.b64",
-  "notes": "Open commands fix: YouTube/WhatsApp/Chrome/Azii Music/Madrasa/Portfolio/GitHub direct open, YouTube song search. No AI call. Full free."
+  "notes": "Jarvis cursor + YouTube song play: separate glowing cursor moves and clicks first video. Full free."
 }

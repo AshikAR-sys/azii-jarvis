@@ -1077,7 +1077,7 @@ if(["syncopate","michroma","cinzel","audiowide"].indexOf(f)>-1)document.document
   function helpReply(){
     reply(
       "Idhellam key illamaave seiven Ashik:\n" +
-      "- **YouTube open pannu** / **YouTube-la song search pannu** <song>\n" +
+      "- **YouTube open pannu** / **YouTube-la <song> play pannu**\n" +
       "- **WhatsApp open pannu** / **Chrome open pannu**\n" +
       "- **Azii Music open pannu**\n" +
       "- **Madrasa site open pannu**\n" +
@@ -1102,6 +1102,13 @@ if(["syncopate","michroma","cinzel","audiowide"].indexOf(f)>-1)document.document
     reply("Un notes Ashik:\n" + list + "\nDelete panna Notes panel-la Delete tap pannu, illa **note delete 1** nu sollu.");
   }
 
+  function showJarvisCursor(){
+    var c = document.createElement("div"); c.textContent = "\u27A4";
+    c.style.cssText = "position:fixed;left:50%;top:60%;z-index:9999;width:64px;height:64px;margin:-32px;border:3px solid #00e5ff;border-radius:50%;background:rgba(0,229,255,.18);color:#00e5ff;font-size:30px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 28px #00e5ff;pointer-events:none;transition:all .6s ease-in-out";
+    document.body.appendChild(c);
+    requestAnimationFrame(function(){ c.style.left = "50%"; c.style.top = "32%"; c.style.transform = "scale(1.15)"; });
+    setTimeout(function(){ c.remove(); }, 1500);
+  }
   // returns true if handled as a quick command
   function runCommand(raw){
     var text = String(raw || "").trim();
@@ -1139,6 +1146,16 @@ if(["syncopate","michroma","cinzel","audiowide"].indexOf(f)>-1)document.document
     }
     if(/\b(balance|quota|பேலன்ஸ்)\b/.test(t) || /\b(limit|remaining|requests?)\s+(evlo|evvalavu|check)\b/.test(t) || /\bevlo\s+(balance|quota|limit|remaining|requests?)\b/.test(t) || /^\s*evlo iruku\s*$/.test(text.toLowerCase())){
       checkBalance("chat"); return true;
+    }
+    var ytPlay = /\byoutube\b/.test(t) && /\b(play|podu|podunga)\b/.test(t);
+    if(ytPlay){
+      var pq = text.replace(/youtube(-la|\s+la)?/i," ").replace(/\b(song|play|pannu|podu|podunga|search|da|please)\b/gi," ").replace(/\s+/g," ").trim();
+      if(pq){
+        showJarvisCursor();
+        setTimeout(function(){ openLink({ name:"YouTube: " + pq, url:"https://www.youtube.com/results?search_query=" + encodeURIComponent(pq) }); }, 650);
+        reply("YouTube-la **" + pq + "** search open panren Ashik. Website-la browser security YouTube ulla click panna vidaadhu, first video nee tap pannu — phone/laptop app-la Jarvis cursor-eh click panni play pannum.");
+        return true;
+      }
     }
     var ytSearch = text.match(/youtube(?:-la|\s+la)?\s+(?:song\s+)?search\s+(?:pannu\s+)?(.+)$/i)
       || text.match(/youtube(?:-la|\s+la)?\s+(.+?)\s+search\s+pannu/i)
