@@ -1,8 +1,8 @@
 {
-  "versionCode": 13,
-  "versionName": "2.2",
+  "versionCode": 14,
+  "versionName": "2.3",
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_version": "2.1",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "notes": "Azii Zoha rename: website, desktop v2.1, phone v2.2. Full free."
+  "notes": "Azii Zoha v2.3 Skydive phone: floating Z tap-talk, cursor-first tap, WhatsApp last chats, Chrome search, WiFi settings, swipe/tap/type local, first-run checklist. Full free."
 }
