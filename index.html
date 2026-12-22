@@ -157,6 +157,16 @@ if(["syncopate","michroma","cinzel","audiowide"].indexOf(f)>-1)document.document
   .field .saved.show{display:block}
   .warn-box{margin-top:18px;border:1px solid rgba(251,191,36,.45);background:rgba(251,191,36,.08);border-radius:15px;padding:13px 15px;font-size:14.5px;font-weight:400;line-height:1.65;color:var(--warn-text)}
   .warn-box b{color:var(--heading)}
+  .balance-box{margin-top:14px;border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:15px}
+  .balance-box .hint{margin-top:0}
+  .balance-btn{width:100%;margin-top:13px}
+  .balance-btn:disabled{opacity:.55;cursor:default}
+  .balance-result{margin-top:13px;font-size:15px;font-weight:400;line-height:1.65;overflow-wrap:anywhere}
+  .balance-result:empty{display:none}
+  .balance-result p{margin:0 0 7px}.balance-result p:last-child{margin-bottom:0}
+  .balance-result ul{margin:4px 0 7px;padding-left:19px}.balance-result li{margin:3px 0}
+  .balance-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+  .balance-links .open-link{margin-top:8px;min-height:44px}
   .sheet-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;position:sticky;bottom:0;z-index:2;padding:12px 0 4px;background:linear-gradient(180deg,transparent,var(--sheet-b) 34%)}
   .btn-primary{flex:1;min-height:52px;border:0;border-radius:999px;padding:12px 18px;background:linear-gradient(145deg,var(--accent2),var(--accent) 60%,var(--accent-deep));color:var(--on-accent);font-family:var(--font-ui);font-weight:600;letter-spacing:.02em;font-size:16px;box-shadow:0 8px 22px rgba(var(--glow-rgb),.4),inset 0 1px 0 rgba(255,255,255,.5)}
   .btn-ghost{min-height:52px;border-radius:999px;padding:12px 18px;background:transparent;border:1px solid rgba(251,113,133,.45);color:var(--danger-text);font-family:var(--font-ui);font-weight:500;font-size:15px}
@@ -358,6 +368,7 @@ if(["syncopate","michroma","cinzel","audiowide"].indexOf(f)>-1)document.document
     <button class="chip" type="button" data-cmd="Madrasa site open pannu"><b>Madrasa</b> site open pannu<span class="arr" aria-hidden="true">›</span></button>
     <button class="chip" type="button" data-cmd="Portfolio open pannu"><b>Portfolio</b> open pannu<span class="arr" aria-hidden="true">›</span></button>
     <button class="chip" type="button" data-cmd="GitHub open pannu"><b>GitHub</b> open pannu<span class="arr" aria-hidden="true">›</span></button>
+    <button class="chip" type="button" data-cmd="Balance evlo iruku"><b>Balance</b> evlo iruku<span class="arr" aria-hidden="true">›</span></button>
     <button class="chip" type="button" data-cmd="Time enna">Time enna<span class="arr" aria-hidden="true">›</span></button>
     <button class="chip" type="button" data-cmd="En notes kaattu">En notes kaattu<span class="arr" aria-hidden="true">›</span></button>
     <button class="chip" type="button" data-cmd="Help">Help<span class="arr" aria-hidden="true">›</span></button>
@@ -412,6 +423,16 @@ if(["syncopate","michroma","cinzel","audiowide"].indexOf(f)>-1)document.document
     </select>
   </div>
   <p class="hint">Phone browser-la <b style="color:var(--cyan2)">OpenRouter free key dhaan reliable</b> — Auto mode-la NVIDIA first try pannum; NVIDIA browser-la block aana OpenRouter backup-ku automatic-a maaridum. Rendumey free model dhaan: Nemotron 3 Ultra.</p>
+  <h3>Free Balance / Quota</h3>
+  <div class="balance-box">
+    <p class="hint">Phone-laye <b style="color:var(--cyan2)">“balance evlo iruku”</b> nu kettaalum, indha button tap pannalum check pannalam. OpenRouter remaining exact-a kaatren; NVIDIA daily balance API-la kaatadhu, so indha browser-la innaiki anupina count mattum kaatren. Key-a kaata maaten.</p>
+    <button class="btn-primary balance-btn" id="balanceBtn" type="button">Balance check pannu</button>
+    <div class="balance-result" id="balanceResult" role="status" aria-live="polite"></div>
+    <div class="balance-links">
+      <a class="open-link" href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer">OpenRouter free key ↗</a>
+      <a class="open-link" href="https://build.nvidia.com" target="_blank" rel="noopener noreferrer">NVIDIA free key ↗</a>
+    </div>
+  </div>
   <div class="warn-box"><b>Mukkiyam Ashik:</b> key-a chat-layum screenshot-layum share pannaadha — inga mattum dhaan paste pannanum. Madrasa PIN, phone number maathiri private details AI-ku poda koodadhu.</div>
   <div class="sheet-actions">
     <button class="btn-primary" id="saveKeysBtn" type="button">Save pannu</button>
@@ -533,7 +554,8 @@ if(["syncopate","michroma","cinzel","audiowide"].indexOf(f)>-1)document.document
     notes:"jarvis_notes",
     provider:"jarvis_provider",
     voice:"jarvis_voice_reply",
-    lang:"jarvis_lang"
+    lang:"jarvis_lang",
+    usage:"jarvis_daily_usage"
   };
 
   /* ---------- dom ---------- */
@@ -545,7 +567,8 @@ if(["syncopate","michroma","cinzel","audiowide"].indexOf(f)>-1)document.document
       scrim=$("scrim"), settingsSheet=$("settingsSheet"), notesSheet=$("notesSheet"), themeSheet=$("themeSheet"),
       menuSheet=$("menuSheet"), historySheet=$("historySheet"), latestBubble=$("latestBubble"),
       orKeyInput=$("orKey"), nvKeyInput=$("nvKey"), providerSelect=$("providerSelect"),
-      settingsMsg=$("settingsMsg"), notesList=$("notesList"), keyDot=$("keyDot");
+      settingsMsg=$("settingsMsg"), notesList=$("notesList"), keyDot=$("keyDot"),
+      balanceBtn=$("balanceBtn"), balanceResult=$("balanceResult");
 
   /* ---------- state ---------- */
   var voiceOn = true;
@@ -899,6 +922,138 @@ if(["syncopate","michroma","cinzel","audiowide"].indexOf(f)>-1)document.document
     try{ localStorage.setItem(LS.provider, providerSelect.value); }catch(e){}
   });
 
+  /* ---------- free balance / quota check (local command, no AI) ---------- */
+  function todayKeyIST(){
+    try{
+      return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+    }catch(e){ return new Date().toISOString().slice(0,10); }
+  }
+  function loadUsage(){
+    var today = todayKeyIST();
+    try{
+      var raw = localStorage.getItem(LS.usage);
+      var u = raw ? JSON.parse(raw) : null;
+      if(u && u.date === today){
+        return { date:today, nvidia:Math.max(0, parseInt(u.nvidia,10) || 0), openrouter:Math.max(0, parseInt(u.openrouter,10) || 0) };
+      }
+    }catch(e){}
+    return { date:today, nvidia:0, openrouter:0 };
+  }
+  function bumpUsage(provider){
+    var u = loadUsage();
+    if(provider === "nvidia" || provider === "openrouter") u[provider] += 1;
+    try{ localStorage.setItem(LS.usage, JSON.stringify(u)); }catch(e){}
+    return u;
+  }
+  function numOrNull(v){
+    if(v === null || v === undefined || v === "") return null;
+    var n = Number(v);
+    return isFinite(n) ? n : null;
+  }
+  function parseOpenRouterBalance(data){
+    var d = (data && data.data) ? data.data : (data || {});
+    var f = d.free_model_daily_requests;
+    if(f === undefined) f = d.freeModelDailyRequests;
+    if(f === undefined) f = d.daily_free_requests;
+    var used = null, limit = null, remaining = null;
+    if(f && typeof f === "object"){
+      used = numOrNull(f.used !== undefined ? f.used : (f.usage !== undefined ? f.usage : f.requests_used));
+      limit = numOrNull(f.limit !== undefined ? f.limit : (f.daily_limit !== undefined ? f.daily_limit : f.max));
+      remaining = numOrNull(f.remaining !== undefined ? f.remaining : (f.limit_remaining !== undefined ? f.limit_remaining : f.requests_remaining));
+    }else if(f !== undefined && f !== null){
+      used = numOrNull(f);
+    }
+    if(limit === null) limit = numOrNull(d.free_model_daily_limit);
+    if(remaining === null) remaining = numOrNull(d.free_model_daily_remaining);
+    if(used !== null && remaining !== null && limit === null) limit = used + remaining;
+    if(limit === null && (used !== null || remaining !== null)) limit = 50;
+    if(remaining === null && used !== null && limit !== null) remaining = Math.max(0, limit - used);
+    if(used === null && remaining !== null && limit !== null) used = Math.max(0, limit - remaining);
+    return { used:used, limit:limit, remaining:remaining };
+  }
+  var checkingBalance = false;
+  function checkBalance(target){
+    if(checkingBalance) return;
+    var orK = getKey("openrouter"), nvK = getKey("nvidia");
+    var usage = loadUsage();
+    function deliver(text, shortSpeak){
+      if(target === "settings"){
+        balanceResult.innerHTML = fmt(text);
+      }else{
+        addMsg("jarvis", text, (!orK && !nvK) ? { action:{ label:"Settings open pannu", fn:function(){ refreshKeyUI(); openSheet(settingsSheet); } } } : null);
+        if(shortSpeak) speak(shortSpeak);
+        if(!busy && !listening) idleStatus();
+      }
+    }
+    if(!orK && !nvK){
+      deliver(
+        "Balance check panna free key venum Ashik — Settings-la innum key podala.\n" +
+        "- **OpenRouter:** key potta innaiki **50/day** free limit-la evlo remaining nu exact-a kaatren. UTC midnight-ku reset aagum (India time kaalaila 5:30).\n" +
+        "- **NVIDIA:** **40 requests/minute** free; daily balance NVIDIA API-la kaatadhu, indha browser-la innaiki anupina count mattum kaatren.\n" +
+        "Key-a Settings-la mattum podu, chat-la anupaadha. Kaasu/card edhuvum venaam, full free dhaan.",
+        "Ashik, balance check panna Settings-la free key podanum."
+      );
+      return;
+    }
+    checkingBalance = true;
+    if(target === "settings"){
+      balanceBtn.disabled = true;
+      balanceBtn.textContent = "Check panren Ashik…";
+      balanceResult.innerHTML = fmt("Check panren Ashik, oru second…");
+    }else{
+      setState("thinking", "Balance check panren Ashik…", "Free quota mattum dhaan, kaasu cut aagadhu");
+    }
+    function finish(orInfo){
+      checkingBalance = false;
+      if(target === "settings"){
+        balanceBtn.disabled = false;
+        balanceBtn.textContent = "Balance check pannu";
+      }
+      usage = loadUsage();
+      var lines = ["**Free balance check** Ashik — kaasu edhuvum cut aagadhu, free quota mattum dhaan."];
+      var shortSpeak = "Ashik, balance check mudinjiduchu.";
+      if(!orK){
+        lines.push("- **OpenRouter:** key podala, so exact remaining check panna mudiyaadhu. Free limit **50/day**, UTC midnight reset aagum (India time kaalaila 5:30).");
+      }else if(orInfo && orInfo.errorStatus === 401 || orInfo && orInfo.errorStatus === 403){
+        lines.push("- **OpenRouter:** key work aagala (" + orInfo.errorStatus + ") Ashik — Settings-la full key correct-a potrukiya-nu check pannu. Key-a chat-la anupaadha.");
+        shortSpeak = "Ashik, OpenRouter key work aagala. Settings-la check pannu.";
+      }else if(orInfo && orInfo.errorStatus === 429){
+        lines.push("- **OpenRouter:** free limit mudinjiduchu maathiri iruku (429). UTC midnight-ku reset aagum (India time kaalaila 5:30), apram marupadiyum check pannalam. Kaasu cut aagadhu.");
+        shortSpeak = "Ashik, OpenRouter free limit mudinjiduchu. Reset aanadhum marupadiyum varum.";
+      }else if(orInfo && orInfo.errorStatus){
+        lines.push("- **OpenRouter:** ippo check panna mudiyala Ashik — internet illaama irukalam, illa browser block pannirukalam. Konjam wait panni marupadiyum **balance evlo iruku** nu kelu.");
+        shortSpeak = "Ashik, OpenRouter balance ippo check panna mudiyala. Konjam wait panni marupadiyum kelu.";
+      }else if(orInfo && orInfo.remaining !== null){
+        lines.push("- **OpenRouter (backup):** innaiki **" + orInfo.used + " / " + orInfo.limit + "** use aayiruku, **" + orInfo.remaining + " remaining** iruku. **" + orInfo.limit + "/day** free limit, UTC midnight-ku reset aagum (India time kaalaila 5:30).");
+        shortSpeak = "Ashik, OpenRouter-la innaiki " + orInfo.remaining + " free request remaining iruku.";
+      }else{
+        lines.push("- **OpenRouter (backup):** key valid dhaan, aana exact remaining API kaatala. Free limit **50/day**, UTC midnight reset aagum (India time kaalaila 5:30). Indha browser-la innaiki **" + usage.openrouter + "** request anupirukken.");
+      }
+      if(nvK){
+        lines.push("- **NVIDIA (main):** indha phone/browser-la innaiki **" + usage.nvidia + "** request anupirukken. **40 requests/minute** free; daily balance NVIDIA API-la kaatadhu. Limit mudinja 429 varum, avlodhaan — kaasu cut aagadhu.");
+        if(!orK) shortSpeak = "Ashik, NVIDIA-la indha browser-la innaiki " + usage.nvidia + " request anupirukken. Daily balance NVIDIA kaatadhu.";
+      }else{
+        lines.push("- **NVIDIA:** key podala. Potta **40 requests/minute** free, aana daily balance API-la kaatadhu — indha browser-la anupina count mattum dhaan kaatren.");
+      }
+      lines.push("Indha count indha phone/browser-oda mattum dhaan Ashik; vera device-la use pannadhu idhula seradhu.");
+      deliver(lines.join("\n"), shortSpeak);
+    }
+    if(!orK){ finish(null); return; }
+    fetch("https://openrouter.ai/api/v1/key", {
+      method:"GET",
+      headers:{ "Authorization":"Bearer " + orK }
+    }).then(function(res){
+      if(!res.ok){ finish({ errorStatus:res.status }); return null; }
+      return res.json();
+    }).then(function(data){
+      if(!data) return;
+      finish(parseOpenRouterBalance(data));
+    }).catch(function(){
+      finish({ errorStatus:-1 });
+    });
+  }
+  balanceBtn.addEventListener("click", function(){ checkBalance("settings"); });
+
   /* ---------- quick commands ---------- */
   function openLink(link){
     var win = null;
@@ -922,6 +1077,7 @@ if(["syncopate","michroma","cinzel","audiowide"].indexOf(f)>-1)document.document
       "- **Azii Music open pannu**\n" +
       "- **Madrasa site open pannu**\n" +
       "- **Portfolio open pannu** / **GitHub open pannu**\n" +
+      "- **Balance evlo iruku** / **Quota check** — free remaining evlo nu kaatren\n" +
       "- **Time enna** / **Innaiki date enna**\n" +
       "- **Note add pannu** <un note> — e.g. note add pannu Python practice\n" +
       "- **En notes kaattu** — save panna notes paakalam\n" +
@@ -975,6 +1131,9 @@ if(["syncopate","michroma","cinzel","audiowide"].indexOf(f)>-1)document.document
     }
     if(/\b(en notes|notes kaattu|notes show|notes list|notes paakanum|note kaattu)\b/.test(t) || /^\s*notes?\s*$/.test(text.toLowerCase())){
       notesReply(); return true;
+    }
+    if(/\b(balance|quota|பேலன்ஸ்)\b/.test(t) || /\b(limit|remaining|requests?)\s+(evlo|evvalavu|check)\b/.test(t) || /\bevlo\s+(balance|quota|limit|remaining|requests?)\b/.test(t) || /^\s*evlo iruku\s*$/.test(text.toLowerCase())){
+      checkBalance("chat"); return true;
     }
     if(/\b(azii|music|paattu|song)\b/.test(t) && /\b(open|play|podu|kelu|start)\b/.test(t) || /\bazii music\b/.test(t)){
       openLink(LINKS.music); return true;
@@ -1080,6 +1239,7 @@ if(["syncopate","michroma","cinzel","audiowide"].indexOf(f)>-1)document.document
         return;
       }
       var p = PROVIDERS[usable[i]];
+      bumpUsage(usable[i]);
       fetch(p.endpoint, {
         method:"POST",
         headers:{
