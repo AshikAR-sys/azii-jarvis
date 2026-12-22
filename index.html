@@ -4,7 +4,18 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" id="colorSchemeMeta" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+<meta name="azii-version" content="zoha2" />
 <meta name="theme-color" content="#000000" />
+<script>
+(function(){try{
+if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}
+if(window.caches&&caches.keys){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha2"){q.set("v","zoha2");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+}catch(e){}})();
+</script>
 <script>
 (function(){try{
 var t=localStorage.getItem("jarvis_theme");
@@ -207,7 +218,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   .chat{display:flex;flex-direction:column;gap:10px;padding:16px 0 4px;max-height:66dvh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(var(--accent2-rgb),.35) transparent}
   .msg{max-width:88%;padding:12px 16px;border-radius:18px;font-size:15.5px;font-weight:400;letter-spacing:.01em;line-height:1.62;overflow-wrap:anywhere;animation:msg-in .28s ease both}
   @keyframes msg-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-  .msg.jarvis{align-self:flex-start;border:1px solid var(--line);border-bottom-left-radius:6px;background:linear-gradient(155deg,rgba(255,255,255,.09),rgba(255,255,255,.015) 45%),var(--panel)}
+  .msg.zoha{align-self:flex-start;border:1px solid var(--line);border-bottom-left-radius:6px;background:linear-gradient(155deg,rgba(255,255,255,.09),rgba(255,255,255,.015) 45%),var(--panel)}
   .msg.user{align-self:flex-end;background:var(--user-bg);color:var(--user-text);border:1px solid rgba(var(--accent2-rgb),.4);border-bottom-right-radius:6px}
   .msg.user .who{color:var(--user-who);text-align:right}
 
@@ -643,7 +654,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   function addMsg(who, text, opts){
     opts = opts || {};
     var div = document.createElement("div");
-    div.className = "msg " + (who === "user" ? "user" : "jarvis");
+    div.className = "msg " + (who === "user" ? "user" : "zoha");
     var inner = '<span class="who">' + (who === "user" ? "Ashik" : "Azii Zoha") + "</span>" + fmt(text);
     if(opts.link){
       inner += '<br><a class="open-link" href="' + esc(opts.link.url) + '" target="_blank" rel="noopener noreferrer">' +
@@ -713,7 +724,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     if("speechSynthesis" in window) window.speechSynthesis.cancel();
   }
   function reply(text, opts){
-    addMsg("jarvis", text, opts);
+    addMsg("zoha", text, opts);
     if(!opts || opts.speak !== false) speak(text);
     if(!busy && !listening && !("speechSynthesis" in window && window.speechSynthesis.speaking)) idleStatus();
   }
@@ -755,7 +766,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
         arr.splice(i, 1);
         saveNotes(arr);
         renderNotes();
-        addMsg("jarvis", "Note delete panniten Ashik. Ippo **" + arr.length + "** note" + (arr.length === 1 ? "" : "s") + " iruku.");
+        addMsg("zoha", "Note delete panniten Ashik. Ippo **" + arr.length + "** note" + (arr.length === 1 ? "" : "s") + " iruku.");
       });
       item.appendChild(del);
       notesList.appendChild(item);
@@ -947,7 +958,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     if(orK && orK.indexOf("sk-or-") !== 0) warn += " OpenRouter key `sk-or-` la start aaganum, oru vaati check pannu.";
     if(nvK && nvK.indexOf("nvapi-") !== 0) warn += " NVIDIA key `nvapi-` la start aaganum, oru vaati check pannu.";
     showSettingsMsg("Save aayiduchu Ashik. Key indha browser-la mattum dhaan iruku." + warn, !warn);
-    addMsg("jarvis", "Settings save panniten Ashik. Ippo coding/study kelvi kelu, naan answer panren.");
+    addMsg("zoha", "Settings save panniten Ashik. Ippo coding/study kelvi kelu, naan answer panren.");
   });
   $("clearKeysBtn").addEventListener("click", function(){
     try{
@@ -1020,7 +1031,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       if(target === "settings"){
         balanceResult.innerHTML = fmt(text);
       }else{
-        addMsg("jarvis", text, (!orK && !nvK) ? { action:{ label:"Settings open pannu", fn:function(){ refreshKeyUI(); openSheet(settingsSheet); } } } : null);
+        addMsg("zoha", text, (!orK && !nvK) ? { action:{ label:"Settings open pannu", fn:function(){ refreshKeyUI(); openSheet(settingsSheet); } } } : null);
         if(shortSpeak) speak(shortSpeak);
         if(!busy && !listening) idleStatus();
       }
@@ -1097,11 +1108,13 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   /* ---------- quick commands ---------- */
   function openLink(link){
     var win = null;
-    try{ win = window.open(link.url, "_blank", "noopener,noreferrer"); }catch(e){}
+    try{ win = window.open(link.url, "_blank"); }catch(e){}
     if(win){
-      reply("Seri Ashik, **" + link.name + "** open panniten. Open aagala-na keezha iruka link-a tap pannu.", { link:link });
+      try{ win.opener = null; }catch(e){}
+      reply("Seri Ashik, **" + link.name + "** open panniten.", { link:link });
     }else{
-      reply("Ashik, browser popup-a block panniduchu. Keezha iruka link-a tap pannu, **" + link.name + "** open aagum.", { link:link });
+      reply("Seri Ashik, **" + link.name + "** open panren.", { link:link, speak:false });
+      window.location.href = link.url;
     }
   }
   function timeReply(wantDate){
@@ -1139,7 +1152,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     reply("Un notes Ashik:\n" + list + "\nDelete panna Notes panel-la Delete tap pannu, illa **note delete 1** nu sollu.");
   }
 
-  function showJarvisCursor(){
+  function showZohaCursor(){
     var c = document.createElement("div"); c.textContent = "\u27A4";
     c.style.cssText = "position:fixed;left:50%;top:60%;z-index:9999;width:64px;height:64px;margin:-32px;border:3px solid #00e5ff;border-radius:50%;background:rgba(0,229,255,.18);color:#00e5ff;font-size:30px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 28px #00e5ff;pointer-events:none;transition:all .6s ease-in-out";
     document.body.appendChild(c);
@@ -1188,8 +1201,8 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     if(ytPlay){
       var pq = text.replace(/youtube(-la|\s+la)?/i," ").replace(/\b(song|play|pannu|podu|podunga|search|da|please)\b/gi," ").replace(/\s+/g," ").trim();
       if(pq){
-        showJarvisCursor();
-        setTimeout(function(){ openLink({ name:"YouTube: " + pq, url:"https://www.youtube.com/results?search_query=" + encodeURIComponent(pq) }); }, 650);
+        showZohaCursor();
+        openLink({ name:"YouTube: " + pq, url:"https://www.youtube.com/results?search_query=" + encodeURIComponent(pq) });
         reply("YouTube-la **" + pq + "** search open panren Ashik. Website-la browser security YouTube ulla click panna vidaadhu, first video nee tap pannu — phone/laptop app-la Azii Zoha cursor-eh click panni play pannum.");
         return true;
       }
@@ -1199,8 +1212,8 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     }
     var songPlay = text.match(/^(.+?)\s+(?:song\s+)?(?:play\s+pannu|podu|play)$/i);
     if(songPlay && !/\b(youtube|azii|music|whatsapp|chrome|github|portfolio|madrasa)\b/i.test(songPlay[1])){
-      var sq=songPlay[1].trim(); showJarvisCursor();
-      setTimeout(function(){ openLink({name:"YouTube: "+sq,url:"https://www.youtube.com/results?search_query="+encodeURIComponent(sq+" song")}); },650);
+      var sq=songPlay[1].trim(); showZohaCursor();
+      openLink({name:"YouTube: "+sq,url:"https://www.youtube.com/results?search_query="+encodeURIComponent(sq+" song")});
       reply("YouTube-la **"+sq+"** song search open panren Ashik. Browser security nala first video nee tap pannu.");
       return true;
     }
@@ -1304,7 +1317,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     busy = true;
     sendBtn.disabled = true;
     setState("thinking", "Yosikiren Ashik…", "Free AI brain kitta ketutu irukken");
-    var typingEl = addMsg("jarvis", "");
+    var typingEl = addMsg("zoha", "");
     typingEl.innerHTML = '<span class="who">Azii Zoha</span><span class="typing" aria-label="Azii Zoha yosikiraan"><i></i><i></i><i></i></span>';
     latestBubble.innerHTML = typingEl.innerHTML;
 
@@ -1516,7 +1529,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   refreshKeyUI();
   idleStatus();
   var hasKey = !!(getKey("openrouter") || getKey("nvidia"));
-  addMsg("jarvis",
+  addMsg("zoha",
     "Vanakkam Ashik, naan **Azii Zoha**. Mic tap panni pesalam, illa type pannalam. **Help** nu sonna list kaatren." +
     (hasKey ? " AI brain connect aayiruku, kelvi kelu." : ""),
     { noScroll:true }
