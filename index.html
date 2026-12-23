@@ -7,11 +7,11 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha8" />
+<meta name="azii-version" content="zoha9" />
 <meta name="theme-color" content="#000000" />
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha8"){q.set("v","zoha8");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha9"){q.set("v","zoha9");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -417,7 +417,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     .mic-btn{width:58px;height:58px}
   }
 
-  /* zoha8 desktop wide cinematic: stacked HUD, no time/weather or IDLE overlap */
+  /* zoha9 desktop wide cinematic: stacked HUD, no time/weather or IDLE overlap */
   @media (min-width:900px){
     .app{max-width:none;width:100%;box-shadow:none}
     header{padding:18px 30px 0}
@@ -448,7 +448,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     .step-panel{right:20px;width:262px}.hero{width:min(400px,42dvh,34vw)}
   }
 
-  /* zoha8 premium clean futuristic font for wide reel HUD/status */
+  /* zoha9 premium clean futuristic font for wide reel HUD/status */
   .hud-time{font-family:"Space Grotesk","Outfit",var(--font-ui);font-weight:600;letter-spacing:0}
   .hud-date,.hud-weather .w-sub{font-family:"Outfit",var(--font-ui);font-weight:400}
   .hud-weather .w-main{font-family:"Outfit",var(--font-ui);font-weight:600;letter-spacing:.01em}
@@ -747,12 +747,14 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       label:"OpenRouter",
       endpoint:"https://openrouter.ai/api/v1/chat/completions",
       model:"nvidia/nemotron-3-ultra-550b-a55b:free",
+      models:["nvidia/nemotron-3-ultra-550b-a55b:free","google/gemma-4-31b-it:free"],
       storeKey:"jarvis_openrouter_key"
     },
     nvidia: {
       label:"NVIDIA",
       endpoint:"/api/chat",
       model:"nvidia/nemotron-3-ultra-550b-a55b",
+      models:["nvidia/nemotron-3-ultra-550b-a55b","nvidia/nemotron-3.5-lightning-30b-a3b"],
       storeKey:"jarvis_nvidia_key"
     }
   };
@@ -790,7 +792,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   var busy = false;
   var recognition = null;
   var listening = false;
-  var wakeEnabled=false, wakePhase="off", wakeRec=null, wakeTimer=null, wakeErrors=0, ttsSeq=0;
+  var wakeEnabled=false, wakePhase="off", wakeRec=null, wakeTimer=null, wakeErrors=0, ttsSeq=0, wakeLangFlip=false, lastHeard="", lastHeardAt=0;
   var aiHistory = []; // {role, content} for AI context only
 
   try{
@@ -1562,29 +1564,37 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       .concat(aiHistory.slice(-10));
 
     var errors = [];
+    var queue = [];
+    usable.forEach(function(u){ (PROVIDERS[u].models||[PROVIDERS[u].model]).forEach(function(m){ queue.push({provider:u,model:m}); }); });
     function attempt(i){
-      if(i >= usable.length){
+      if(i >= queue.length){
         finish(null, errors);
         return;
       }
-      var p = PROVIDERS[usable[i]];
-      logStep("run","Provider try panren: " + p.label);
-      bumpUsage(usable[i]);
-      var isNv = usable[i] === "nvidia";
+      var p = PROVIDERS[queue[i].provider];
+      var model = queue[i].model;
+      logStep("run","Provider try panren: " + p.label + " · " + model);
+      bumpUsage(queue[i].provider);
+      var isNv = queue[i].provider === "nvidia";
       fetch(p.endpoint, {
         method:"POST",
         headers: isNv
           ? { "Content-Type":"application/json" }
-          : { "Content-Type":"application/json", "Authorization":"Bearer " + getKey(usable[i]) },
+          : { "Content-Type":"application/json", "Authorization":"Bearer " + getKey(queue[i].provider) },
         body: JSON.stringify(isNv
-          ? { provider:"nvidia", key:getKey(usable[i]), model:p.model, messages:messages, max_tokens:800, temperature:0.5 }
-          : { model:p.model, messages:messages, max_tokens:800, temperature:0.5 })
+          ? { provider:"nvidia", key:getKey(queue[i].provider), model:model, messages:messages, max_tokens:800, temperature:0.5 }
+          : { model:model, messages:messages, max_tokens:800, temperature:0.5 })
       }).then(function(res){
         if(!res.ok){
-          logStep("fail",p.label + " reply tharala (status " + res.status + ")" + (i + 1 < usable.length ? " — backup try panren" : ""));
-          errors.push({ provider:p.label, status:res.status });
-          attempt(i + 1);
-          return null;
+          return res.text().then(function(body){
+            var detail = "";
+            try{ var j=JSON.parse(body); detail = String((j.error&&j.error.message)||j.error||j.detail||"").slice(0,120); }catch(e){ detail=String(body||"").replace(/<[^>]+>/g," ").slice(0,120); }
+            detail = detail.replace(/sk-or-\S+|nvapi-\S+/g,"(key hidden)").trim();
+            logStep("fail",p.label + " " + model + " reply tharala (status " + res.status + ")" + (detail ? " — " + detail : "") + (i + 1 < queue.length ? " — backup model/provider try panren" : ""));
+            errors.push({ provider:p.label, model:model, status:res.status, detail:detail });
+            setTimeout(function(){ attempt(i + 1); }, res.status===429 ? 900 : 250);
+            return null;
+          });
         }
         return res.json();
       }).then(function(data){
@@ -1593,16 +1603,16 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
         var msg = choice && choice.message ? choice.message : {};
         var content = (msg.content || "").trim() || (msg.reasoning_content || "").trim();
         if(!content){
-          logStep("fail",p.label + " empty reply kuduthuchu" + (i + 1 < usable.length ? " — backup try panren" : ""));
-          errors.push({ provider:p.label, status:0, empty:true });
+          logStep("fail",p.label + " empty reply kuduthuchu" + (i + 1 < queue.length ? " — backup model/provider try panren" : ""));
+          errors.push({ provider:p.label, model:model, status:0, empty:true });
           attempt(i + 1);
           return;
         }
         logStep("ok",p.label + " reply vandhuchu");
         finish(content, null);
       }).catch(function(){
-        logStep("fail",p.label + "-a reach panna mudiyala (network / browser block)" + (i + 1 < usable.length ? " — backup try panren" : ""));
-        errors.push({ provider:p.label, status:-1 }); // network / CORS
+        logStep("fail",p.label + "-a reach panna mudiyala (network / browser block)" + (i + 1 < queue.length ? " — backup model/provider try panren" : ""));
+        errors.push({ provider:p.label, model:model, status:-1 }); // network / CORS
         attempt(i + 1);
       });
     }
@@ -1628,7 +1638,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       }else{
         text = "AI reply varala Ashik, edho problem. Konjam wait panni marupadiyum kelu. Quick commands ippovum work aagum.";
       }
-      logStep("fail","AI reply varala — " + ((errs || []).map(function(e){ return e.provider + " " + (e.status === -1 ? "network" : e.empty ? "empty" : e.status); }).join(", ") || "theriyaadha reason"));
+      logStep("fail","AI reply varala — " + ((errs || []).map(function(e){ return e.provider + "/" + (e.model||"") + " " + (e.status === -1 ? "network" : e.empty ? "empty" : e.status); }).join(", ") || "theriyaadha reason"));
       reply(text, { action:{ label:"Settings open pannu", fn:function(){ refreshKeyUI(); openSheet(settingsSheet); } } });
     }
     attempt(0);
@@ -1715,8 +1725,9 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   function matchWake(raw){
     var t = normalizeWakeText(raw);
     if(!t) return null;
-    var m = t.match(/(?:^|\s)(?:hi|hey|hello|hai|hei|azii|aazi|azi|ஹாய்|ஹேய்|ஹலோ)\s+(zoha|zohha|zohaa|soha|joha|ஸோஹா|ஜோஹா|சோஹா)(?:\s+(.*))?$/);
-    if(!m) m = t.match(/^(zoha|zohha|zohaa|soha|joha|ஸோஹா|ஜோஹா|சோஹா)(?:\s+(.*))?$/);
+    var name = "(zoha+|zona|zoya|soha|joha|zora|zola|zohra|ஸோஹா|ஜோஹா|சோஹா|ஸோனா)";
+    var m = t.match(new RegExp("(?:^|\\s)(?:hi|hey|hello|hai|hei|azii|aazi|azi|ஹாய்|ஹேய்|ஹலோ)\\s+" + name + "(?:\\s+(.*))?$"));
+    if(!m) m = t.match(new RegExp("(?:^|\\s)" + name + "(?:\\s+(.*))?$"));
     if(!m) return null;
     var rest = (m[2] || "").replace(/^(please|da|di|appa|amma)\s+/,"").trim();
     return { wake:m[1], command:rest };
@@ -1753,7 +1764,10 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       return;
     }
     wakePhase = "greeting";
+    var greeted=false;
+    setTimeout(function(){ if(wakeEnabled && wakePhase==="greeting" && !greeted){ greeted=true; wakePhase="command"; logStep("run","Command kekuren — pesu Ashik"); setState("listening","Kekuren Ashik, pesu…","Command sollu"); startWakeRecognition("command"); } },2600);
     speak("Sollu Ashik", function(){
+      if(greeted) return; greeted=true;
       if(!wakeEnabled) return;
       wakePhase = "command";
       logStep("run","Command kekuren — pesu Ashik");
@@ -1769,10 +1783,12 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     var rec;
     try{ rec = new SR(); }catch(e){ logStep("fail","Wake mic start panna mudiyala"); return; }
     wakeRec = rec;
-    rec.lang = langSelect.value || "en-IN";
+    wakeLangFlip = !wakeLangFlip;
+    rec.lang = wakeLangFlip ? "en-IN" : "ta-IN";
     rec.interimResults = true;
-    rec.continuous = true;
-    rec.maxAlternatives = 3;
+    rec.continuous = false;
+    rec.maxAlternatives = 5;
+    logStep("info","Mic kekudhu (" + rec.lang + ") — " + (mode==="wake" ? "Hi Zoha sollu" : "command sollu"));
     var settled = false;
     rec.onstart = function(){
       listening = true;
@@ -1786,6 +1802,8 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       for(var i=event.resultIndex;i<event.results.length;i++){
         for(var j=0;j<event.results[i].length;j++) transcripts.push(event.results[i][j].transcript || "");
       }
+      var heard = transcripts.filter(Boolean).join(" | ").trim();
+      if(heard && heard!==lastHeard && Date.now()-lastHeardAt>700){ lastHeard=heard; lastHeardAt=Date.now(); logStep("info","Kettadhu: “" + heard.slice(0,90) + "”"); statusSub.textContent="Kettadhu: “"+heard.slice(0,70)+"”"; }
       if(mode==="wake"){
         for(var k=0;k<transcripts.length;k++){
           var hit = matchWake(transcripts[k]);
@@ -1824,20 +1842,19 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
         reply("Mic permission kudukala Ashik. Browser settings-la indha site-ku mic permission kuduthu, marupadiyum Hi Zoha kekuren button tap pannu.", {speak:false});
         return;
       }
-      wakeErrors++;
-      if(err!=="no-speech" && err!=="aborted") logStep("fail","Wake mic problem: " + err + " — marupadiyum try panren");
-      if(wakeErrors > 8){
+      if(err!=="no-speech" && err!=="aborted"){ wakeErrors++; logStep("fail","Wake mic problem: " + err + " — marupadiyum try panren"); }
+      if(wakeErrors > 12){
         wakeEnabled=false; wakePhase="off"; setWakeUI();
         logStep("fail","Wake mic pala thadava fail — wake mode off panniten");
         idleStatus(); return;
       }
-      scheduleWakeRestart(mode, Math.min(4000, 500 * wakeErrors));
+      scheduleWakeRestart(mode, Math.min(5000, 350 * Math.pow(2, Math.min(wakeErrors,4))));
     };
     rec.onend = function(){
       if(wakeRec===rec) wakeRec = null;
       listening = false; micBtn.classList.remove("listening");
       if(!wakeEnabled || settled) return;
-      if(wakePhase===mode) scheduleWakeRestart(mode, 400);
+      if(wakePhase===mode) scheduleWakeRestart(mode, 250);
     };
     try{ rec.start(); }
     catch(e){
