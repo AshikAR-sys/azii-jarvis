@@ -7,11 +7,11 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha11" />
+<meta name="azii-version" content="zoha12" />
 <meta name="theme-color" content="#000000" />
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha11"){q.set("v","zoha11");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha12"){q.set("v","zoha12");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -417,7 +417,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     .mic-btn{width:58px;height:58px}
   }
 
-  /* zoha11 desktop wide cinematic: stacked HUD, no time/weather or IDLE overlap */
+  /* zoha12 desktop wide cinematic: stacked HUD, no time/weather or IDLE overlap */
   @media (min-width:900px){
     .app{max-width:none;width:100%;box-shadow:none}
     header{padding:18px 30px 0}
@@ -448,7 +448,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     .step-panel{right:20px;width:262px}.hero{width:min(400px,42dvh,34vw)}
   }
 
-  /* zoha11 premium clean futuristic font for wide reel HUD/status */
+  /* zoha12 premium clean futuristic font for wide reel HUD/status */
   .hud-time{font-family:"Space Grotesk","Outfit",var(--font-ui);font-weight:600;letter-spacing:0}
   .hud-date,.hud-weather .w-sub{font-family:"Outfit",var(--font-ui);font-weight:400}
   .hud-weather .w-main{font-family:"Outfit",var(--font-ui);font-weight:600;letter-spacing:.01em}
@@ -458,7 +458,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     .top-hud{gap:13px}
   }
 
-  /* zoha11 Morning Brief dashboard */
+  /* zoha12 Morning Brief dashboard */
   #briefBtn{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:15;display:flex;flex-direction:column;align-items:center;gap:5px;padding:13px 10px;border-radius:18px;border:1px solid rgba(var(--accent2-rgb),.55);background:linear-gradient(160deg,rgba(var(--glow-rgb),.32),rgba(4,6,16,.88));color:var(--text);font:600 12px/1.25 var(--font-ui);letter-spacing:.04em;box-shadow:0 14px 34px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18);max-width:86px;text-align:center}
   #briefBtn:hover{filter:brightness(1.14)}
   #briefBtn:active{transform:translateY(-50%) scale(.96)}
@@ -621,13 +621,13 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     <button class="toggle" id="voiceToggle" type="button" role="switch" aria-checked="true" aria-label="Voice reply on or off">
       <span class="track" aria-hidden="true"></span> Voice reply
     </button>
-    <label class="lang-wrap">Voice (female default)
-      <select id="voiceSelect" aria-label="Voice select pannu"><option value="">Female auto</option></select>
+    <label class="lang-wrap">Voice (female, Tamil / Indian English)
+      <select id="voiceSelect" aria-label="Voice select pannu"><option value="">Female auto — Tamil / Indian English (recommended)</option></select>
     </label>
-    <label class="lang-wrap">Language
-      <select id="langSelect" aria-label="Pesura language select pannu">
+    <button class="toggle" id="voiceTestBtn" type="button" aria-label="Voice test pannu">Voice test pannu</button>
+    <label class="lang-wrap">Language (Tanglish mattum)
+      <select id="langSelect" aria-label="Pesura language, Tanglish mattum">
         <option value="en-IN" selected>Tanglish</option>
-        <option value="ta-IN">Tamil</option>
       </select>
     </label>
   </div>
@@ -768,7 +768,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   <div id="notesList"></div>
 </section>
 
-<!-- Morning Brief dashboard (zoha11): real local data only, no fake sales/weather -->
+<!-- Morning Brief dashboard (zoha12): real local data only, no fake sales/weather -->
 <section class="sheet brief-sheet" id="briefSheet" role="dialog" aria-modal="true" aria-labelledby="briefTitle" hidden>
   <div class="grab" aria-hidden="true"></div>
   <h2 id="briefTitle">☀ MORNING BRIEF
@@ -857,9 +857,14 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     }
   };
   var SYSTEM_PROMPT =
-    "Nee Azii Zoha — Ashik-oda close good friend maathiri pesura personal AI. Formal/robotic venaam; warm, casual, caring Tanglish-la pesu, chinna joke/expression ok, aana overacting venaam. Peru ketta \"En peru Azii Zoha Ashik\" nu sollu. Eppovum normal Tanglish-la dhaan reply pannanum " +
-    "(spoken Tamil, Latin script-la). Reply short-a, clear-a, friendly-a irukanum. " +
-    "Coding / study kelvi vandha step-by-step easy Tanglish-la explain pannu, code thevai-na chinna code block kodu. " +
+    "Nee Azii Zoha — Ashik-oda close good friend maathiri pesura personal AI. Formal/robotic venaam; warm, casual, caring Tanglish-la pesu, chinna joke/expression ok, aana overacting venaam. " +
+    "STRICT LANGUAGE RULE: Reply full Tanglish mattum dhaan — spoken Tamil, Latin script-la. Ovvoru sentence-um Tanglish-la dhaan irukanum. " +
+    "Pure Tamil script (Tamil ezhuthu) suththama venaam. Hindi words-um Hindi script-um suththama venaam — hai, kya, nahi, theek hai, bahut, accha maathiri oru Hindi word kooda venaam. " +
+    "Formal English sentence-um venaam. English words Tanglish sentence ulla mattum dhaan use pannu (Python, settings, balance, code maathiri). " +
+    "Ashik English-la kettaalum, Hindi-la kettaalum, Tamil script-la kettaalum, nee Tanglish-laye dhaan reply pannanum. " +
+    "Example style: 'Seri Ashik, purinjiduchu. Ippo idha try pannu, work aagum. Mudiyala-na enakku sollu, vera vazhi paakalaam.' " +
+    "Peru ketta \"En peru Azii Zoha Ashik\" nu sollu. Reply short-a, clear-a, friendly-a irukanum. " +
+    "Coding / study kelvi vandha step-by-step easy Tanglish-la explain pannu, code thevai-na chinna code block kodu, explanation Tanglish-laye irukanum. " +
     "Ashik-a peru solli koopdu eppavavadhu. Theriyaadha vishayatha theriyaadhu nu honest-a sollu, invent pannaadha. " +
     "Private details (PIN, phone number) ketkaadha, share-um pannaadha.";
 
@@ -878,7 +883,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   var chatEl=$("chat"), reactor=$("reactor"), statusText=$("statusText"), statusSub=$("statusSub"),
       stateChip=$("stateChip"), stateLabel=$("stateLabel"),
       micBtn=$("micBtn"), textInput=$("textInput"), sendBtn=$("sendBtn"), composer=$("composer"),
-      voiceToggle=$("voiceToggle"), langSelect=$("langSelect"), voiceSelect=$("voiceSelect"), stopBtn=$("stopBtn"),
+      voiceToggle=$("voiceToggle"), langSelect=$("langSelect"), voiceSelect=$("voiceSelect"), voiceTestBtn=$("voiceTestBtn"), stopBtn=$("stopBtn"),
       scrim=$("scrim"), settingsSheet=$("settingsSheet"), notesSheet=$("notesSheet"), themeSheet=$("themeSheet"),
       menuSheet=$("menuSheet"), historySheet=$("historySheet"), briefSheet=$("briefSheet"), latestBubble=$("latestBubble"),
       orKeyInput=$("orKey"), nvKeyInput=$("nvKey"), providerSelect=$("providerSelect"),
@@ -896,7 +901,8 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   try{
     voiceOn = localStorage.getItem(LS.voice) !== "off";
     var savedLang = localStorage.getItem(LS.lang);
-    if(savedLang === "ta-IN" || savedLang === "en-IN") langSelect.value = savedLang;
+    langSelect.value = "en-IN"; // Tanglish mattum dhaan, saved vera language discard
+    if(savedLang && savedLang !== "en-IN") localStorage.removeItem(LS.lang);
     var savedProvider = localStorage.getItem(LS.provider);
     if(savedProvider) providerSelect.value = savedProvider;
   }catch(e){}
@@ -935,6 +941,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   }
   function addMsg(who, text, opts){
     opts = opts || {};
+    if(who !== "user") text = toTanglish(text); // Zoha chat: Tanglish mattum, Tamil/Hindi script illa
     var div = document.createElement("div");
     div.className = "msg " + (who === "user" ? "user" : "zoha");
     var inner = '<span class="who">' + (who === "user" ? "Ashik" : "Azii Zoha") + "</span>" + fmt(text);
@@ -999,54 +1006,176 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     stepListEl.appendChild(li);
   });
 
-  /* ---------- speech out ---------- */
-  function femaleScore(v){
-    var n=(v.name||"").toLowerCase(), score=0;
-    ["heera","neerja","priya","veena","lekha","kavya","ananya","female","zira","aria","jenny","samantha","google हिन्दी","google தமிழ்"].forEach(function(k){ if(n.indexOf(k)!==-1) score+=10; });
-    if(/google.*(en-in|english.*india|हिन्दी|தமிழ்)/.test(n)) score+=6;
-    ["ravi","hemant","male","david","daniel","george"].forEach(function(k){ if(n.indexOf(k)!==-1) score-=12; });
+  /* ---------- Tanglish only + speech out (female ta-IN/en-IN, Hindi never) ---------- */
+  // Zoha chat + voice: full Tanglish mattum dhaan. Tamil script, Hindi script/words,
+  // formal English phrases ellame inga clean aagum. Code block mattum touch panna maaten.
+  function tanglishCleanPart(t){
+    t = String(t || "");
+    t = t.replace(/[\u0B80-\u0BFF\u0900-\u097F]+/g, " "); // Tamil + Hindi script strip
+    var phrases = [
+      [/\btheek hai\b/gi, "seri"], [/\bkaise ho\b/gi, "eppadi iruka"],
+      [/\bkya hua\b/gi, "enna aachu"], [/\bnamaste\b/gi, "vanakkam"],
+      [/\bdhanyavaad\b/gi, "thanks"], [/\bshukriya\b/gi, "thanks"],
+      [/\bbahut\b/gi, "romba"], [/\baccha\b/gi, "seri"], [/\bacha\b/gi, "seri"],
+      [/\bhaan\b/gi, "aama"], [/\bnahi\b/gi, "illa"], [/\bkya\b/gi, "enna"],
+      [/\bkyun\b/gi, "yen"], [/\bkab\b/gi, "eppo"], [/\bkahan\b/gi, "enga"],
+      [/\byeh\b/gi, "idhu"], [/\bwoh\b/gi, "adhu"], [/\bmera\b/gi, "en"],
+      [/\bmeri\b/gi, "en"], [/\btum\b/gi, "nee"], [/\baap\b/gi, "nee"],
+      [/\bkarna\b/gi, "panna"], [/\bkaro\b/gi, "pannu"], [/\bchahiye\b/gi, "venum"],
+      [/\bhai\b/gi, "iruku"],
+      [/\bplease note that\b/gi, "note panniko Ashik,"],
+      [/\bi understand\b/gi, "puriyudhu Ashik"],
+      [/\blet me know\b/gi, "enakku sollu"],
+      [/\bof course\b/gi, "kandippa"], [/\bcertainly\b/gi, "kandippa"],
+      [/\bhowever\b/gi, "aana"], [/\btherefore\b/gi, "adhaala"],
+      [/\bthank you\b/gi, "thanks"], [/\bplease\b/gi, "konjam"]
+    ];
+    phrases.forEach(function(p){ t = t.replace(p[0], p[1]); });
+    return t.replace(/[ \t]+/g, " ").replace(/ +([,.!?;:])/g, "$1").replace(/^[ \t,;:]+/, "");
+  }
+  function toTanglish(text){
+    var parts = String(text || "").split(/(```[\s\S]*?```)/g);
+    return parts.map(function(part, idx){
+      return idx % 2 === 1 ? part : tanglishCleanPart(part);
+    }).join("").replace(/\n{3,}/g, "\n\n").trim();
+  }
+  function voiceLang(v){ return String((v && v.lang) || "").toLowerCase().replace(/_/g, "-"); }
+  function voiceName(v){ return String((v && v.name) || "").toLowerCase(); }
+  function isHindiVoice(v){
+    var lang = voiceLang(v), n = voiceName(v);
+    return lang === "hi" || lang.indexOf("hi-") === 0 ||
+      /hindi|swara|kalpana|hemant|madhur/.test(n) || /[\u0900-\u097F]/.test(n);
+  }
+  function isMaleVoice(v){
+    return /\b(male|ravi|valluvar|david|daniel|george|mark|guy|christopher|eric|brian|matthew|justin|joey|russell|fred|alex)\b/.test(voiceName(v));
+  }
+  function isFemaleVoice(v){
+    if(isHindiVoice(v) || isMaleVoice(v)) return false;
+    var lang = voiceLang(v), n = voiceName(v);
+    if(lang === "en-in" && /(neerja|heera)/.test(n)) return true; // Neerja/Heera: en-IN-la mattum dhaan female-nu count
+    if(lang.indexOf("ta") === 0 && /(pallavi|tamil|female)/.test(n)) return true;
+    if(lang.indexOf("ta") === 0 && /[\u0B80-\u0BFF]/.test(n)) return true; // Google Tamil voice name
+    if(/(female|zira|aria|jenny|samantha|veena|priya|kavya|ananya|lekha|karen|moira|fiona|tessa)/.test(n)) return true;
+    if(/google.*english.*india/.test(n)) return true;
+    if(/google (uk|us) english/.test(n)) return true;
+    return false;
+  }
+  function isAllowedVoice(v){
+    return !isHindiVoice(v) && /^(ta|en)(-|$)/.test(voiceLang(v)); // ta/en mattum, Hindi suththama illa
+  }
+  function voiceScore(v){
+    if(!isAllowedVoice(v)) return -999;
+    var lang = voiceLang(v), n = voiceName(v), score = 0;
+    if(lang === "ta-in") score += 100; // first: ta-IN female
+    else if(lang.indexOf("ta") === 0) score += 90;
+    else if(lang === "en-in") score += 80; // next: en-IN female natural
+    else score += 30; // vera English, kadaisi fallback mattum
+    if(isFemaleVoice(v)) score += 50;
+    if(isMaleVoice(v)) score -= 90;
+    if(n.indexOf("google") !== -1) score += 20; // natural Google Tamil/English voice
+    if(/(natural|neural|online)/.test(n)) score += 15;
+    if(lang.indexOf("ta") === 0 && /(pallavi|tamil)/.test(n)) score += 25;
+    if(lang.indexOf("ta") === 0 && /[\u0B80-\u0BFF]/.test(n)) score += 25;
+    if(lang === "en-in" && /(neerja|heera)/.test(n)) score += 25;
+    if(lang === "en-in" && /(veena|priya)/.test(n)) score += 15;
+    if(/english.*india/.test(n)) score += 15;
+    if(v.localService) score += 2;
     return score;
   }
-  function pickVoice(lang){
+  function sortedVoices(voices){
+    return (voices || []).filter(function(v){ return isAllowedVoice(v) && !isMaleVoice(v); })
+      .sort(function(a, b){
+        var fa = isFemaleVoice(a) ? 1 : 0, fb = isFemaleVoice(b) ? 1 : 0;
+        if(fb !== fa) return fb - fa; // female first
+        return voiceScore(b) - voiceScore(a); // apram ta-IN, apram en-IN natural
+      });
+  }
+  function discardSavedVoice(){ try{ localStorage.removeItem(LS.voiceName); }catch(e){} }
+  function validatedSavedVoice(voices){
+    var saved = ""; try{ saved = localStorage.getItem(LS.voiceName) || ""; }catch(e){}
+    if(!saved) return null;
+    // Saved Hindi voice name-na, voices load aaguradhukku munnadiye discard
+    if(/hindi|swara|kalpana|hemant|madhur/.test(saved.toLowerCase()) || /[\u0900-\u097F]/.test(saved)){ discardSavedVoice(); return null; }
+    if(!voices || !voices.length) return null; // innum load aagala, valid choice-a delete pannaadha
+    var match = null;
+    voices.forEach(function(v){ if(v.name === saved) match = v; });
+    if(match && isAllowedVoice(match) && !isMaleVoice(match)) return match;
+    discardSavedVoice(); // saved Hindi / male / vera language / ippo illaadha voice discard
+    return null;
+  }
+  function pickVoice(){
     if(!("speechSynthesis" in window)) return null;
     var voices = window.speechSynthesis.getVoices() || [];
-    var saved=""; try{ saved=localStorage.getItem(LS.voiceName)||""; }catch(e){}
-    if(saved){ var chosen=voices.filter(function(v){return v.name===saved;}); if(chosen.length) return chosen[0]; }
-    var want = lang.toLowerCase();
-    var pool = voices.filter(function(v){ return v.lang && v.lang.toLowerCase() === want; });
-    if(!pool.length) pool = voices.filter(function(v){ return v.lang && /^(en-in|ta-in|hi-in)$/i.test(v.lang); });
-    if(!pool.length) pool = voices.filter(function(v){ return v.lang && v.lang.toLowerCase().indexOf(want.split("-")[0])===0; });
-    pool.sort(function(a,b){ return femaleScore(b)-femaleScore(a); });
+    var saved = validatedSavedVoice(voices);
+    if(saved) return saved;
+    var pool = sortedVoices(voices);
     return pool.length ? pool[0] : null;
   }
   function populateVoices(){
     if(!voiceSelect || !("speechSynthesis" in window)) return;
-    var voices=(window.speechSynthesis.getVoices()||[]).filter(function(v){return /^(en|ta|hi)/i.test(v.lang||"");});
-    voices.sort(function(a,b){return femaleScore(b)-femaleScore(a);});
-    var saved=""; try{saved=localStorage.getItem(LS.voiceName)||"";}catch(e){}
-    voiceSelect.innerHTML='<option value="">Female auto (recommended)</option>'+voices.map(function(v){return '<option value="'+esc(v.name)+'"'+(v.name===saved?' selected':'')+'>'+esc(v.name)+' · '+esc(v.lang)+'</option>';}).join("");
+    var voices = window.speechSynthesis.getVoices() || [];
+    validatedSavedVoice(voices); // saved Hindi irundha inga discard aagidum
+    var saved = ""; try{ saved = localStorage.getItem(LS.voiceName) || ""; }catch(e){}
+    var pool = sortedVoices(voices); // picker: ta/en mattum, female first, Hindi kedayaadhu
+    voiceSelect.innerHTML = '<option value="">Female auto — Tamil / Indian English (recommended)</option>' +
+      pool.map(function(v){
+        return '<option value="' + esc(v.name) + '"' + (v.name === saved ? ' selected' : '') + '>' +
+          esc(v.name) + ' · ' + esc(v.lang) + (isFemaleVoice(v) ? ' · female' : '') + '</option>';
+      }).join("");
+    if(saved && voiceSelect.value !== saved) voiceSelect.value = "";
   }
-  if(voiceSelect) voiceSelect.addEventListener("change",function(){ try{localStorage.setItem(LS.voiceName,voiceSelect.value);}catch(e){} speak("Hi Ashik, indha voice eppadi iruku?"); });
+  function testVoice(){
+    var v = pickVoice();
+    logStep("info", v ? ("Voice test: " + v.name + " (" + v.lang + ")") : "Voice test: Tamil/English female voice illa, Tanglish default-la pesuren");
+    speak("Hi Ashik, naan Azii Zoha. Indha voice eppadi iruku? Naan Tanglish-la dhaan pesuven, seri-ya?", null, true);
+  }
+  if(voiceSelect) voiceSelect.addEventListener("change", function(){
+    var voices = ("speechSynthesis" in window) ? (window.speechSynthesis.getVoices() || []) : [];
+    var chosen = null;
+    voices.forEach(function(v){ if(v.name === voiceSelect.value) chosen = v; });
+    if(voiceSelect.value && (!chosen || !isAllowedVoice(chosen) || isMaleVoice(chosen))){
+      discardSavedVoice(); voiceSelect.value = "";
+    }else{
+      try{ localStorage.setItem(LS.voiceName, voiceSelect.value); }catch(e){}
+    }
+    testVoice();
+  });
+  if(voiceTestBtn) voiceTestBtn.addEventListener("click", testVoice);
   if("speechSynthesis" in window){
     window.speechSynthesis.getVoices();
     window.speechSynthesis.onvoiceschanged = populateVoices; populateVoices();
   }
-  function speak(text, onDone){
+  function spokenTanglish(text){
+    // TTS-ku mattum pronunciation fix: chat text maaradhu, Hindi words varadhu
+    var t = toTanglish(text)
+      .replace(/https?:\/\/\S+/g, "")
+      .replace(/```[\s\S]*?```/g, " code chat-la paaru Ashik. ")
+      .replace(/[*`#_>]/g, "")
+      .replace(/[\uD83C-\uD83E][\uDC00-\uDFFF]/g, " ")
+      .replace(/[\u2600-\u27BF\uFE0F]/g, " ");
+    var say = [
+      [/\bAshik\b/g, "Aashik"], [/\bepdi\b/gi, "eppadi"], [/\bepd\b/gi, "eppadi"],
+      [/\billa\b/gi, "illaa"], [/\bAI\b/g, "A I"], [/\bAPI\b/g, "A P I"],
+      [/\bUI\b/g, "U I"], [/\bURL\b/g, "U R L"], [/\bOTP\b/g, "O T P"],
+      [/\/day\b/gi, " oru naal-ku"], [/\/minute\b/gi, " oru minute-ku"],
+      [/\be\.g\./gi, "example"], [/&/g, " and "]
+    ];
+    say.forEach(function(p){ t = t.replace(p[0], p[1]); });
+    return t.replace(/\s+/g, " ").trim();
+  }
+  function speak(text, onDone, force){
     var mySeq = ++ttsSeq;
     if(wakeRec){ try{ wakeRec.stop(); }catch(e){} }
-    if(!voiceOn || !("speechSynthesis" in window)){ if(onDone) setTimeout(function(){ if(mySeq===ttsSeq) onDone(); },60); return; }
-    var clean = String(text)
-      .replace(/https?:\/\/\S+/g, "")
-      .replace(/[*`#_>]/g, "")
-      .replace(/\s+/g, " ").trim();
-    if(!clean) return;
-    if(clean.length > 420) clean = clean.slice(0, 420) + "… meedhi chat-la paaru Ashik.";
+    if((!voiceOn && !force) || !("speechSynthesis" in window)){ if(onDone) setTimeout(function(){ if(mySeq===ttsSeq) onDone(); },60); return; }
+    var clean = spokenTanglish(text);
+    if(!clean){ if(onDone) onDone(); return; }
+    if(clean.length > 420) clean = clean.slice(0, 420) + "… meedhi chat-la paaru Aashik.";
     window.speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(clean);
-    u.lang = langSelect.value; // en-IN Tanglish / ta-IN Tamil
-    var v = pickVoice(u.lang);
-    if(v) u.voice = v;
-    u.rate = 0.98; u.pitch = 1.12;
+    var v = pickVoice();
+    if(v){ u.voice = v; u.lang = v.lang; } // utterance lang = chosen voice lang, mismatch kedayaadhu
+    else u.lang = "en-IN"; // Tanglish fallback, Hindi default-ku poagaadhu
+    u.rate = 0.97; u.pitch = 1.02; // natural female, chipmunk illa
     u.onstart = function(){ logStep("info","Voice-la pesuren"); if(!listening) setState("speaking","Pesuren Ashik…","Stop panna Stop button tap pannu"); };
     u.onend = function(){ if(mySeq!==ttsSeq) return; if(onDone){ onDone(); return; } if(wakeEnabled && wakePhase==="wake") startWakeRecognition("wake"); else if(!listening && !busy) idleStatus(); };
     u.onerror = function(ev){
@@ -1455,7 +1584,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   balanceBtn.addEventListener("click", function(){ checkBalance("settings"); });
 
 
-  /* ---------- Morning Brief dashboard (zoha11): real local data only ---------- */
+  /* ---------- Morning Brief dashboard (zoha12): real local data only ---------- */
   function briefNowIST(){
     var now = new Date(), hour = now.getHours();
     try{ hour = parseInt(new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",hour:"numeric",hourCycle:"h23"}).format(now), 10); }catch(e){}
@@ -1528,7 +1657,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     var cs = $("charStatus");
     $("briefSystem").textContent = (cs ? cs.textContent.trim() : "System") + " · " + stateLabel.textContent.trim();
     $("briefVoiceStatus").textContent =
-      "Voice reply " + (voiceOn ? "on (female friend voice)" : "off") +
+      "Voice reply " + (voiceOn ? "on (Tanglish female voice)" : "off") +
       " · Hi Zoha wake " + (wakeEnabled ? "on" : "off") +
       " · AI key " + ((getKey("openrouter") || getKey("nvidia")) ? "connect aayiruku" : "innum podala (Settings)");
     var steps = $("briefSteps"); steps.innerHTML = "";
@@ -1563,7 +1692,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     renderBrief();
     openSheet(briefSheet);
     var bb = $("briefBtn"); if(bb) bb.setAttribute("aria-expanded", "true");
-    if(speakIt) reply(briefSummary()); // existing reply/speak = female friend voice
+    if(speakIt) reply(briefSummary()); // reply/speak = Tanglish female voice
   }
   var briefBtnEl = $("briefBtn");
   if(briefBtnEl) briefBtnEl.addEventListener("click", function(){
@@ -1686,7 +1815,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     if(/\b(en notes|notes kaattu|notes show|notes list|notes paakanum|note kaattu)\b/.test(t) || /^\s*notes?\s*$/.test(text.toLowerCase())){
       notesReply(); return true;
     }
-    if(/\b(balance|quota|பேலன்ஸ்)\b/.test(t) || /\b(limit|remaining|requests?)\s+(evlo|evvalavu|check)\b/.test(t) || /\bevlo\s+(balance|quota|limit|remaining|requests?)\b/.test(t) || /^\s*evlo iruku\s*$/.test(text.toLowerCase())){
+    if(/\b(balance|quota|\u0BAA\u0BC7\u0BB2\u0BA9\u0BCD\u0BB8\u0BCD)\b/.test(t) || /\b(limit|remaining|requests?)\s+(evlo|evvalavu|check)\b/.test(t) || /\bevlo\s+(balance|quota|limit|remaining|requests?)\b/.test(t) || /^\s*evlo iruku\s*$/.test(text.toLowerCase())){
       checkBalance("chat"); return true;
     }
     var ytPlay = /\byoutube\b/.test(t) && /\b(play|podu|podunga)\b/.test(t);
@@ -1877,6 +2006,8 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       sendBtn.disabled = false;
       if(typingEl.parentNode) typingEl.parentNode.removeChild(typingEl);
       if(content){
+        content = toTanglish(content); // AI Tamil/Hindi script illa formal English kudutha, Tanglish-a clean pannidu
+        if(!content) content = "Seri Ashik, adha Tanglish-la clear-a solla mudiyala. Marupadiyum kelu, simple-a Tanglish-laye sollren.";
         aiHistory.push({ role:"assistant", content:content });
         reply(content);
         return;
@@ -1956,14 +2087,13 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   }
   voiceToggle.addEventListener("click", function(){
     setVoice(!voiceOn);
-    if(voiceOn) speak("Voice reply on Ashik.");
+    if(voiceOn) speak("Seri Ashik, voice reply on panniten. Ippo Tanglish-la pesuven.");
     else if(!listening && !busy) idleStatus();
   });
   langSelect.addEventListener("change", function(){
-    try{ localStorage.setItem(LS.lang, langSelect.value); }catch(e){}
-    reply(langSelect.value === "ta-IN"
-      ? "Seri Ashik, Tamil select panniten. Mic-la Tamil-la pesalam."
-      : "Seri Ashik, Tanglish select panniten. Mic-la Tanglish-la pesalam.", { speak:false });
+    langSelect.value = "en-IN"; // Tanglish mattum dhaan
+    try{ localStorage.setItem(LS.lang, "en-IN"); }catch(e){}
+    reply("Seri Ashik, Tanglish mattum dhaan. Mic-layum Tanglish-la pesalam, naanum Tanglish-laye reply pannuven.", { speak:false });
   });
   stopBtn.addEventListener("click", function(){
     logStep("info","Stop tap — voice/mic niruthuren");
@@ -1981,8 +2111,8 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   function matchWake(raw){
     var t = normalizeWakeText(raw);
     if(!t) return null;
-    var name = "(zoha+|zona|zoya|soha|joha|zora|zola|zohra|ஸோஹா|ஜோஹா|சோஹா|ஸோனா)";
-    var m = t.match(new RegExp("(?:^|\\s)(?:hi|hey|hello|hai|hei|azii|aazi|azi|ஹாய்|ஹேய்|ஹலோ)\\s+" + name + "(?:\\s+(.*))?$"));
+    var name = "(zoha+|zona|zoya|soha|joha|zora|zola|zohra|\u0BB8\u0BCB\u0BB9\u0BBE|\u0B9C\u0BCB\u0BB9\u0BBE|\u0B9A\u0BCB\u0BB9\u0BBE|\u0BB8\u0BCB\u0BA9\u0BBE)";
+    var m = t.match(new RegExp("(?:^|\\s)(?:hi|hey|hello|hai|hei|azii|aazi|azi|\u0BB9\u0BBE\u0BAF\u0BCD|\u0BB9\u0BC7\u0BAF\u0BCD|\u0BB9\u0BB2\u0BCB)\\s+" + name + "(?:\\s+(.*))?$"));
     if(!m) m = t.match(new RegExp("(?:^|\\s)" + name + "(?:\\s+(.*))?$"));
     if(!m) return null;
     var rest = (m[2] || "").replace(/^(please|da|di|appa|amma)\s+/,"").trim();
@@ -2186,7 +2316,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     }
     stopSpeaking();
     recognition = new SR();
-    recognition.lang = langSelect.value;
+    recognition.lang = "en-IN"; // mic Tanglish, reply-um Tanglish mattum dhaan
     recognition.interimResults = true;
     recognition.continuous = false;
     recognition.maxAlternatives = 1;
@@ -2197,7 +2327,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       listening = true;
       micBtn.classList.add("listening");
       micBtn.setAttribute("aria-label", "Listening… stop panna tap pannu");
-      setState("listening", "Kekuren Ashik, pesu…", langSelect.value === "ta-IN" ? "Tamil-la pesu" : "Tanglish-la pesu");
+      setState("listening", "Kekuren Ashik, pesu…", "Tanglish-la pesu");
     };
     recognition.onresult = function(event){
       var interim = "";
