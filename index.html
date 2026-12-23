@@ -7,11 +7,11 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha6" />
+<meta name="azii-version" content="zoha7" />
 <meta name="theme-color" content="#000000" />
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha6"){q.set("v","zoha6");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha7"){q.set("v","zoha7");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -417,17 +417,24 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     .mic-btn{width:58px;height:58px}
   }
 
-  /* zoha6 desktop wide cinematic (mobile current look unchanged) */
+  /* zoha7 desktop wide cinematic: stacked HUD, no time/weather or IDLE overlap */
   @media (min-width:900px){
     .app{max-width:none;width:100%;box-shadow:none}
     header{padding:18px 30px 0}
     .brand{top:20px}.brand h1{font-size:30px;letter-spacing:.34em}.brand small{font-size:11px}
-    .top-hud{position:absolute;left:30px;top:104px;width:310px;margin:0;padding:16px 20px;border-radius:22px}
-    .hud-time{font-size:38px}.hud-date{font-size:13px;margin-top:4px}
-    .hud-weather .w-main{font-size:20px}.hud-weather .w-sub{font-size:11px}
-    .hero{width:min(520px,48dvh,42vw);margin:8px auto 0}
+    .top-hud{position:absolute;left:30px;top:104px;width:min(320px,28vw);margin:0;padding:18px 20px;border-radius:22px;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:12px}
+    .hud-clock{min-width:0}
+    .hud-time{font-size:34px;line-height:1.1;letter-spacing:.04em;white-space:normal;overflow-wrap:anywhere}
+    .hud-date{font-size:12.5px;margin-top:5px;line-height:1.45;letter-spacing:.12em;white-space:normal}
+    .hud-weather{flex:none;width:100%;text-align:left;padding:11px 0 0;border-top:1px solid rgba(var(--accent2-rgb),.22)}
+    .hud-weather .w-main{font-size:19px;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
+    .hud-weather .w-sub{font-size:10.5px;line-height:1.45;letter-spacing:.08em;white-space:normal}
+    .hero{width:min(500px,46dvh,36vw);margin:8px auto 0}
     .lower{width:min(1180px,94vw);margin:0 auto;padding:0 24px 18px}
-    .state-chip{font-size:19px}.char-sub{font-size:13px}.status{font-size:21px}
+    .state-chip{font-size:19px;flex-wrap:wrap;justify-content:center;row-gap:5px;max-width:min(760px,92vw);line-height:1.3}
+    .state-chip #charStatus{min-width:0;overflow-wrap:anywhere}
+    .state-chip .state-word{flex:none;padding:3px 9px 3px 12px;border:1px solid rgba(var(--accent2-rgb),.34);border-radius:999px;background:rgba(4,6,16,.55)}
+    .char-sub{font-size:13px}.status{font-size:21px;max-width:min(760px,92vw);line-height:1.35}
     .step-panel{position:fixed;right:26px;top:104px;width:min(330px,27vw);max-height:54dvh;padding:14px 16px;border-radius:22px;z-index:5}
     .step-list{max-height:44dvh;font-size:13px}
     .latest,.composer,.wake-row,.mic-row{width:min(880px,100%)}
@@ -437,7 +444,8 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     #installDesktopBtn{right:26px;top:auto;bottom:26px;transform:none}
   }
   @media (min-width:900px) and (max-width:1180px){
-    .top-hud{width:250px}.step-panel{width:270px}.hero{width:min(440px,44dvh,38vw)}
+    .top-hud{left:20px;width:252px;padding:15px 17px}.hud-time{font-size:29px}
+    .step-panel{right:20px;width:262px}.hero{width:min(400px,42dvh,34vw)}
   }
 </style>
 </head>
