@@ -1,8 +1,8 @@
 {
-  "versionCode": 17,
-  "versionName": "2.6",
+  "versionCode": 18,
+  "versionName": "2.7",
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
-  "laptop_version": "2.6",
+  "laptop_version": "2.7",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "notes": "Azii Zoha v2.6 wake variants Zona/Zoya/Soha/Joha, Heard step log, en-IN/ta-IN alternate wake listening (laptop+phone). Full free."
+  "notes": "Azii Zoha v2.7 female voice default (en-IN/ta-IN Heera/Neerja/Google female, pitch 1.1 rate 0.98, voice picker laptop+phone), close good friend warm casual Tanglish persona. Full free."
 }
