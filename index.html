@@ -7,11 +7,11 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha10" />
+<meta name="azii-version" content="zoha11" />
 <meta name="theme-color" content="#000000" />
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha10"){q.set("v","zoha10");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha11"){q.set("v","zoha11");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -417,7 +417,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     .mic-btn{width:58px;height:58px}
   }
 
-  /* zoha10 desktop wide cinematic: stacked HUD, no time/weather or IDLE overlap */
+  /* zoha11 desktop wide cinematic: stacked HUD, no time/weather or IDLE overlap */
   @media (min-width:900px){
     .app{max-width:none;width:100%;box-shadow:none}
     header{padding:18px 30px 0}
@@ -448,7 +448,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     .step-panel{right:20px;width:262px}.hero{width:min(400px,42dvh,34vw)}
   }
 
-  /* zoha10 premium clean futuristic font for wide reel HUD/status */
+  /* zoha11 premium clean futuristic font for wide reel HUD/status */
   .hud-time{font-family:"Space Grotesk","Outfit",var(--font-ui);font-weight:600;letter-spacing:0}
   .hud-date,.hud-weather .w-sub{font-family:"Outfit",var(--font-ui);font-weight:400}
   .hud-weather .w-main{font-family:"Outfit",var(--font-ui);font-weight:600;letter-spacing:.01em}
@@ -457,9 +457,45 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     .hud-time{font-size:36px;line-height:1.08}
     .top-hud{gap:13px}
   }
+
+  /* zoha11 Morning Brief dashboard */
+  #briefBtn{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:15;display:flex;flex-direction:column;align-items:center;gap:5px;padding:13px 10px;border-radius:18px;border:1px solid rgba(var(--accent2-rgb),.55);background:linear-gradient(160deg,rgba(var(--glow-rgb),.32),rgba(4,6,16,.88));color:var(--text);font:600 12px/1.25 var(--font-ui);letter-spacing:.04em;box-shadow:0 14px 34px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18);max-width:86px;text-align:center}
+  #briefBtn:hover{filter:brightness(1.14)}
+  #briefBtn:active{transform:translateY(-50%) scale(.96)}
+  #briefBtn .sun{font-size:21px;line-height:1;color:var(--accent2);text-shadow:0 0 14px rgba(var(--glow-rgb),.8)}
+  @media(max-width:640px){#briefBtn{left:8px;top:auto;bottom:118px;transform:none;padding:10px 8px;font-size:11px;max-width:78px}#briefBtn:active{transform:scale(.96)}}
+  .brief-sheet{width:min(1120px,100%)}
+  .brief-head{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .brief-greet{flex:1;min-width:220px;margin:12px 0 0;font-family:"Outfit",var(--font-ui);font-size:clamp(21px,3.4vw,32px);font-weight:600;line-height:1.25;color:var(--heading)}
+  .brief-greet small{display:block;margin-top:5px;font-size:13.5px;font-weight:400;color:var(--muted);letter-spacing:.02em}
+  .brief-speak{flex:none;margin-top:14px;min-height:46px;padding:10px 18px;border-radius:999px;border:1px solid var(--line2);background:rgba(var(--glow-rgb),.2);color:var(--text);font:600 14px var(--font-ui)}
+  .brief-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:16px}
+  @media(min-width:620px){.brief-grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:960px){.brief-grid{grid-template-columns:repeat(3,1fr);gap:14px}}
+  .brief-card{border:1px solid var(--line);border-radius:20px;background:linear-gradient(155deg,rgba(255,255,255,.07),rgba(255,255,255,.01) 45%),var(--panel);padding:16px;min-width:0}
+  .brief-card h3{margin:0 0 11px;font-size:10.5px}
+  .brief-big{font-family:"Outfit",var(--font-ui);font-size:30px;font-weight:600;line-height:1.15;color:var(--heading);overflow-wrap:anywhere}
+  .brief-mid{font-size:16.5px;font-weight:600;line-height:1.45;color:var(--heading);overflow-wrap:anywhere}
+  .brief-sub{margin-top:5px;font-size:13px;line-height:1.55;color:var(--muted);overflow-wrap:anywhere}
+  .brief-list{list-style:none;margin:9px 0 0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:14.5px;line-height:1.5;color:var(--text)}
+  .brief-list li{display:flex;gap:8px;align-items:baseline;overflow-wrap:anywhere;min-width:0}
+  .brief-list li::before{content:"•";flex:none;color:var(--accent2)}
+  .brief-list .st-time{margin-left:auto;padding-left:8px;font-size:10.5px;color:var(--faint);flex:none}
+  .brief-empty{font-size:14px;line-height:1.6;color:var(--muted)}
+  .brief-links{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .brief-links a{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:50px;padding:11px 13px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.34);color:var(--text);text-decoration:none;font:600 14px var(--font-ui)}
+  .brief-links a:hover{border-color:var(--line2);background:rgba(var(--glow-rgb),.14)}
+  .brief-links a span{color:var(--accent2)}
+  .brief-mini-btn{margin-top:12px;min-height:42px;padding:8px 15px;border-radius:999px;border:1px solid var(--line2);background:rgba(var(--glow-rgb),.16);color:var(--text);font:600 13.5px var(--font-ui)}
+  #briefFocus{width:100%;min-height:76px;resize:vertical;border-radius:14px;padding:12px 14px;background:var(--field-bg);border:1px solid var(--line);color:var(--text);font-size:16px;line-height:1.5}
+  #briefFocus:focus{border-color:var(--line2);outline:none;box-shadow:0 0 0 3px rgba(var(--glow-rgb),.16)}
+  .brief-focus-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .brief-focus-row .brief-mini-btn{margin-top:10px}
+  #briefFocusMsg{margin-top:10px;font-size:13px;color:var(--ok)}
 </style>
 </head>
 <body>
+<button id="briefBtn" type="button" aria-expanded="false" aria-controls="briefSheet" aria-label="Morning Brief dashboard open pannu"><span class="sun" aria-hidden="true">☀</span><span>Morning Brief</span></button>
 <button id="installDesktopBtn" type="button" aria-label="Install Azii Zoha to Desktop"><span class="dl">⬇</span><span>Install to Desktop</span></button>
 
 <div class="ambient" aria-hidden="true"></div>
@@ -570,6 +606,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   </h2>
   <h3>Quick Commands</h3>
   <nav class="cmd-list" aria-label="Quick commands">
+    <button class="chip" type="button" data-cmd="Morning brief sollu"><b>☀ Morning Brief</b> sollu<span class="arr" aria-hidden="true">›</span></button>
     <button class="chip" type="button" data-cmd="Azii Music open pannu"><b>Azii Music</b> open pannu<span class="arr" aria-hidden="true">›</span></button>
     <button class="chip" type="button" data-cmd="Madrasa site open pannu"><b>Madrasa</b> site open pannu<span class="arr" aria-hidden="true">›</span></button>
     <button class="chip" type="button" data-cmd="Portfolio open pannu"><b>Portfolio</b> open pannu<span class="arr" aria-hidden="true">›</span></button>
@@ -731,6 +768,64 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   <div id="notesList"></div>
 </section>
 
+<!-- Morning Brief dashboard (zoha11): real local data only, no fake sales/weather -->
+<section class="sheet brief-sheet" id="briefSheet" role="dialog" aria-modal="true" aria-labelledby="briefTitle" hidden>
+  <div class="grab" aria-hidden="true"></div>
+  <h2 id="briefTitle">☀ MORNING BRIEF
+    <button class="close-x" type="button" data-close aria-label="Morning Brief close pannu">✕</button>
+  </h2>
+  <div class="brief-head">
+    <p class="brief-greet"><span id="briefGreet">Vanakkam Ashik</span><small id="briefGreetSub">Innaiki un personal dashboard</small></p>
+    <button class="brief-speak" id="briefSpeakBtn" type="button">🔊 Brief sollu</button>
+  </div>
+  <div class="brief-grid">
+    <article class="brief-card" aria-label="Time date weather">
+      <h3>Today</h3>
+      <div class="brief-big" id="briefTime">--:--</div>
+      <div class="brief-sub" id="briefDate"></div>
+      <div class="brief-mid" id="briefWeatherMain" style="margin-top:13px">Weather kaattu</div>
+      <div class="brief-sub" id="briefWeatherSub">Tap · free · Open-Meteo</div>
+      <button class="brief-mini-btn" id="briefWeatherBtn" type="button">Weather update pannu</button>
+    </article>
+    <article class="brief-card" aria-label="Notes and tasks">
+      <h3>Notes / Tasks</h3>
+      <div class="brief-big"><span id="briefNotesCount">0</span> <span style="font-size:15px;color:var(--muted)">notes</span></div>
+      <ul class="brief-list" id="briefNotesList"></ul>
+      <div class="brief-sub" id="briefNotesHint"></div>
+    </article>
+    <article class="brief-card" aria-label="AI used today">
+      <h3>AI Used Today</h3>
+      <div class="brief-big"><span id="briefAiTotal">0</span> <span style="font-size:15px;color:var(--muted)">requests</span></div>
+      <div class="brief-sub" id="briefAiDetail"></div>
+      <div class="brief-sub">Indha browser-la innaiki anupina count mattum dhaan; vera device count idhula varadhu. Full free dhaan.</div>
+    </article>
+    <article class="brief-card" aria-label="Projects">
+      <h3>Projects</h3>
+      <nav class="brief-links" aria-label="Ashik projects">
+        <a href="https://ashik-free-music-ashik-177a.vercel.app" target="_blank" rel="noopener noreferrer">Azii Music <span aria-hidden="true">↗</span></a>
+        <a href="https://noor-madrasa.vercel.app" target="_blank" rel="noopener noreferrer">Madrasa <span aria-hidden="true">↗</span></a>
+        <a href="https://ashikar-sys.github.io" target="_blank" rel="noopener noreferrer">Portfolio <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/AshikAR-sys" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </article>
+    <article class="brief-card" aria-label="System and steps status">
+      <h3>System / Steps</h3>
+      <div class="brief-mid" id="briefSystem">—</div>
+      <div class="brief-sub" id="briefVoiceStatus"></div>
+      <ul class="brief-list" id="briefSteps"></ul>
+    </article>
+    <article class="brief-card" aria-label="Focus today">
+      <h3>Focus Today</h3>
+      <label class="brief-sub" for="briefFocus" style="display:block;margin:0 0 9px">Innaiki mukkiyamaana oru vishayam inga ezhudhu Ashik — indha browser-la save aagum.</label>
+      <textarea id="briefFocus" rows="3" maxlength="240" placeholder="e.g. Python practice 30 mins" aria-label="Focus today edit pannu"></textarea>
+      <div class="brief-focus-row">
+        <button class="brief-mini-btn" id="briefFocusSave" type="button">Save pannu</button>
+        <span id="briefFocusMsg" role="status"></span>
+      </div>
+    </article>
+  </div>
+</section>
+
 <script>
 (function(){
   "use strict";
@@ -775,7 +870,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     provider:"jarvis_provider",
     voice:"jarvis_voice_reply", voiceName:"jarvis_voice_name",
     lang:"jarvis_lang",
-    usage:"jarvis_daily_usage"
+    usage:"jarvis_daily_usage", focus:"zoha_focus_today"
   };
 
   /* ---------- dom ---------- */
@@ -785,7 +880,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       micBtn=$("micBtn"), textInput=$("textInput"), sendBtn=$("sendBtn"), composer=$("composer"),
       voiceToggle=$("voiceToggle"), langSelect=$("langSelect"), voiceSelect=$("voiceSelect"), stopBtn=$("stopBtn"),
       scrim=$("scrim"), settingsSheet=$("settingsSheet"), notesSheet=$("notesSheet"), themeSheet=$("themeSheet"),
-      menuSheet=$("menuSheet"), historySheet=$("historySheet"), latestBubble=$("latestBubble"),
+      menuSheet=$("menuSheet"), historySheet=$("historySheet"), briefSheet=$("briefSheet"), latestBubble=$("latestBubble"),
       orKeyInput=$("orKey"), nvKeyInput=$("nvKey"), providerSelect=$("providerSelect"),
       settingsMsg=$("settingsMsg"), notesList=$("notesList"), keyDot=$("keyDot"),
       balanceBtn=$("balanceBtn"), balanceResult=$("balanceResult"), wakeBtn=$("wakeBtn"), wakeNote=$("wakeNote");
@@ -1148,13 +1243,14 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     if(focusable) setTimeout(function(){ try{ focusable.focus({preventScroll:true}); }catch(e){} }, 320);
   }
   function closeSheets(instant){
-    [settingsSheet, notesSheet, themeSheet, menuSheet, historySheet].forEach(function(s){
+    [settingsSheet, notesSheet, themeSheet, menuSheet, historySheet, briefSheet].forEach(function(s){
       s.classList.remove("open");
       if(instant) s.hidden = true;
       else setTimeout(function(){ if(openSheetEl !== s) s.hidden = true; }, 300);
     });
     scrim.classList.remove("open");
     openSheetEl = null;
+    var bb = $("briefBtn"); if(bb) bb.setAttribute("aria-expanded", "false");
   }
   scrim.addEventListener("click", function(){ closeSheets(); });
   document.querySelectorAll("[data-close]").forEach(function(b){
@@ -1358,6 +1454,142 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   }
   balanceBtn.addEventListener("click", function(){ checkBalance("settings"); });
 
+
+  /* ---------- Morning Brief dashboard (zoha11): real local data only ---------- */
+  function briefNowIST(){
+    var now = new Date(), hour = now.getHours();
+    try{ hour = parseInt(new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",hour:"numeric",hourCycle:"h23"}).format(now), 10); }catch(e){}
+    var time = "", date = "";
+    try{
+      time = new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",hour:"numeric",minute:"2-digit",hour12:true}).format(now);
+      date = new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
+    }catch(e){ time = now.toLocaleTimeString(); date = now.toLocaleDateString(); }
+    var greet = hour < 5 ? "Innum thoongalaya Ashik?" :
+                hour < 12 ? "Kaalai vanakkam Ashik" :
+                hour < 17 ? "Mathiyam vanakkam Ashik" :
+                hour < 21 ? "Maalai vanakkam Ashik" : "Night aayiduchu Ashik";
+    return { hour:hour, time:time, date:date, greet:greet };
+  }
+  function briefWeather(){
+    // Reuse the existing HUD weather state (Open-Meteo, separate script) — never invent weather.
+    var m = $("weatherMain"), sub = $("weatherSub");
+    var main = m ? m.textContent.trim() : "", subText = sub ? sub.textContent.trim() : "";
+    return { main:main, sub:subText, real:/°C/.test(main) };
+  }
+  function loadFocus(){
+    try{
+      var f = JSON.parse(localStorage.getItem(LS.focus) || "null");
+      if(f && f.date === todayKeyIST() && typeof f.text === "string") return f.text;
+    }catch(e){}
+    return "";
+  }
+  function saveFocus(showMsg){
+    var ta = $("briefFocus"); if(!ta) return;
+    var text = ta.value.trim().slice(0, 240);
+    try{
+      if(text) localStorage.setItem(LS.focus, JSON.stringify({ date:todayKeyIST(), text:text }));
+      else localStorage.removeItem(LS.focus);
+      if(showMsg) $("briefFocusMsg").textContent = text ? "Save aayiduchu ✓" : "Clear panniten ✓";
+    }catch(e){ if(showMsg) $("briefFocusMsg").textContent = "Save panna mudiyala Ashik"; }
+  }
+  function renderBriefWeather(){
+    var w = briefWeather();
+    $("briefWeatherMain").textContent = w.main || "Weather kaattu";
+    $("briefWeatherSub").textContent = w.real ? w.sub :
+      (w.sub ? w.sub + " · " : "") + "Location allow panna dhaan real weather varum, guess panna maaten.";
+  }
+  function renderBrief(){
+    var n = briefNowIST();
+    $("briefGreet").textContent = n.greet + " ☀";
+    $("briefGreetSub").textContent = n.date + " · " + n.time + " (India time) — innaiki un personal dashboard";
+    $("briefTime").textContent = n.time;
+    $("briefDate").textContent = n.date + " · India time";
+    renderBriefWeather();
+    var notes = loadNotes();
+    $("briefNotesCount").textContent = String(notes.length);
+    var list = $("briefNotesList"); list.innerHTML = "";
+    if(!notes.length){
+      var li0 = document.createElement("li");
+      li0.innerHTML = '<span class="brief-empty">Innum note/task edhuvum illa. Chat-la <b>note add pannu …</b> nu sollu, inga varum.</span>';
+      list.appendChild(li0);
+    }else{
+      notes.slice(0, 8).forEach(function(note){
+        var li = document.createElement("li");
+        li.textContent = String((note && note.text) || note || "");
+        list.appendChild(li);
+      });
+    }
+    $("briefNotesHint").textContent = notes.length > 8 ?
+      "+ " + (notes.length - 8) + " more — Notes panel-la ellame paakalam." :
+      (notes.length ? "Delete panna Notes panel-la Delete tap pannu." : "");
+    var usage = loadUsage();
+    $("briefAiTotal").textContent = String(usage.nvidia + usage.openrouter);
+    $("briefAiDetail").textContent = "NVIDIA " + usage.nvidia + " · OpenRouter " + usage.openrouter + " request innaiki.";
+    var cs = $("charStatus");
+    $("briefSystem").textContent = (cs ? cs.textContent.trim() : "System") + " · " + stateLabel.textContent.trim();
+    $("briefVoiceStatus").textContent =
+      "Voice reply " + (voiceOn ? "on (female friend voice)" : "off") +
+      " · Hi Zoha wake " + (wakeEnabled ? "on" : "off") +
+      " · AI key " + ((getKey("openrouter") || getKey("nvidia")) ? "connect aayiruku" : "innum podala (Settings)");
+    var steps = $("briefSteps"); steps.innerHTML = "";
+    var items = stepListEl ? Array.prototype.slice.call(stepListEl.children).slice(-5) : [];
+    if(!items.length){
+      var liS = document.createElement("li"); liS.textContent = "Innum step edhuvum illa Ashik."; steps.appendChild(liS);
+    }else{
+      items.forEach(function(src){
+        var li = document.createElement("li");
+        li.textContent = src.textContent.replace(/\s+/g, " ").trim();
+        steps.appendChild(li);
+      });
+    }
+    var ta = $("briefFocus");
+    if(ta && document.activeElement !== ta) ta.value = loadFocus();
+  }
+  function briefSummary(){
+    var n = briefNowIST(), w = briefWeather(), notes = loadNotes(), usage = loadUsage(), focus = loadFocus();
+    var parts = [n.greet + ". Ippo time " + n.time + ", innaiki " + n.date + "."];
+    parts.push(w.real ? "Weather " + w.main + "." : "Weather innum theriyala Ashik, location allow panna dhaan solluven.");
+    if(notes.length){
+      var first = String((notes[0] && notes[0].text) || notes[0] || "").slice(0, 60);
+      parts.push("Unakku " + notes.length + " note" + (notes.length === 1 ? "" : "s") + " iruku" + (first ? ", first note: " + first + "." : "."));
+    }else parts.push("Innum note edhuvum illa Ashik.");
+    parts.push("Innaiki AI " + (usage.nvidia + usage.openrouter) + " request use panniruka, indha browser-la mattum.");
+    if(focus) parts.push("Innaiki focus: " + focus.slice(0, 70) + ".");
+    parts.push("Seri Ashik, innaiki semmaya start pannalam!");
+    return parts.join(" ");
+  }
+  function openMorningBrief(speakIt){
+    logStep("ok", "Morning Brief dashboard open panniten");
+    renderBrief();
+    openSheet(briefSheet);
+    var bb = $("briefBtn"); if(bb) bb.setAttribute("aria-expanded", "true");
+    if(speakIt) reply(briefSummary()); // existing reply/speak = female friend voice
+  }
+  var briefBtnEl = $("briefBtn");
+  if(briefBtnEl) briefBtnEl.addEventListener("click", function(){
+    if(openSheetEl === briefSheet) closeSheets();
+    else openMorningBrief(false);
+  });
+  $("briefSpeakBtn").addEventListener("click", function(){ renderBrief(); reply(briefSummary()); });
+  $("briefWeatherBtn").addEventListener("click", function(){
+    var wb = $("weatherBtn"); if(wb) wb.click(); // existing Open-Meteo + location flow
+    logStep("run", "Weather update kekuren (Open-Meteo free)");
+  });
+  $("briefFocusSave").addEventListener("click", function(){ saveFocus(true); logStep("ok", "Focus today save panniten"); });
+  var briefFocusTimer = null;
+  $("briefFocus").addEventListener("input", function(){
+    $("briefFocusMsg").textContent = "";
+    if(briefFocusTimer) clearTimeout(briefFocusTimer);
+    briefFocusTimer = setTimeout(function(){ saveFocus(true); }, 500);
+  });
+  // HUD weather updates (async fetch) refresh the open dashboard card live.
+  if("MutationObserver" in window){
+    var briefWeatherObs = new MutationObserver(function(){ if(openSheetEl === briefSheet) renderBriefWeather(); });
+    ["weatherMain", "weatherSub"].forEach(function(id){ var el = $(id); if(el) briefWeatherObs.observe(el, { childList:true, characterData:true, subtree:true }); });
+  }
+  setInterval(function(){ if(openSheetEl === briefSheet && document.activeElement !== $("briefFocus")) renderBrief(); }, 30000);
+  window.__zohaBriefTest = { renderBrief:renderBrief, briefSummary:briefSummary, openMorningBrief:openMorningBrief, loadFocus:loadFocus };
+
   /* ---------- quick commands ---------- */
   function openLink(link){
     logStep("run","Open panren: " + link.name);
@@ -1388,6 +1620,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       "- **Azii Music open pannu**\n" +
       "- **Madrasa site open pannu**\n" +
       "- **Portfolio open pannu** / **GitHub open pannu**\n" +
+      "- **☀ Morning Brief sollu** / **Innaiki brief** — dashboard open panni innaiki summary solluven\n" +
       "- **Balance evlo iruku** / **Quota check** — free remaining evlo nu kaatren\n" +
       "- **Time enna** / **Innaiki date enna**\n" +
       "- **Note add pannu** <un note> — e.g. note add pannu Python practice\n" +
@@ -1420,6 +1653,9 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     var text = String(raw || "").trim();
     var t = " " + text.toLowerCase().replace(/[?!.,]+$/,"") + " ";
 
+    if(/\b(morning brief|innaiki brief|inniki brief|iniki brief|daily brief|brief sollu|brief kaattu|brief show)\b/.test(t) || /^\s*brief\s*$/.test(text.toLowerCase())){
+      openMorningBrief(true); return true;
+    }
     // note add (keep original casing for the note text)
     var noteMatch = text.match(/^(?:note\s+add\s+pannu|note\s+add|note\s+pannu|note)\s*[:\-]?\s+(.+)$/i);
     if(noteMatch && !/^(kaattu|show|list|paakanum)\b/i.test(noteMatch[1].trim()) && !/^delete\s+\d/i.test(noteMatch[1].trim())){
