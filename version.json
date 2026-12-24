@@ -1,9 +1,9 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "6.1",
+  "laptop_version": "6.2",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha55",
-  "notes": "Azii Zoha zoha55 + Laptop v6.1 reference-stage look: full 16:9 approved Electric Blue/Rose Cosmos/Champagne Gold art as base (baked text cleaned), real thin time/date/weather/system overlay, animated particles/rings/waveform, speaking widen/swirl, idle only discreet mic, STOP only while active, settings corner. Features preserved hidden."
+  "website_version": "zoha56",
+  "notes": "Azii Zoha zoha56 + Laptop v6.2: reference stage, idle mic only (STOP active only, gear/dots/chat corner-hover only), weather settle, entrance ring settle, features preserved."
 }

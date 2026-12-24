@@ -7,13 +7,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha55" />
+<meta name="azii-version" content="zoha56" />
 <meta name="theme-color" content="#150826" />
 
 
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha55"){q.set("v","zoha55");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha56"){q.set("v","zoha56");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -26,12 +26,12 @@ var st=localStorage.getItem("jarvis_style");
 if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.setAttribute("data-style",st);
 }catch(e){}})();
 </script>
-<link rel="icon" type="image/png" href="/api/icon?v=zoha55" />
+<link rel="icon" type="image/png" href="/api/icon?v=zoha56" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Azii Zoha" />
-<link rel="apple-touch-icon" href="/api/icon?v=zoha55" />
+<link rel="apple-touch-icon" href="/api/icon?v=zoha56" />
 <title>Azii Zoha</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1420,7 +1420,7 @@ header:hover .head-actions,header:hover #menuBtn,header:focus-within .head-actio
 .hero[data-state="speaking"] .core-img,body[data-zoha-state="speaking"] .core-img{animation:zoha53Speak .75s ease-in-out infinite alternate!important}
 @media(max-width:899px){.hero{width:min(94vw,56dvh)!important;top:42%!important}.top-hud{left:16px!important;top:72px!important}.hud-time{font-size:30px!important}.lower{bottom:16px!important}.mic-row{gap:22px!important}}
 @media(prefers-reduced-motion:reduce){header .head-actions,header #menuBtn{transition:none!important}}
-</style><style>/* zoha55 idle ONLY reference: strip all chrome, Ashik real laptop video fix */
+</style><style>/* zoha56 idle ONLY reference: strip all chrome, Ashik real laptop video fix */
 #briefBtn,#installDesktopBtn,.composer,.wake-row,.conn-row,.pilot-row,.away-row,.state-chip,.hud-wave,.char-sub,.latest,.mic-label,.mobile-tools{display:none!important}
 body.zoha-tools .composer{display:flex!important}
 body.zoha-tools .wake-row{display:flex!important}
@@ -7477,7 +7477,7 @@ kick();setTimeout(kick,3200);
 document.addEventListener("pointerdown",function(e){if(e.clientY<76&&(e.clientX<84||e.clientX>innerWidth-220))show();},{passive:true});
 document.addEventListener("mousemove",function(e){if(e.clientY<64)show();},{passive:true});})();
 </script>
-<script>/* zoha55: idle clean, chrome only CHAT/menu/corner, steps brief */
+<script>/* zoha56: idle clean, chrome only CHAT/menu/corner, steps brief */
 (function(){document.body.classList.remove("zoha-tools","zoha-chrome");
 var p=document.querySelector(".step-panel");if(p)p.classList.remove("zoha-steps-live");
 /* corner hover only, not whole header/top */
@@ -7489,7 +7489,7 @@ document.addEventListener("mousemove",function(e){if(e.clientY<56&&(e.clientX<70
 mic:"micBtn",stop:"stopBtn",chat:"historyBtn",weather:"weatherMain",
 settings:function(){var b=document.getElementById("settingsBtn");if(b)b.click();},
 theme:function(id){var b=document.querySelector('[data-identity-option="'+id+'"]');if(b)b.click();}};</script>
-<!-- zoha55 REFERENCE STAGE: full 16:9 approved art base, baked text cleaned,
+<!-- zoha56 REFERENCE STAGE: full 16:9 approved art base, baked text cleaned,
      real thin HUD overlay in reference positions, animated particle/ring/wave.
      Root cause fix: orb-crop + recreated HUD never matched reference. -->
 <style>
@@ -7545,23 +7545,23 @@ body[data-z55-state="thinking"] #z55 .z55-bg,body[data-z55-state="working"] #z55
 body[data-z55-state="listening"] #z55MicSlot button{box-shadow:0 0 34px rgba(96,220,255,.75),inset 0 0 18px rgba(96,220,255,.3)!important}
 #z55StopSlot{display:none}
 body[data-z55-state="speaking"] #z55StopSlot,body[data-z55-state="working"] #z55StopSlot,
-body[data-z55-state="thinking"] #z55StopSlot,body[data-z55-state="listening"] #z55StopSlot{display:block}
+body[data-z55-state="thinking"] #z55StopSlot{display:block}
 #z55StopSlot button{width:40px!important;height:40px!important;border-radius:50%!important;
  background:rgba(20,4,8,.45)!important;border:1px solid rgba(255,170,170,.65)!important;color:#ffd7d7!important;
  font-size:0!important;display:grid!important;place-items:center!important;padding:0!important}
 #z55StopSlot button svg{width:15px;height:15px}
 #z55Gear{position:absolute;right:18px;top:16px;z-index:6;width:36px;height:36px;border-radius:50%;
  background:transparent;border:1px solid rgba(234,244,255,.22);color:rgba(234,244,255,.55);
- cursor:pointer;font-size:16px;opacity:.55;transition:opacity .2s}
-#z55Gear:hover{opacity:1}
-#z55ChatSlot{position:absolute;right:18px;bottom:16px;z-index:6;opacity:.4;transition:opacity .2s}
-#z55ChatSlot:hover{opacity:1}
+ cursor:pointer;font-size:16px;opacity:0;pointer-events:none;transition:opacity .2s}
+#z55.z55-chrome #z55Gear{opacity:.85;pointer-events:auto}
+#z55ChatSlot{position:absolute;right:18px;bottom:16px;z-index:6;opacity:0;pointer-events:none;transition:opacity .2s}
+#z55.z55-chrome #z55ChatSlot{opacity:.9;pointer-events:auto}
 #z55ChatSlot button{width:38px!important;height:38px!important;border-radius:50%!important;overflow:hidden!important;
  background:transparent!important;border:1px solid rgba(234,244,255,.25)!important;color:transparent!important;
  font-size:0!important;display:grid!important;place-items:center!important;padding:0!important;cursor:pointer}
 #z55ChatSlot button svg{width:16px;height:16px;color:rgba(234,244,255,.8)}
-#z55 .z55-dots{position:absolute;left:20px;bottom:20px;z-index:6;display:flex;gap:10px;opacity:.5;transition:opacity .2s}
-#z55 .z55-dots:hover{opacity:1}
+#z55 .z55-dots{position:absolute;left:20px;bottom:20px;z-index:6;display:flex;gap:10px;opacity:0;pointer-events:none;transition:opacity .2s}
+#z55.z55-chrome .z55-dots{opacity:.9;pointer-events:auto}
 #z55 .z55-dots button{width:13px;height:13px;border-radius:50%;border:1px solid rgba(255,255,255,.55);cursor:pointer;padding:0}
 #z55 .z55-dots [data-z55-theme="aurora"]{background:radial-gradient(circle at 35% 35%,#a5f3fc,#2563eb)}
 #z55 .z55-dots [data-z55-theme="bloom"]{background:radial-gradient(circle at 35% 35%,#ffe4d6,#c97b5a)}
@@ -7656,8 +7656,8 @@ addEventListener("online",tick);addEventListener("offline",tick);
 /* weather sync from existing real weather element */
 var wEl=document.getElementById("z55Weather");
 function syncWeather(){var src=document.getElementById(CFG.weather||"weatherMain");
- var t=src?src.textContent.trim():"";wEl.textContent=t&&t.length<42?t.toUpperCase():"";}
-syncWeather();setInterval(syncWeather,4000);
+ var t=src?src.textContent.trim():"";if(/loading|--|\.\.\./i.test(t))t="";wEl.textContent=t&&t.length<42?t.toUpperCase():"";}
+syncWeather();[400,900,1600,2600].forEach(function(d){setTimeout(syncWeather,d)});setInterval(syncWeather,4000);
 wEl.onclick=function(){var b=document.getElementById("weatherBtn");if(b)b.click();};
 /* laptop real metrics only */
 if(CFG.metrics){var loadM=function(){fetch(CFG.metrics).then(function(r){return r.json()})
@@ -7731,11 +7731,18 @@ function draw(now){
 function loop(now){raf=0;if(document.hidden)return;
  if(now-last<33){raf=requestAnimationFrame(loop);return;}
  last=now;draw(now);
- if(state()!=="idle")raf=requestAnimationFrame(loop);}
+ if(state()!=="idle"||now<window.__z55t0+2800)raf=requestAnimationFrame(loop);}
 function kick(){if(reduced){draw(performance.now());return;}
  if(!raf)raf=requestAnimationFrame(loop);}
 addEventListener("resize",kick);document.addEventListener("visibilitychange",kick);
-sync();kick();setTimeout(kick,600);
+window.__z55t0=performance.now();sync();kick();setTimeout(kick,600);
+/* chrome only near corners, auto-hide */
+var __ct=0;addEventListener("mousemove",function(e){var c=e.clientX<110||e.clientX>innerWidth-110||e.clientY<70;
+ var z=document.getElementById("z55");if(!z)return;
+ if(c){z.classList.add("z55-chrome");clearTimeout(__ct);__ct=setTimeout(function(){z.classList.remove("z55-chrome")},2600);}});
+addEventListener("touchstart",function(e){var t=e.touches[0];if(!t)return;
+ if(t.clientX<60||t.clientX>innerWidth-60||t.clientY<60){var z=document.getElementById("z55");
+  if(z){z.classList.add("z55-chrome");clearTimeout(__ct);__ct=setTimeout(function(){z.classList.remove("z55-chrome")},2600);}}},{passive:true});
 /* tools: double-tap background / Esc */
 document.getElementById("z55").addEventListener("dblclick",function(e){
  if(e.target.closest("button"))return;
