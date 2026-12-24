@@ -7,13 +7,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha61" />
+<meta name="azii-version" content="zoha62" />
 <meta name="theme-color" content="#150826" />
 
 
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha61"){q.set("v","zoha61");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha62"){q.set("v","zoha62");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -26,12 +26,12 @@ var st=localStorage.getItem("jarvis_style");
 if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.setAttribute("data-style",st);
 }catch(e){}})();
 </script>
-<link rel="icon" type="image/png" href="/api/icon?v=zoha61" />
+<link rel="icon" type="image/png" href="/api/icon?v=zoha62" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Azii Zoha" />
-<link rel="apple-touch-icon" href="/api/icon?v=zoha61" />
+<link rel="apple-touch-icon" href="/api/icon?v=zoha62" />
 <title>Azii Zoha</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1420,7 +1420,7 @@ header:hover .head-actions,header:hover #menuBtn,header:focus-within .head-actio
 .hero[data-state="speaking"] .core-img,body[data-zoha-state="speaking"] .core-img{animation:zoha53Speak .75s ease-in-out infinite alternate!important}
 @media(max-width:899px){.hero{width:min(94vw,56dvh)!important;top:42%!important}.top-hud{left:16px!important;top:72px!important}.hud-time{font-size:30px!important}.lower{bottom:16px!important}.mic-row{gap:22px!important}}
 @media(prefers-reduced-motion:reduce){header .head-actions,header #menuBtn{transition:none!important}}
-</style><style>/* zoha61 idle ONLY reference: strip all chrome, Ashik real laptop video fix */
+</style><style>/* zoha62 idle ONLY reference: strip all chrome, Ashik real laptop video fix */
 #briefBtn,#installDesktopBtn,.composer,.wake-row,.conn-row,.pilot-row,.away-row,.state-chip,.hud-wave,.char-sub,.latest,.mic-label,.mobile-tools{display:none!important}
 body.zoha-tools .composer{display:flex!important}
 body.zoha-tools .wake-row{display:flex!important}
@@ -2121,7 +2121,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
   var listening = false;
   var wakeEnabled=false, wakePhase="off", wakeRec=null, wakeTimer=null, wakeErrors=0, ttsSeq=0, wakeLangFlip=false, lastHeard="", lastHeardAt=0;
   var speakingNow=false, speakingText="", bargeArmed=false; /* zoha37 barge-in */
-  var convoActive=false, convoMisses=0; /* zoha50 continuous conversation: reply -> direct listen, no mic tap / no wake word repeat */
+  var convoActive=false, convoMisses=0, awakeSleeping=false, awakeStoppedSession=false; /* zoha62 always awake on entry; stop awake=sleep, Hi Zoha/clap re-wake */ /* zoha50 continuous conversation: reply -> direct listen, no mic tap / no wake word repeat */
   var wakeRestartCount=0, wakeWatchdog=null, wakeHeardText="", wakeStatusMsg="", wakeResumeLabel="", wakeContinuousFailed=false, wakeEnabling=false; /* zoha27 */
   var aiHistory = []; // {role, content} for AI context only
   var pilotMode = false, pendingConfirm = null; // zoha15 pilot + risky-confirm state
@@ -2280,7 +2280,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
       return idx % 2 === 1 ? part : tanglishCleanPart(part);
     }).join("").replace(/\n{3,}/g, "\n\n").trim();
   }
-  /* zoha61: reasoning/thinking leak display/speech-la varakoodadhu.
+  /* zoha62: reasoning/thinking leak display/speech-la varakoodadhu.
      Think blocks strip; leak-only reply empty -> backup model try aagum. */
   function cleanAIReply(text){
     var t=String(text||"").trim();
@@ -2709,12 +2709,13 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
   function bargeIn(source, command){
     ttsSeq++; stopSpeaking(); speakingText="";
     logStep("ok","Interrupt kettuchu ("+(source||"mic")+") — pesuradha niruthiten, kekuren Ashik");
-    convoActive=true; if(command){ wakePhase="busy"; handleUserText(command); return; }
+    if(command==="__stop_awake__"){ sleepAwake(); return; } convoActive=true; awakeSleeping=false; if(command){ wakePhase="busy"; handleUserText(command); return; }
     if(wakeEnabled){ stopWakeRecognition(); wakePhase="command"; setState("listening","Kekuren Ashik, pesu…","Command sollu"); setTimeout(function(){ startWakeRecognition("command"); },120); }
     else { setState("listening","Kekuren Ashik, pesu…","Mic tap panni pesu"); micBtn.click(); }
   }
   function isBargePhrase(raw){
     var t=normalizeWakeText(raw); if(!t) return null;
+    if(isStopAwake(raw)) return {command:"__stop_awake__"};
     var hit=matchWake(raw);
     if(hit) return {command:hit.command||""};
     if(/^(stop|wait|niruthu|podhum|pothum|pause|oru nimisham|konjam iru|hey|hello)\b/.test(t))
@@ -2730,18 +2731,26 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
     return overlap/heard.length >= 0.7;
   }
   window.__zohaBargeTest={isBargePhrase:isBargePhrase,echoGuard:echoGuard,bargeIn:bargeIn};
+  function isStopAwake(raw){ var t=normalizeWakeText(raw); return /^(zoha )?(stop awake|awake stop|stop listening|awake niruthu|thoongu|sleep|zoha sleep|bye zoha|bye|goodbye)$/.test(t) || /^(stop awake|awake stop|thoongu|sleep)\b/.test(t); }
+  function sleepAwake(){ convoActive=false; awakeSleeping=true; stopSpeaking(); stopWakeRecognition();
+    logStep("ok","Stop awake — thoonguren, Hi Zoha / double clap mattum kekuren");
+    setState("idle","Thoonguren Ashik","Ezha 'Hi Zoha' sollu illa double clap pannu");
+    if(wakeEnabled){ wakePhase="busy"; reply("Seri Ashik, stop awake. Thoonguren — ezha Hi Zoha sollu illa double clap pannu."); }
+    else { reply("Seri Ashik, stop awake. Thoonguren — ezha Hi Zoha sollu illa double clap pannu.",{speak:true}); enableWake({auto:true}); setTimeout(function(){ awakeSleeping=true; convoActive=false; if(wakeEnabled){stopWakeRecognition(); wakePhase="wake"; startWakeRecognition("wake");} },400); }
+  }
+  window.__zohaAwakeTest={isStopAwake:isStopAwake};
   function convoListen(){
-    if(!wakeEnabled || !convoActive) return;
+    if(!wakeEnabled || awakeSleeping) return; convoActive=true;
     if(busy || ("speechSynthesis" in window && window.speechSynthesis.speaking)){ setTimeout(convoListen, 700); return; }
     wakePhase="command"; convoMisses=0;
     logStep("run","Continuous conversation: reply mudinjiduchu, direct-a kekuren — mic tap thevai illa, pesu Ashik");
-    setState("listening","Kekuren Ashik, pesu…","Mic tap thevai illa — direct-a pesu, mudikka 'bye Zoha' sollu");
+    setState("listening","Kekuren Ashik, pesu…","Always awake — direct-a pesu, nirutha 'stop awake' sollu");
     startWakeRecognition("command");
   }
   function reply(text, opts){
     addMsg("zoha", text, opts);
     var resumeWake = wakeEnabled && (wakePhase==="busy" || convoActive);
-    var after = function(){ if(!wakeEnabled) return; if(convoActive) convoListen(); else { wakePhase="wake"; logStep("info","Wake mode: marupadiyum Hi Zoha kekuren"); startWakeRecognition("wake"); } };
+    var after = function(){ if(!wakeEnabled) return; if(awakeSleeping){ wakePhase="wake"; setState("idle","Thoonguren Ashik","Ezha 'Hi Zoha' sollu illa double clap pannu"); startWakeRecognition("wake"); } else if(convoActive) convoListen(); else { wakePhase="wake"; logStep("info","Wake mode: marupadiyum Hi Zoha kekuren"); startWakeRecognition("wake"); } };
     if(!opts || opts.speak !== false){
       speak(text, (opts && opts.onSpoken) ? opts.onSpoken : (resumeWake ? after : null));
     }else if(opts && opts.onSpoken){ opts.onSpoken();
@@ -4446,7 +4455,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
           if(now - clap.lastClap < 1100 && clap.lastClap){
             clap.lastClap = 0;
             logStep("ok", "Rendu clap — Wake up!");
-            setState("listening", "Wake up aayiten Ashik", "Sollu, kekuren");
+            awakeSleeping=false; convoActive=true; setState("listening", "Wake up aayiten Ashik", "Sollu, kekuren");
             convoActive=true;
             if(!wakeEnabled){ var wb = $("wakeBtn"); if(wb) wb.click(); }
             reply("Wake up aayiten Ashik 👏 Sollu, enna pannanum?", { speak:true });
@@ -5450,7 +5459,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
 
 
 
-    /* zoha61 OpenUltron gaps: calendar local, web search, camera translate */
+    /* zoha62 OpenUltron gaps: calendar local, web search, camera translate */
     var calM=text.match(/calendar(?:la)?\s+(?:add|set)\s+(?:pannu\s*)?[:\-]?\s*(.+)$/i)||text.match(/event\s+add\s+(?:pannu\s*)?[:\-]?\s*(.+)$/i);
     if(calM){ try{var ev=JSON.parse(localStorage.getItem("zoha_calendar")||"[]");ev.push({text:calM[1].trim(),at:Date.now()});localStorage.setItem("zoha_calendar",JSON.stringify(ev.slice(-100)));reply("Calendar-la save panniten Ashik 📅 "+calM[1].trim()+" — indha device-la mattum dhaan, Google Calendar connect pannala.");}catch(e){reply("Calendar save panna mudiyala Ashik.");} return true; }
     if(/\bcalendar\b.*\b(kaami|show|enna|today|innaiku|list)\b/i.test(t)){ var ev2=[]; try{ev2=JSON.parse(localStorage.getItem("zoha_calendar")||"[]");}catch(e){} reply(ev2.length?("Calendar events Ashik 📅\n"+ev2.slice(-10).map(function(x){return "• "+x.text;}).join("\n")):"Calendar-la event edhuvum illa Ashik. 'calendar add pannu: naalaiku 10am class' nu sollu."); return true; }
@@ -6090,6 +6099,8 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
     if(wakeEnabled){ stopWakeRecognition(); wakePhase="busy"; }
     stopSpeaking();
     addMsg("user", text);
+    if(isStopAwake(text)){ sleepAwake(); return; }
+    if(/^(hi|hello|hey) zoha$/i.test(text.trim())){ awakeSleeping=false; convoActive=true; awakeStoppedSession=false; if(!wakeEnabled) enableWake(); else { stopWakeRecognition(); wakePhase="command"; startWakeRecognition("command"); } reply("Sollu Ashik, always awake dhaan kekuren."); return; }
     var shown = /sk-or-|nvapi-/.test(text) ? "(key maathiri iruku — step-la kaatala)" : (text.length > 70 ? text.slice(0,70) + "…" : text);
     logStep("run","Command vandhuchu: " + shown);
     if(runCommand(text)){
@@ -6219,7 +6230,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
     var resume = !wakeEnabled && (wakePrefOn() || !!wakeResumeLabel);
     wakeBtn.setAttribute("aria-pressed", wakeEnabled ? "true" : "false");
     wakeBtn.setAttribute("aria-label", wakeEnabled ? "Kekuren, Hi Zoha sollu. Wake OFF panna tap pannu" : "Hi Zoha kekuren ON pannu");
-    wakeBtn.textContent = wakeEnabled ? "● Kekuren… Hi Zoha sollu" : "Hi Zoha kekuren ON pannu";
+    wakeBtn.textContent = wakeEnabled ? "● Always awake — pesu Ashik" : "Hi Zoha kekuren ON pannu";
     if(row){ row.classList.toggle("on", !!wakeEnabled); row.classList.toggle("resume", !!resume); }
     if(resumeBtn){
       resumeBtn.hidden = !resume;
@@ -6567,7 +6578,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
   })();
   window.__zohaOwnerTest={ownerGateDecision:ownerGateDecision,cosine:cosine,bandFeature:bandFeature,avgFeature:avgFeature,denoiseFeature:denoiseFeature,verifyOwnerVoice:verifyOwnerVoice,ownerOn:ownerOn,hasPrint:function(){return !!ownerPrint();},isEnrolling:function(){return ownerEnrolling;},enrollOwnerVoice:enrollOwnerVoice,refreshOwnerUI:refreshOwnerUI,micErrorText:micErrorText};
 
-  function wakeHeard(command){
+  function wakeHeard(command){ awakeSleeping=false; convoActive=true;
     convoActive=true; convoMisses=0;
     if(!ownerGate()){ wakePhase="wake"; scheduleWakeRestart("wake",400); return; }
     wakeStatusMsg=""; setWakeUI();
@@ -6672,12 +6683,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
             var hit2 = matchWake(cmd);
             if(hit2 && !hit2.command){ wakeHeard(""); return; }
             if(hit2 && hit2.command) cmd = hit2.command;
-            if(/^\s*(bye|goodbye|podhum|pothum|stop pesu|conversation stop|pesuradha niruthu|sleep|thoongu|zoha sleep)\b/i.test(cmd)){
-              convoActive=false; wakePhase="wake";
-              logStep("ok","Conversation mudinjiduchu — marupadiyum Hi Zoha kekuren");
-              reply("Seri Ashik, conversation mudichiten. Marupadiyum pesalam-na Hello Zoha sollu, naan kekuren.");
-              return;
-            }
+            if(isStopAwake(cmd) || /^\s*(podhum|pothum|stop pesu|conversation stop|pesuradha niruthu)\b/i.test(cmd)){ sleepAwake(); return; }
             convoActive=true; convoMisses=0;
             wakePhase = "busy";
             logStep("ok","Voice command kettuchu");
@@ -6741,15 +6747,9 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
       wakeTimer = setTimeout(function(){
         if(wakeEnabled && wakePhase==="command"){
           stopWakeRecognition();
-          if(convoActive && convoMisses < 6){
-            convoMisses++;
-            logStep("info","Pesala Ashik — continuous conversation-la dhaan iruken, marupadiyum kekuren ("+convoMisses+"/6)");
-            setState("listening","Kekuren Ashik, pesu…","Mic tap thevai illa — direct-a pesu");
+          if(!awakeSleeping){ convoActive=true; convoMisses=0;
+            setState("listening","Kekuren Ashik, pesu…","Always awake — nirutha 'stop awake' sollu");
             startWakeRecognition("command");
-          }else{
-            convoActive=false; wakePhase="wake";
-            logStep("info","Romba neram pesala — marupadiyum Hello Zoha kekuren");
-            startWakeRecognition("wake");
           }
         }
       }, 12000);
@@ -6772,14 +6772,14 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
     if(listening && recognition){ try{ recognition.stop(); }catch(e){} }
     function go(){
       wakeEnabling = false;
-      wakeEnabled = true; wakePhase="wake"; wakeErrors=0; wakeRestartCount=0;
+      wakeEnabled = true; wakePhase=awakeSleeping?"wake":"command"; if(!awakeSleeping) convoActive=true; wakeErrors=0; wakeRestartCount=0;
       wakeResumeLabel=""; wakeStatusMsg="";
       setWakeUI();
       logStep("ok","Wake mode ON — Hi Zoha kekuren");
       startOwnerMonitor(); /* phone-la ulla skip aagum (mic conflict) */
       try{ if(localStorage.getItem("zoha_clap_wake")!=="off" && typeof startClapWake==="function" && !clap.on) setTimeout(function(){ if(wakeEnabled && !clap.on) startClapWake(true); }, 900); }catch(e){}
-      setState("listening","Hi Zoha kekuren Ashik","“Hi Zoha” sollu");
-      startWakeRecognition("wake");
+      if(awakeSleeping){ setState("idle","Thoonguren Ashik","Ezha 'Hi Zoha' sollu illa double clap pannu"); startWakeRecognition("wake"); }
+      else { setState("listening","Kekuren Ashik, pesu…","Always awake — nirutha 'stop awake' sollu"); startWakeRecognition("command"); }
     }
     function denied(err){
       wakeEnabling = false;
@@ -6799,7 +6799,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
     }else go();
   }
   function disableWake(reason){
-    convoActive=false;
+    convoActive=false; awakeStoppedSession=true; awakeSleeping=false;
     setWakePref(false); /* user OFF pannita pref-um OFF */
     wakeEnabled=false; wakePhase="off"; wakeResumeLabel=""; wakeStatusMsg="";
     stopWakeRecognition(); stopOwnerMonitor(); setWakeUI();
@@ -6825,14 +6825,14 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
      avoid panna) auto-enable. Honest: tap illaama mic start panna browser vidaadhu. */
   (function initWakePref(){
     setWakeUI();
-    if(!wakePrefOn()) return;
+    setWakePref(true); /* zoha62 entry-na always awake */
     /* zoha50: open pannadhume auto wake ON try; mic permission once kudutha
        apram ella open-layum automatic. Browser block panna first tap resume. */
     logStep("info","Wake pref ON save aayiruku — auto-enable try panren, block aana oru tap-la resume aagum");
     setWakeUI();
     var resumed=false;
     document.addEventListener("pointerdown", function(ev){
-      if(resumed || wakeEnabled || !wakePrefOn()) return;
+      if(resumed || wakeEnabled || awakeStoppedSession) return;
       var id = ev.target && ev.target.id;
       if(id==="wakeBtn" || id==="wakeResumeBtn" || id==="micBtn") return;
       if(ev.target && ev.target.closest && ev.target.closest("#wakeBtn,#wakeResumeBtn,#micBtn")) return;
@@ -6840,7 +6840,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
       logStep("info","First tap — wake resume panren Ashik");
       enableWake();
     }, true);
-    setTimeout(function(){ if(!wakeEnabled && wakePrefOn()) enableWake({auto:true}); }, 600);
+    setTimeout(function(){ if(!wakeEnabled && !awakeStoppedSession) enableWake({auto:true}); }, 600);
   })();
 
   /* ---------- speech in ---------- */
@@ -6848,7 +6848,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
     if(speakingNow || ("speechSynthesis" in window && window.speechSynthesis.speaking)){ bargeIn("mic"); return; }
     if(wakeEnabled){
       if(wakePhase==="command"){ stopWakeRecognition(); wakePhase="wake"; startWakeRecognition("wake"); }
-      else { stopWakeRecognition(); wakePhase="command"; logStep("run","Command kekuren — pesu Ashik"); startWakeRecognition("command"); }
+      else { awakeSleeping=false; convoActive=true; stopWakeRecognition(); wakePhase="command"; logStep("run","Command kekuren — pesu Ashik"); startWakeRecognition("command"); }
       return;
     }
     if(listening && recognition){
@@ -7509,7 +7509,7 @@ kick();setTimeout(kick,3200);
 document.addEventListener("pointerdown",function(e){if(e.clientY<76&&(e.clientX<84||e.clientX>innerWidth-220))show();},{passive:true});
 document.addEventListener("mousemove",function(e){if(e.clientY<64)show();},{passive:true});})();
 </script>
-<script>/* zoha61: idle clean, chrome only CHAT/menu/corner, steps brief */
+<script>/* zoha62: idle clean, chrome only CHAT/menu/corner, steps brief */
 (function(){document.body.classList.remove("zoha-tools","zoha-chrome");
 var p=document.querySelector(".step-panel");if(p)p.classList.remove("zoha-steps-live");
 /* corner hover only, not whole header/top */
@@ -7521,7 +7521,7 @@ document.addEventListener("mousemove",function(e){if(e.clientY<56&&(e.clientX<70
 mic:"micBtn",stop:"stopBtn",chat:"historyBtn",weather:"weatherMain",
 settings:function(){var b=document.getElementById("settingsBtn");if(b)b.click();},
 theme:function(id){var b=document.querySelector('[data-identity-option="'+id+'"]');if(b)b.click();}};</script>
-<!-- zoha61 REFERENCE STAGE: full 16:9 approved art base, baked text cleaned,
+<!-- zoha62 REFERENCE STAGE: full 16:9 approved art base, baked text cleaned,
      real thin HUD overlay in reference positions, animated particle/ring/wave.
      Root cause fix: orb-crop + recreated HUD never matched reference. -->
 <style>
@@ -7788,7 +7788,7 @@ document.addEventListener("keydown",function(e){
  if(e.key==="Escape")document.body.classList.remove("zoha-tools");});
 })();
 </script>
-<!-- zoha61 WIDE NEBULA (Reznikov reel): orb spreads wide horizontal nebula speaking/listening/thinking/entrance, SYSTEM CHECK ticks one by one then SYSTEM CLEAR. Capped 30fps, idle static = no lag. -->
+<!-- zoha62 WIDE NEBULA (Reznikov reel): orb spreads wide horizontal nebula speaking/listening/thinking/entrance, SYSTEM CHECK ticks one by one then SYSTEM CLEAR. Capped 30fps, idle static = no lag. -->
 <style>
 #z59Nebula{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 #z55 .z55-bg{transform-origin:50% 45%}
