@@ -1,9 +1,9 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "4.4",
-  "versionCode": 33,
-  "versionName": "4.2",
-  "website_version": "zoha34",
-  "notes": "Azii Zoha cloud brain main (NVIDIA/OpenRouter free), local brain optional OFF default no model download, Telegram free bot guide/token Settings only, superb Jarvis persona action-first confirm risky only. Website zoha34, phone v4.2/code33, laptop v4.4. Full free permanently."
+  "laptop_version": "4.5",
+  "versionCode": 34,
+  "versionName": "4.3",
+  "website_version": "zoha35",
+  "notes": "Azii Zoha natural voice barge-in interrupt (mic/wake/stop/wait while speaking stops TTS and listens, echo guard), role picker Friend/Interview/Tutor/Coach, natural short Tanglish. Cloud brain only NVIDIA/OpenRouter free, zero cost, no heavy model download, local brain optional OFF. Website zoha35, phone v4.3/code34, laptop v4.5."
 }

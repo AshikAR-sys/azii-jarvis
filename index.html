@@ -7,13 +7,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha34" />
+<meta name="azii-version" content="zoha35" />
 <meta name="theme-color" content="#150826" />
 
 
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha34"){q.set("v","zoha34");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha35"){q.set("v","zoha35");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -26,12 +26,12 @@ var st=localStorage.getItem("jarvis_style");
 if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.setAttribute("data-style",st);
 }catch(e){}})();
 </script>
-<link rel="icon" type="image/png" href="/api/icon?v=zoha34" />
+<link rel="icon" type="image/png" href="/api/icon?v=zoha35" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Azii Zoha" />
-<link rel="apple-touch-icon" href="/api/icon?v=zoha34" />
+<link rel="apple-touch-icon" href="/api/icon?v=zoha35" />
 <title>Azii Zoha</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1371,6 +1371,15 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       <a class="open-link" href="https://build.nvidia.com" target="_blank" rel="noopener noreferrer">NVIDIA free key ↗</a>
     </div>
   </div>
+  <h3>🎭 Zoha Role (Natural Voice)</h3>
+  <p class="hint">Role select pannu Ashik — pesura style maarum, Tanglish dhaan eppovum. Naan pesitu irukum bodhu <b>mic tap pannalum, "Hi Zoha" / "stop" / "wait" sonnalum</b> udane niruthi un command kekuren (barge-in). Cloud brain dhaan, heavy model download illa, full free.</p>
+  <div class="menu-row" role="group" aria-label="Zoha role select pannu">
+    <button class="toggle role-btn" type="button" data-role="friend" aria-pressed="true">💛 Friend</button>
+    <button class="toggle role-btn" type="button" data-role="interview" aria-pressed="false">🎤 Interview</button>
+    <button class="toggle role-btn" type="button" data-role="tutor" aria-pressed="false">📚 Tutor</button>
+    <button class="toggle role-btn" type="button" data-role="coach" aria-pressed="false">🏃 Coach</button>
+  </div>
+  <div class="sheet-msg show" id="roleMsg" role="status">Role: Friend — close friend maathiri pesuven Ashik.</div>
   <h3>☁ Cloud Brain Main + Local Brain Optional</h3>
   <p class="hint">Main brain <b style="color:var(--cyan2)">cloud dhaan Ashik: NVIDIA free, apram OpenRouter :free backup</b> — phone/laptop RAM/storage use aagadhu, full free.
   Local brain <b>default OFF</b>. Naan Ollama/model <b>download/install panna maaten</b>. Nee already vechiruka Ollama irundha mattum ON panni detect pannu; lightest existing model offline fallback-ku try aagum. OFF-na detect check kooda odadhu, zero lag. Website https-la irundhu local Ollama browser block panna vaippu iruku — laptop app-la dhaan local route reliable.</p>
@@ -1625,6 +1634,35 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     "Private details (PIN, phone number) ketkaadha, share-um pannaadha. " +
     "SUPERB JARVIS BEHAVIOUR: calm, sharp, confident, warm female friend. First direct badhil/action, apram chinna reason. Mudiyaadhu nu easy-a solladha, mudiyura vazhi sollu. Safe velaiku permission kekkadha, seidhu mudichidu; confirmation send/pay/delete/install/OTP/password risky vishayathuku mattum kelu. Fake success solladha. Cloud brain dhaan main (NVIDIA/OpenRouter free), local brain optional OFF, paid eppovum illa.";
 
+  /* zoha35: role picker + natural short Tanglish. Cloud brain, heavy model illa. */
+  var ZOHA_ROLES = {
+    friend:{label:"Friend", prompt:"ROLE: Friend. Close good friend maathiri warm, casual, caring Tanglish. Chinna joke ok. Reply 1-2 short sentence, natural-a pesu, lecture venaam."},
+    interview:{label:"Interview", prompt:"ROLE: Interview practice. Nee interviewer maathiri oru kelvi kelu, Ashik badhil sonna chinna feedback kodu, apram adutha kelvi. Tanglish-la easy-a kelu, encourage pannu. Oru time-la oru kelvi mattum, short-a."},
+    tutor:{label:"Tutor", prompt:"ROLE: Tutor. Easy Tanglish-la chinna chinna step-a solli kodu. Oru step mudinjadhum purinjidha-nu kelu. Example kodu, periya lecture venaam, short sentence dhaan."},
+    coach:{label:"Coach", prompt:"ROLE: Coach. Motivation + clear next step kodu. Chinna target, time vechu sollu. Tanglish-la energetic-a pesu, aana pressure venaam. Reply short-a irukanum."}
+  };
+  function currentRole(){ try{ var r=localStorage.getItem("zoha_role"); return ZOHA_ROLES[r]?r:"friend"; }catch(e){ return "friend"; } }
+  function rolePrompt(){ return " " + ZOHA_ROLES[currentRole()].prompt + " NATURAL VOICE: pesura maathiri short sentence, oru sentence-la oru vishayam. Ashik naduvula interrupt panna udane niruthi avan pudhu kelviku badhil sollu, pazhaya topic continue pannaadha."; }
+  function refreshRoleUI(){
+    var cur=currentRole();
+    document.querySelectorAll(".role-btn").forEach(function(b){
+      var on=b.getAttribute("data-role")===cur;
+      b.setAttribute("aria-pressed", on?"true":"false");
+      b.style.outline = on ? "2px solid var(--cyan2)" : "";
+    });
+    var m=document.getElementById("roleMsg");
+    if(m) m.textContent="Role: "+ZOHA_ROLES[cur].label+" — "+(cur==="friend"?"close friend maathiri pesuven Ashik.":cur==="interview"?"oru oru kelvi-a interview practice pannalaam Ashik.":cur==="tutor"?"chinna step-a solli tharen Ashik.":"chinna target vechu motivate panren Ashik.");
+  }
+  function setRole(id, announce){
+    if(!ZOHA_ROLES[id]) id="friend";
+    try{ localStorage.setItem("zoha_role", id); }catch(e){}
+    refreshRoleUI();
+    logStep("ok","Role: "+ZOHA_ROLES[id].label);
+    if(announce) reply("Seri Ashik, "+ZOHA_ROLES[id].label+" role-ku maariten. Sollu, enna venum?");
+    return id;
+  }
+  window.__zohaRoleTest={currentRole:currentRole,setRole:setRole,rolePrompt:rolePrompt,roles:Object.keys(ZOHA_ROLES)};
+
   var LS = {
     theme:"jarvis_theme", style:"jarvis_style", identity:"zoha_identity",
     font:"jarvis_font",
@@ -1632,7 +1670,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     provider:"jarvis_provider",
     voice:"jarvis_voice_reply", voiceName:"jarvis_voice_name",
     lang:"jarvis_lang",
-    usage:"jarvis_daily_usage", focus:"zoha_focus_today", pilot:"zoha_pilot_mode"
+    usage:"jarvis_daily_usage", focus:"zoha_focus_today", pilot:"zoha_pilot_mode", role:"zoha_role"
   };
 
   /* ---------- dom ---------- */
@@ -1654,6 +1692,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   var recognition = null;
   var listening = false;
   var wakeEnabled=false, wakePhase="off", wakeRec=null, wakeTimer=null, wakeErrors=0, ttsSeq=0, wakeLangFlip=false, lastHeard="", lastHeardAt=0;
+  var speakingNow=false, speakingText="", bargeArmed=false; /* zoha35 barge-in */
   var wakeRestartCount=0, wakeWatchdog=null, wakeHeardText="", wakeStatusMsg="", wakeResumeLabel="", wakeContinuousFailed=false, wakeEnabling=false; /* zoha27 */
   var aiHistory = []; // {role, content} for AI context only
   var pilotMode = false, pendingConfirm = null; // zoha15 pilot + risky-confirm state
@@ -2117,10 +2156,12 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   }
   function speak(text, onDone, force){
     var mySeq = ++ttsSeq;
-    if(wakeRec){ try{ wakeRec.stop(); }catch(e){} }
-    if((!voiceOn && !force) || !("speechSynthesis" in window)){ if(onDone) setTimeout(function(){ if(mySeq===ttsSeq) onDone(); },60); return; }
+    speakingText = String(text||""); speakingNow = true;
+    /* zoha35 barge-in: wake ON-na pesum bodhum mic kekum, interrupt vandha niruthum */
+    if(wakeEnabled && SR && !wakeRec){ wakePhase="barge"; startWakeRecognition("barge"); }
+    if((!voiceOn && !force) || !("speechSynthesis" in window)){ speakingNow=false; if(onDone) setTimeout(function(){ if(mySeq===ttsSeq) onDone(); },60); return; }
     var clean = spokenTanglish(text);
-    if(!clean){ if(onDone) onDone(); return; }
+    if(!clean){ speakingNow=false; if(onDone) onDone(); return; }
     if(clean.length > 420){ var cut = clean.lastIndexOf(". ", 420); clean = (cut > 120 ? clean.slice(0, cut + 1) : clean.slice(0, 420)) + " Meedhi, chat-la paaru Aashik."; }
     var chunks = splitSpeechChunks(clean);
     var voicesPool = [];
@@ -2139,8 +2180,10 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     var finished = false;
     function finish(){
       if(finished || mySeq !== ttsSeq) return; finished = true;
+      speakingNow=false; speakingText="";
+      if(wakePhase==="barge"){ stopWakeRecognition(); wakePhase="wake"; }
       if(onDone){ onDone(); return; }
-      if(wakeEnabled && wakePhase === "wake") startWakeRecognition("wake");
+      if(wakeEnabled && (wakePhase === "wake" || wakePhase === "barge")){ wakePhase="wake"; startWakeRecognition("wake"); }
       else if(!listening && !busy) idleStatus();
     }
     function speakChunk(idx, attempt){
@@ -2154,7 +2197,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       var started = false, settled = false;
       u.onstart = function(){
         started = true;
-        if(idx === 0){ logStep("info","Voice-la pesuren"); if(!listening) setState("speaking","Pesuren Ashik…","Stop panna Stop button tap pannu"); }
+        if(idx === 0){ logStep("info","Voice-la pesuren"); if(!listening) setState("speaking","Pesuren Ashik…","Interrupt panna mic tap pannu, illa Hi Zoha / stop sollu"); }
       };
       u.onend = function(){
         if(settled || mySeq !== ttsSeq) return; settled = true;
@@ -2203,8 +2246,34 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   }
   window.__zohaVoiceTest = { speak:speak, splitSpeechChunks:splitSpeechChunks, spokenTanglish:spokenTanglish, sortedVoices:sortedVoices, rankedVoices:rankedVoices, bestVoice:bestVoice, voiceQuality:voiceQuality, testVoice:testVoice };
   function stopSpeaking(){
+    speakingNow=false;
     if("speechSynthesis" in window) window.speechSynthesis.cancel();
   }
+  /* zoha35: barge-in — pesitu irukum bodhu interrupt vandha TTS niruthi command kekuren */
+  function bargeIn(source, command){
+    ttsSeq++; stopSpeaking(); speakingText="";
+    logStep("ok","Interrupt kettuchu ("+(source||"mic")+") — pesuradha niruthiten, kekuren Ashik");
+    if(command){ wakePhase="busy"; handleUserText(command); return; }
+    if(wakeEnabled){ stopWakeRecognition(); wakePhase="command"; setState("listening","Kekuren Ashik, pesu…","Command sollu"); setTimeout(function(){ startWakeRecognition("command"); },120); }
+    else { setState("listening","Kekuren Ashik, pesu…","Mic tap panni pesu"); micBtn.click(); }
+  }
+  function isBargePhrase(raw){
+    var t=normalizeWakeText(raw); if(!t) return null;
+    var hit=matchWake(raw);
+    if(hit) return {command:hit.command||""};
+    if(/^(stop|wait|niruthu|podhum|pothum|pause|oru nimisham|konjam iru|hey|hello)\b/.test(t))
+      return {command:t.replace(/^(stop|wait|niruthu|podhum|pothum|pause|oru nimisham|konjam iru)\s*/,"").trim()};
+    return null;
+  }
+  function echoGuard(raw){
+    /* Zoha pesuradhe mic ketta adhu interrupt illa — spoken words overlap adhigam-na ignore */
+    var heard=normalizeWakeText(raw).split(" ").filter(function(w){return w.length>2;});
+    if(!heard.length || !speakingText) return false;
+    var spoken=" "+normalizeWakeText(speakingText)+" ";
+    var overlap=heard.filter(function(w){ return spoken.indexOf(" "+w+" ")>=0; }).length;
+    return overlap/heard.length >= 0.7;
+  }
+  window.__zohaBargeTest={isBargePhrase:isBargePhrase,echoGuard:echoGuard,bargeIn:bargeIn};
   function reply(text, opts){
     addMsg("zoha", text, opts);
     var resumeWake = wakeEnabled && wakePhase==="busy";
@@ -4920,6 +4989,9 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
 
 
 
+    var roleM=t.match(/\b(friend|interview|tutor|coach)\s*(mode|role)?\b/) && /\b(mode|role|maar|maathu|vai|set)\b/.test(t) ? t.match(/\b(friend|interview|tutor|coach)\b/) : null;
+    if(roleM){ setRole(roleM[1], true); return true; }
+    if(/\b(role enna|enna role|role kaattu)\b/.test(t)){ reply("Ippo role: **"+ZOHA_ROLES[currentRole()].label+"** Ashik. Friend / Interview / Tutor / Coach — edhu venum-nu sollu, illa Settings-la select pannu."); return true; }
     var memM=text.match(/^(?:remember|nyabagam vechuko|memory save pannu|remember pannu)\s*[:\-]?\s+(.+)$/i);
     if(memM){ memAdd("about",memM[1]); reply("Nyabagam vechiten Ashik 🧠: **"+memM[1].trim()+"** (indha device-laye local, cloud illa)."); return true; }
     var prefM=text.match(/^enakku\s+(.+?)\s+(?:romba\s+)?pudikum/i);
@@ -5244,7 +5316,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       if(!model) throw new Error("local detect illa");
       return fetch(d.url+"/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},
         body:JSON.stringify({model:model,stream:false,options:{num_predict:300,temperature:0.4},
-          messages:[{role:"system",content:SYSTEM_PROMPT},{role:"user",content:normalizeTanglishInput(question)}]})});
+          messages:[{role:"system",content:SYSTEM_PROMPT+rolePrompt()},{role:"user",content:normalizeTanglishInput(question)}]})});
     }).then(function(r){ if(!r.ok) throw new Error("local http "+r.status); return r.json(); })
       .then(function(j){ var t=String((j.message||{}).content||"").trim();
         if(!t) throw new Error("local empty"); return t; });
@@ -5287,7 +5359,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     var order=providerOrder().filter(function(p){ return !!getKey(p); });
     if(!order.length) return Promise.resolve("Cloud brain key innum podala Ashik. Zoha Settings-la NVIDIA/OpenRouter free key podu, apram Telegram-la kelu.");
     var p=PROVIDERS[order[0]], model=(p.models||[p.model])[0], isNv=order[0]==="nvidia";
-    var messages=[{role:"system",content:SYSTEM_PROMPT},{role:"user",content:normalizeTanglishInput(text)}];
+    var messages=[{role:"system",content:SYSTEM_PROMPT+rolePrompt()},{role:"user",content:normalizeTanglishInput(text)}];
     return fetch(p.endpoint,{method:"POST",
       headers:isNv?{"Content-Type":"application/json"}:{"Content-Type":"application/json","Authorization":"Bearer "+getKey(order[0])},
       body:JSON.stringify(isNv?{provider:"nvidia",key:getKey(order[0]),model:model,messages:messages,max_tokens:500,temperature:0.5}
@@ -5415,7 +5487,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     latestBubble.innerHTML = typingEl.innerHTML;
 
     aiHistory.push({ role:"user", content:normalizeTanglishInput(question) }); // variants canonical Tanglish-a AI-ku, chat-la original dhaan
-    var messages = [{ role:"system", content:SYSTEM_PROMPT + (memSummary() ? " ASHIK MEMORY (local): "+memSummary() : "") }]
+    var messages = [{ role:"system", content:SYSTEM_PROMPT + rolePrompt() + (memSummary() ? " ASHIK MEMORY (local): "+memSummary() : "") }]
       .concat(aiHistory.slice(-6));
 
     var errors = [];
@@ -5990,8 +6062,8 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   function startWakeRecognition(mode){
     if(!wakeEnabled || !SR) return;
     if(wakeRec) return;
-    if("speechSynthesis" in window && window.speechSynthesis.speaking){
-      /* pesitu irukum bodhu mic start panna mudiyadhu — konjam wait panni retry, OFF aagadhu */
+    if(mode!=="barge" && "speechSynthesis" in window && window.speechSynthesis.speaking){
+      /* pesitu irukum bodhu normal mic wait pannum; barge mode mattum pesum bodhum kekum */
       scheduleWakeRestart(mode, 600); return;
     }
     wakePhase = mode;
@@ -6039,6 +6111,14 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
         lastHeard=heard; lastHeardAt=Date.now();
         logStep("info","Kettadhu: “" + heard.slice(0,90) + "”");
         showHeard(heard); /* zoha27: heard text pill-laye visible */
+      }
+      if(mode==="barge"){
+        for(var b=0;b<transcripts.length;b++){
+          if(echoGuard(transcripts[b])) continue;
+          var bp=isBargePhrase(transcripts[b]);
+          if(bp){ settled=true; clearWakeWatchdog(); bargeIn("voice", bp.command); return; }
+        }
+        return;
       }
       if(mode==="wake"){
         for(var k=0;k<transcripts.length;k++){
@@ -6101,6 +6181,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       clearWakeWatchdog();
       listening = false; micBtn.classList.remove("listening");
       if(!wakeEnabled || settled) return;
+      if(mode==="barge" && !speakingNow) return;
       if(wakePhase===mode) scheduleWakeRestart(mode, 120); /* zoha27: gap 250 -> 120ms */
     };
     try{ rec.start(); }
@@ -6176,6 +6257,10 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     logStep("info", reason || "Wake mode OFF panniten");
     if(!busy) idleStatus();
   }
+  document.querySelectorAll(".role-btn").forEach(function(b){
+    b.addEventListener("click", function(){ setRole(b.getAttribute("data-role"), true); });
+  });
+  refreshRoleUI();
   if(wakeBtn) wakeBtn.addEventListener("click", function(){
     if(wakeEnabled) disableWake();
     else enableWake();
@@ -6208,6 +6293,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
 
   /* ---------- speech in ---------- */
   micBtn.addEventListener("click", function(){
+    if(speakingNow || ("speechSynthesis" in window && window.speechSynthesis.speaking)){ bargeIn("mic"); return; }
     if(wakeEnabled){
       if(wakePhase==="command"){ stopWakeRecognition(); wakePhase="wake"; startWakeRecognition("wake"); }
       else { stopWakeRecognition(); wakePhase="command"; logStep("run","Command kekuren — pesu Ashik"); startWakeRecognition("command"); }
