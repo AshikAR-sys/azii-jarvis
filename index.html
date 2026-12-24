@@ -7,13 +7,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha53" />
+<meta name="azii-version" content="zoha54" />
 <meta name="theme-color" content="#150826" />
 
 
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha53"){q.set("v","zoha53");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha54"){q.set("v","zoha54");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -26,12 +26,12 @@ var st=localStorage.getItem("jarvis_style");
 if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.setAttribute("data-style",st);
 }catch(e){}})();
 </script>
-<link rel="icon" type="image/png" href="/api/icon?v=zoha53" />
+<link rel="icon" type="image/png" href="/api/icon?v=zoha54" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Azii Zoha" />
-<link rel="apple-touch-icon" href="/api/icon?v=zoha53" />
+<link rel="apple-touch-icon" href="/api/icon?v=zoha54" />
 <title>Azii Zoha</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1420,6 +1420,17 @@ header:hover .head-actions,header:hover #menuBtn,header:focus-within .head-actio
 .hero[data-state="speaking"] .core-img,body[data-zoha-state="speaking"] .core-img{animation:zoha53Speak .75s ease-in-out infinite alternate!important}
 @media(max-width:899px){.hero{width:min(94vw,56dvh)!important;top:42%!important}.top-hud{left:16px!important;top:72px!important}.hud-time{font-size:30px!important}.lower{bottom:16px!important}.mic-row{gap:22px!important}}
 @media(prefers-reduced-motion:reduce){header .head-actions,header #menuBtn{transition:none!important}}
+</style><style>/* zoha54 idle ONLY reference: strip all chrome, Ashik real laptop video fix */
+#briefBtn,#installDesktopBtn,.composer,.wake-row,.conn-row,.pilot-row,.away-row,.state-chip,.hud-wave,.char-sub,.latest,.mic-label,.mobile-tools{display:none!important}
+body.zoha-tools .composer{display:flex!important}
+body.zoha-tools .wake-row{display:flex!important}
+body.zoha-tools #briefBtn,body.zoha-tools #installDesktopBtn{display:inline-flex!important}
+header .head-actions,header #menuBtn{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha-tools header .head-actions,body.zoha-tools header #menuBtn{opacity:.92!important;visibility:visible!important;pointer-events:auto!important}
+.step-panel{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+.step-panel.zoha-steps-live{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+.brand small{display:none!important}
+.hud-weather .w-sub{display:none!important}
 </style></head>
 <body>
 <button id="briefBtn" type="button" aria-expanded="false" aria-controls="briefSheet" aria-label="Morning Brief dashboard open pannu"><span class="sun" aria-hidden="true">☀</span><span>Morning Brief</span></button>
@@ -2201,7 +2212,7 @@ header:hover .head-actions,header:hover #menuBtn,header:focus-within .head-actio
     var p=document.querySelector(".step-panel"); if(!p) return;
     p.classList.add("zoha-steps-live");
     if(zohaStepHideTimer) clearTimeout(zohaStepHideTimer);
-    zohaStepHideTimer=setTimeout(function(){ p.classList.remove("zoha-steps-live"); },10000);
+    zohaStepHideTimer=setTimeout(function(){ p.classList.remove("zoha-steps-live"); },4000);
   }
   function logStep(kind, text){
     if(!stepListEl) return;
@@ -7465,6 +7476,14 @@ kick();setTimeout(kick,3200);
 (function(){var t=0;function show(){document.body.classList.add("zoha-chrome");clearTimeout(t);t=setTimeout(function(){document.body.classList.remove("zoha-chrome");},4500);}
 document.addEventListener("pointerdown",function(e){if(e.clientY<76&&(e.clientX<84||e.clientX>innerWidth-220))show();},{passive:true});
 document.addEventListener("mousemove",function(e){if(e.clientY<64)show();},{passive:true});})();
+</script>
+<script>/* zoha54: idle clean, chrome only CHAT/menu/corner, steps brief */
+(function(){document.body.classList.remove("zoha-tools","zoha-chrome");
+var p=document.querySelector(".step-panel");if(p)p.classList.remove("zoha-steps-live");
+/* corner hover only, not whole header/top */
+var t=0;function show(){document.body.classList.add("zoha-chrome");clearTimeout(t);t=setTimeout(function(){document.body.classList.remove("zoha-chrome")},3500)}
+document.addEventListener("mousemove",function(e){if(e.clientY<56&&(e.clientX<70||e.clientX>innerWidth-70))show()},{passive:true});
+})();
 </script>
 </body>
 </html>
