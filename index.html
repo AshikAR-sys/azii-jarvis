@@ -20,7 +20,7 @@ if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.sea
 (function(){try{
 try{localStorage.removeItem("jarvis_theme");}catch(e){}
 var idn=localStorage.getItem("zoha_identity");
-if(["aurora","bloom","orbit"].indexOf(idn)<0){idn="aurora";try{localStorage.setItem("zoha_identity","aurora");}catch(e){}}
+if(!localStorage.getItem("zoha_exact63")){idn="orbit";try{localStorage.setItem("zoha_identity","orbit");localStorage.setItem("zoha_exact63","1");}catch(e){}}else if(["aurora","bloom","orbit"].indexOf(idn)<0){idn="orbit";}
 document.documentElement.setAttribute("data-identity",idn);
 var st=localStorage.getItem("jarvis_style");
 if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.setAttribute("data-style",st);
