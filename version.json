@@ -1,8 +1,8 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "3.9",
-  "notes": "Azii Zoha zoha26 / v3.9: phone light-fast layout (no desktop heavy effects, blur/particles cut, adaptive FPS), desktop wide premium unchanged, low RAM, full free, key Settings only.",
+  "laptop_version": "4.0",
+  "notes": "Azii Zoha v4.0 laptop: Anywhere access (Tailscale free, enga irundhalum phone-la irundhu laptop command, same WiFi thevai illa), PIN pair + token, command queue, public IP block. Phone 3.9/code30, website zoha26.",
   "versionCode": 30,
   "versionName": "3.9"
 }
