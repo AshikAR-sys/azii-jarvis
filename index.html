@@ -3955,7 +3955,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   var QUALITY = {
     high:     { scale:1,    dprCap:1.25, idleGap:50,  activeGap:33 },
     balanced: { scale:0.55, dprCap:1,    idleGap:100, activeGap:50 },
-    low:      { scale:0.35, dprCap:1,    idleGap:125, activeGap:66 }
+    low:      { scale:0.35, dprCap:1,    idleGap:100, activeGap:50 }
   };
   function qualityTier(){
     var mobile = window.innerWidth < 760;
@@ -5627,8 +5627,8 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   var lowEnd = saveData || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
   function isMobile(){ return window.innerWidth < 700; }
   function qScale(){ var q=window.__zohaQuality; return q&&q.scale?q.scale:1; }
-  function orbCount(){ return Math.round((isMobile() ? 140 : (lowEnd ? 320 : 520)) * qScale()); }
-  function starCount(){ return Math.round((isMobile() ? 40 : (lowEnd ? 70 : 140)) * qScale()); }
+  function orbCount(){ return Math.round((isMobile() ? 260 : (lowEnd ? 320 : 520)) * qScale()); }
+  function starCount(){ return Math.round((isMobile() ? 70 : (lowEnd ? 70 : 140)) * qScale()); }
 
   /* state tint blended over the theme colours */
   var STATE_TINT = {
