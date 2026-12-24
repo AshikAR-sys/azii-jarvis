@@ -3,7 +3,7 @@
 var CACHE="zoha33-offline";
 self.addEventListener("install",function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){
-    return c.addAll(["/?v=zoha33","/manifest.webmanifest","/icon-192.png","/icon-512.png"]).catch(function(){});
+    return c.addAll(["/?v=zoha33","/manifest.webmanifest","/api/icon"]).catch(function(){});
   }).then(function(){ return self.skipWaiting(); }));
 });
 self.addEventListener("activate",function(e){
