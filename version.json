@@ -1,9 +1,9 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "7.0",
+  "laptop_version": "7.1",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha64",
-  "notes": "Azii Zoha zoha64 + Laptop v7.0: exact orb crop only, baked HUD duplicate illa, real overlay once; Z bold vittu vittu glow, particles/rings/satellites continuous rotate, Z stable, voice wide return; chat tappable."
+  "website_version": "zoha65",
+  "notes": "Azii Zoha zoha65 + Laptop v7.1: orb exact proportion shrink, ring HUD overlap illa, chat canvas mela, local reply instant, Z strong glow, satellites/rings live rotate, speech continuous kekum."
 }

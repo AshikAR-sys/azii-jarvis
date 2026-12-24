@@ -7,13 +7,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha64" />
+<meta name="azii-version" content="zoha65" />
 <meta name="theme-color" content="#150826" />
 
 
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha64"){q.set("v","zoha64");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha65"){q.set("v","zoha65");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -26,12 +26,12 @@ var st=localStorage.getItem("jarvis_style");
 if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.setAttribute("data-style",st);
 }catch(e){}})();
 </script>
-<link rel="icon" type="image/png" href="/api/icon?v=zoha64" />
+<link rel="icon" type="image/png" href="/api/icon?v=zoha65" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Azii Zoha" />
-<link rel="apple-touch-icon" href="/api/icon?v=zoha64" />
+<link rel="apple-touch-icon" href="/api/icon?v=zoha65" />
 <title>Azii Zoha</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -5162,13 +5162,13 @@ function draw(now){requestAnimationFrame(draw);if(document.hidden)return;
  var id=document.documentElement.getAttribute("data-identity")||"orbit";
  var cols=COL[id]||COL.orbit,s=document.body.dataset.z55State||"idle";
  var CX=W*.5,CY=H*.45,R=Math.min(W,H)*.335;
- var sp=s==="speaking"?2.2:s==="listening"?1.4:(s==="thinking"||s==="working")?1.7:1;
+ var sp=s==="speaking"?3.4:s==="listening"?2.2:(s==="thinking"||s==="working")?2.6:1.8;
  ctx.globalCompositeOperation="lighter";
  for(var k=0;k<3;k++){var tilt=-.42+k*.3,rx=R*(1.22+k*.16),ry=R*(.44+k*.11);
   ctx.beginPath();ctx.ellipse(CX,CY,rx,ry,tilt,0,6.283);
   ctx.strokeStyle=cols[0];ctx.globalAlpha=.28;ctx.lineWidth=1;
-  ctx.setLineDash([2,8]);ctx.lineDashOffset=-now/(34-k*7)*sp;ctx.stroke();ctx.setLineDash([]);
-  for(var j=0;j<3;j++){var a=now/(2600+k*900)*sp*(k%2?-1:1)+j*2.094+k;
+  ctx.setLineDash([2,8]);ctx.lineDashOffset=-now/(16-k*3)*sp;ctx.stroke();ctx.setLineDash([]);
+  for(var j=0;j<3;j++){var a=now/(1500+k*550)*sp*(k%2?-1:1)+j*2.094+k;
    var ex=Math.cos(a)*rx,ey=Math.sin(a)*ry;
    var x=CX+ex*Math.cos(tilt)-ey*Math.sin(tilt),y=CY+ex*Math.sin(tilt)+ey*Math.cos(tilt);
    var r=j===0?3.2:2;ctx.globalAlpha=.95;ctx.fillStyle=cols[1];
@@ -8095,6 +8095,56 @@ try{new MutationObserver(function(){
  var t=((cap&&cap.textContent)||"")+" "+((st&&st.textContent)||"");
  if(/system check/i.test(t))runTicks();
 }).observe(document.body,{subtree:true,childList:true,characterData:true});}catch(e){}
+})();
+</script>
+<style>/* zoha65 exact proportion, no overlap, chat above canvas, strong Z */
+#z55 .z55-bg{left:20%!important;top:1%!important;width:60%!important;height:60%!important;object-fit:contain!important}
+#z59Nebula,#z55Canvas,#z64Sat{left:17%!important;top:-2%!important;width:66%!important;height:66%!important;right:auto!important;bottom:auto!important}
+#z63Z{top:31%!important;font-size:clamp(72px,13dvh,132px)!important;font-weight:900!important;color:#fff8e6!important;
+ text-shadow:0 0 8px #fff,0 0 24px rgba(245,197,107,1),0 0 58px rgba(245,197,107,.95),0 0 110px rgba(245,197,107,.65)!important;
+ animation:z65Zglow 1.8s ease-in-out infinite!important}
+@keyframes z65Zglow{0%,100%{opacity:.9;filter:brightness(1)}50%{opacity:1;filter:brightness(1.55)}}
+html[data-identity="aurora"] #z63Z{text-shadow:0 0 8px #fff,0 0 24px rgba(56,189,248,1),0 0 58px rgba(56,189,248,.95),0 0 110px rgba(56,189,248,.65)!important}
+html[data-identity="bloom"] #z63Z{text-shadow:0 0 8px #fff,0 0 24px rgba(253,164,175,1),0 0 58px rgba(253,164,175,.95),0 0 110px rgba(253,164,175,.65)!important}
+#z55 .z55-left,#z55 .z55-right{z-index:20!important}
+#z55 .z55-controls{bottom:13%!important;z-index:30!important}
+#z55 .z55-caption{bottom:2.6%!important;z-index:30!important}
+#z55Wave{bottom:6.4%!important;z-index:30!important}
+.app{z-index:auto!important}
+.scrim{z-index:290!important}.sheet{z-index:300!important}
+body.zoha-tools .lower{z-index:280!important;background:rgba(3,10,22,.94)!important}
+#z63Picker{z-index:310!important}
+@media(max-width:700px){#z55 .z55-bg{left:5%!important;width:90%!important;height:52%!important;top:8%!important}
+#z59Nebula,#z55Canvas,#z64Sat{left:2%!important;width:96%!important;height:58%!important;top:5%!important}
+#z63Z{top:34%!important}}
+</style>
+<script>/* zoha65 instant local + thinking watchdog + continuous speech */
+(function(){
+ var LOCAL=[[/\b(un peru enna|un peyar enna|nee yaaru|ne yaaru|who are you|your name)\b/i,"En peru Azii Zoha Ashik"],
+  [/^\s*(hi|hello|hey|vanakkam|hai)\b/i,"Vanakkam Ashik! Sollu, enna pannanum?"]];
+ document.addEventListener("submit",function(e){
+  if(!e.target||e.target.id!=="composer")return;
+  var inp=document.getElementById("textInput"),txt=(inp&&inp.value||"").trim();
+  for(var i=0;i<LOCAL.length;i++)if(LOCAL[i][0].test(txt)){
+   e.preventDefault();e.stopImmediatePropagation();if(inp)inp.value="";
+   var cap=document.querySelector(".z55-caption");if(cap)cap.textContent=LOCAL[i][1];
+   var chat=document.getElementById("chat");
+   if(chat){var u=document.createElement("div");u.className="msg user";u.textContent=txt;chat.appendChild(u);
+    var a=document.createElement("div");a.className="msg zoha";a.textContent=LOCAL[i][1];chat.appendChild(a);chat.scrollTop=chat.scrollHeight;}
+   try{var u2=new SpeechSynthesisUtterance(LOCAL[i][1]);u2.lang="en-IN";speechSynthesis.cancel();speechSynthesis.speak(u2);}catch(err){}
+   document.body.dataset.z55State="speaking";
+   setTimeout(function(){document.body.dataset.z55State="listening";if(cap)cap.textContent="Kekuren Ashik, pesu…";},2600);
+   return;}
+ },true);
+ var thinkSince=0;
+ setInterval(function(){
+  var st=document.body.dataset.z55State||"";
+  if(st==="thinking"||st==="working"){if(!thinkSince)thinkSince=Date.now();
+   if(Date.now()-thinkSince>25000){thinkSince=0;document.body.dataset.z55State="listening";
+    var cap=document.querySelector(".z55-caption");if(cap)cap.textContent="Reply late aagudhu Ashik, marupadiyum kelu — kekuren.";
+    var sb=document.getElementById("sendBtn");if(sb)sb.disabled=false;}}
+  else thinkSince=0;
+ },1000);
 })();
 </script>
 </body>
