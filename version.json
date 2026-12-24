@@ -1,9 +1,9 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "6.3",
+  "laptop_version": "6.4",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha57",
-  "notes": "Azii Zoha zoha57 + Laptop v6.3: AI thinking/reasoning leak fix, final Tanglish answer only, enable_thinking false, clean idle/key persistence preserved."
+  "website_version": "zoha58",
+  "notes": "Azii Zoha zoha58 + Laptop v6.4: answer quality fix, direct Tanglish first sentence, few-shot examples, no code unless asked, one-line obey, temp 0.2, clean idle/key/no lag preserved."
 }
