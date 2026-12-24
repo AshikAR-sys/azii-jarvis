@@ -1,9 +1,9 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "6.6",
+  "laptop_version": "6.7",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha60",
-  "notes": "Azii Zoha zoha60 + Laptop v6.6: particle cloud only spreads wide+swirls (art/Z/HUD undistorted), 13-check tick panel bright replacing settled panel then SYSTEM CLEAR hold, weather cache no KEDAIKALA flip, mic glow theme colour, sleep command, clean idle/key/no lag."
+  "website_version": "zoha61",
+  "notes": "Azii Zoha zoha61 + Laptop v6.7: OpenUltron gaps - calendar local events, web search, camera translate (free vision), particle-only wide, system clear, clean idle/key/no lag."
 }
