@@ -7,11 +7,11 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha14" />
+<meta name="azii-version" content="zoha15" />
 <meta name="theme-color" content="#000000" />
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha14"){q.set("v","zoha14");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha15"){q.set("v","zoha15");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -366,6 +366,17 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   .wake-btn{flex:none;border:1px solid rgba(var(--accent2-rgb),.45);background:rgba(var(--accent2-rgb),.12);color:var(--text);border-radius:999px;padding:8px 13px;font:600 12.5px var(--font-ui);cursor:pointer}
   .wake-btn[aria-pressed="true"]{background:rgba(52,211,153,.22);border-color:rgba(52,211,153,.75);box-shadow:0 0 16px rgba(52,211,153,.35)}
   .wake-note{font:500 10.5px/1.35 var(--font-ui);color:var(--faint);text-align:left}
+  /* zoha15 pilot mode */
+  .pilot-row{display:flex;align-items:center;gap:9px;margin-top:7px}
+  .pilot-btn{flex:none;border:1px solid rgba(var(--accent2-rgb),.45);background:rgba(var(--accent2-rgb),.12);color:var(--text);border-radius:999px;padding:8px 13px;font:600 12.5px var(--font-ui);cursor:pointer}
+  .pilot-btn[aria-pressed="true"]{background:rgba(251,191,36,.22);border-color:rgba(251,191,36,.8);box-shadow:0 0 16px rgba(251,191,36,.35)}
+  .pilot-note{font:500 10.5px/1.35 var(--font-ui);color:var(--faint);text-align:left}
+  /* zoha15 system check: particle orb expands while checking, settles after */
+  #orbCanvas{transition:transform .95s cubic-bezier(.22,1,.36,1),filter .95s ease;transform-origin:50% 50%}
+  .hero.system-checking #orbCanvas{transform:scale(1.09);filter:brightness(1.22) saturate(1.15)}
+  .hero.system-checking .halo{filter:brightness(1.45)}
+  .hero.system-checking .ring-rot,.hero.system-checking .ring-dash,.hero.system-checking .ring-ticks{filter:brightness(1.4) drop-shadow(0 0 6px rgba(var(--glow-rgb),.75))}
+  @media (prefers-reduced-motion:reduce){#orbCanvas{transition:none}.hero.system-checking #orbCanvas{transform:scale(1.05)}}
   .hero{width:min(68%,280px,20dvh)}
   .latest{min-height:76px;max-height:90px}
   @media (max-width:480px){.hero{width:min(64%,260px,18dvh)}.wake-note{font-size:10px}}
@@ -495,7 +506,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   .brief-focus-row .brief-mini-btn{margin-top:10px}
   #briefFocusMsg{margin-top:10px;font-size:13px;color:var(--ok)}
 
-  /* ---------- zoha14 Zoha Identity (main): Aurora Z / Bloom / Orbit ---------- */
+  /* ---------- zoha15 Zoha Identity (main): Aurora Z / Bloom / Orbit ---------- */
   :root[data-identity="aurora"]{--accent:#2dd4bf;--accent2:#a5f3fc;--accent-deep:#8b7cff;--glow-rgb:45,212,191;--accent2-rgb:139,124,255;--text:#ecfeff;--muted:#a7c8d8;--faint:#6f93a8;--heading:#f0fdff;--on-accent:#04211d;--line:rgba(45,212,191,.30);--line2:rgba(139,124,255,.62);--panel:rgba(6,24,36,.62);--sheet-a:#0b1b2b;--sheet-b:#030a14;--field-bg:rgba(5,20,32,.85);--select-bg:#0b2438;--code-bg:rgba(5,20,32,.72);--user-bg:linear-gradient(135deg,#0f766e,#6d5df6);--user-text:#ecfeff;--user-who:#a5f3fc;--track:#ccfbf1;--cyan:#2dd4bf;--cyan2:#a5f3fc;--cyan-dim:#14b8a6}
   :root[data-identity="bloom"]{--accent:#e8a598;--accent2:#f5c6a5;--accent-deep:#9d4e63;--glow-rgb:232,165,152;--accent2-rgb:245,198,165;--text:#fff5ef;--muted:#d8b4ac;--faint:#a07a76;--heading:#fff8f2;--on-accent:#33121c;--line:rgba(232,165,152,.30);--line2:rgba(245,198,165,.62);--panel:rgba(36,16,26,.62);--sheet-a:#1e0f18;--sheet-b:#0d050b;--field-bg:rgba(32,14,24,.85);--select-bg:#331826;--code-bg:rgba(32,14,24,.72);--user-bg:linear-gradient(135deg,#9d4e63,#c97b5a);--user-text:#fff5ef;--user-who:#f5c6a5;--track:#ffe4d6;--cyan:#e8a598;--cyan2:#f5c6a5;--cyan-dim:#c97b5a}
   :root[data-identity="orbit"]{--accent:#cbd6e6;--accent2:#eef4ff;--accent-deep:#7ea0d8;--glow-rgb:126,160,216;--accent2-rgb:203,214,230;--text:#f2f6ff;--muted:#aebdd6;--faint:#7787a6;--heading:#ffffff;--on-accent:#0a1226;--line:rgba(203,214,230,.30);--line2:rgba(238,244,255,.62);--panel:rgba(10,18,38,.64);--sheet-a:#0a1226;--sheet-b:#030612;--field-bg:rgba(8,16,34,.85);--select-bg:#14213f;--code-bg:rgba(8,16,34,.72);--user-bg:linear-gradient(135deg,#24365e,#5b7cb8);--user-text:#f2f6ff;--user-who:#cbd6e6;--track:#eef4ff;--cyan:#cbd6e6;--cyan2:#eef4ff;--cyan-dim:#7ea0d8}
@@ -608,6 +619,10 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       <button class="wake-btn" id="wakeBtn" type="button" aria-pressed="false">🎙 Hi Zoha kekuren</button>
       <span class="wake-note" id="wakeNote">On panna, “Hi Zoha” sonna reply pannuven. Tab open + mic permission venum; tab close panna kekadhu.</span>
     </div>
+    <div class="pilot-row">
+      <button class="pilot-btn" id="pilotBtn" type="button" aria-pressed="false">✈ Pilot mode OFF</button>
+      <span class="pilot-note" id="pilotNote">“Pilot mode on” sollu. Website-la site/search/song open pannuven; PC app click/type-ku desktop app dhaan pilot route.</span>
+    </div>
     <div class="mic-row">
       <button class="side-btn stop-btn" id="stopBtn" type="button" aria-label="Voice stop pannu">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2.5"/></svg>
@@ -642,6 +657,8 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     <button class="chip" type="button" data-cmd="Aurora mode"><b>✦ Aurora Z</b> mode<span class="arr" aria-hidden="true">›</span></button>
     <button class="chip" type="button" data-cmd="Bloom mode"><b>❀ Bloom</b> mode<span class="arr" aria-hidden="true">›</span></button>
     <button class="chip" type="button" data-cmd="Orbit mode"><b>☾ Orbit</b> mode<span class="arr" aria-hidden="true">›</span></button>
+    <button class="chip" type="button" data-cmd="Pilot mode on"><b>✈ Pilot mode</b> on pannu<span class="arr" aria-hidden="true">›</span></button>
+    <button class="chip" type="button" data-cmd="System check pannu"><b>◉ System check</b> pannu<span class="arr" aria-hidden="true">›</span></button>
     <button class="chip" type="button" data-cmd="Morning brief sollu"><b>☀ Morning Brief</b> sollu<span class="arr" aria-hidden="true">›</span></button>
     <button class="chip" type="button" data-cmd="Azii Music open pannu"><b>Azii Music</b> open pannu<span class="arr" aria-hidden="true">›</span></button>
     <button class="chip" type="button" data-cmd="Madrasa site open pannu"><b>Madrasa</b> site open pannu<span class="arr" aria-hidden="true">›</span></button>
@@ -933,7 +950,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     provider:"jarvis_provider",
     voice:"jarvis_voice_reply", voiceName:"jarvis_voice_name",
     lang:"jarvis_lang",
-    usage:"jarvis_daily_usage", focus:"zoha_focus_today"
+    usage:"jarvis_daily_usage", focus:"zoha_focus_today", pilot:"zoha_pilot_mode"
   };
 
   /* ---------- dom ---------- */
@@ -946,7 +963,8 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       menuSheet=$("menuSheet"), historySheet=$("historySheet"), briefSheet=$("briefSheet"), latestBubble=$("latestBubble"),
       orKeyInput=$("orKey"), nvKeyInput=$("nvKey"), providerSelect=$("providerSelect"),
       settingsMsg=$("settingsMsg"), notesList=$("notesList"), keyDot=$("keyDot"),
-      balanceBtn=$("balanceBtn"), balanceResult=$("balanceResult"), wakeBtn=$("wakeBtn"), wakeNote=$("wakeNote");
+      balanceBtn=$("balanceBtn"), balanceResult=$("balanceResult"), wakeBtn=$("wakeBtn"), wakeNote=$("wakeNote"),
+      pilotBtn=$("pilotBtn"), pilotNote=$("pilotNote");
 
   /* ---------- state ---------- */
   var voiceOn = true;
@@ -955,9 +973,11 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   var listening = false;
   var wakeEnabled=false, wakePhase="off", wakeRec=null, wakeTimer=null, wakeErrors=0, ttsSeq=0, wakeLangFlip=false, lastHeard="", lastHeardAt=0;
   var aiHistory = []; // {role, content} for AI context only
+  var pilotMode = false, pendingConfirm = null; // zoha15 pilot + risky-confirm state
 
   try{
     voiceOn = localStorage.getItem(LS.voice) !== "off";
+    pilotMode = localStorage.getItem(LS.pilot) === "on";
     var savedLang = localStorage.getItem(LS.lang);
     langSelect.value = "en-IN"; // Tanglish mattum dhaan, saved vera language discard
     if(savedLang && savedLang !== "en-IN") localStorage.removeItem(LS.lang);
@@ -1299,6 +1319,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     });
     return out.join(" ").replace(/\s+/g, " ").replace(/,\./g, ".").replace(/\.\./g, ".").replace(/\s+([,.!?])/g, "$1").trim();
   }
+  window.__zohaPilotTest = { needsPcControl:needsPcControl, riskyKind:riskyKind, checkPendingConfirm:checkPendingConfirm, setPilotMode:setPilotMode, get pilotMode(){ return pilotMode; }, get pendingConfirm(){ return pendingConfirm; } };
   window.__zohaTanglishTest = { normalizeTanglishInput:normalizeTanglishInput, spokenTanglish:spokenTanglish, voiceScore:voiceScore, isMatureFemaleVoice:isMatureFemaleVoice, isYoungVoice:isYoungVoice, sortedVoices:sortedVoices };
   function speak(text, onDone, force){
     var mySeq = ++ttsSeq;
@@ -1332,7 +1353,8 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     addMsg("zoha", text, opts);
     var resumeWake = wakeEnabled && wakePhase==="busy";
     if(!opts || opts.speak !== false){
-      speak(text, resumeWake ? function(){ if(wakeEnabled){ wakePhase="wake"; logStep("info","Wake mode: marupadiyum Hi Zoha kekuren"); startWakeRecognition("wake"); } } : null);
+      speak(text, (opts && opts.onSpoken) ? opts.onSpoken : (resumeWake ? function(){ if(wakeEnabled){ wakePhase="wake"; logStep("info","Wake mode: marupadiyum Hi Zoha kekuren"); startWakeRecognition("wake"); } } : null));
+    }else if(opts && opts.onSpoken){ opts.onSpoken();
     }else if(resumeWake){
       wakePhase="wake"; startWakeRecognition("wake");
     }
@@ -1408,7 +1430,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     audiowide: { name:"Audiowide + Exo 2" }
   };
 
-  /* ---------- zoha14 Zoha Identity (main) + Avengers (secondary) ---------- */
+  /* ---------- zoha15 Zoha Identity (main) + Avengers (secondary) ---------- */
   var IDENTITIES = {
     aurora: { name:"Aurora Z", sub:"Aurora Z \u2022 Fluid \u2022 Intuitive", bar:"#0b1b2b", status:"Aurora Z \u2014 here to help you flow", detail:"Teal-violet particle ribbon Z \u2022 Night-sky", say:"Aurora Z mode on panniten Ashik \u2014 teal-violet ribbon Z, fluid-a iruppen." },
     bloom:  { name:"Bloom",    sub:"Bloom \u2022 Warm \u2022 Encouraging",  bar:"#1e0f18", status:"Bloom \u2014 here with you, warmly", detail:"Rose-gold particle flower orb \u2022 Dark plum", say:"Bloom mode on panniten Ashik \u2014 rose-gold flower orb, warm-a koodave iruppen." },
@@ -1866,6 +1888,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     $("briefVoiceStatus").textContent =
       "Voice reply " + (voiceOn ? "on (Tanglish female voice)" : "off") +
       " · Hi Zoha wake " + (wakeEnabled ? "on" : "off") +
+      " · Pilot mode " + (pilotMode ? "ON" : "OFF") +
       " · AI key " + ((getKey("openrouter") || getKey("nvidia")) ? "connect aayiruku" : "innum podala (Settings)");
     var steps = $("briefSteps"); steps.innerHTML = "";
     var items = stepListEl ? Array.prototype.slice.call(stepListEl.children).slice(-5) : [];
@@ -1926,6 +1949,519 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   setInterval(function(){ if(openSheetEl === briefSheet && document.activeElement !== $("briefFocus")) renderBrief(); }, 30000);
   window.__zohaBriefTest = { renderBrief:renderBrief, briefSummary:briefSummary, openMorningBrief:openMorningBrief, loadFocus:loadFocus };
 
+
+  /* ---------- zoha15 pilot mode + risky confirmation (honest website limit) ---------- */
+  function setPilotUI(){
+    if(pilotBtn){ pilotBtn.setAttribute("aria-pressed", pilotMode ? "true" : "false");
+      pilotBtn.textContent = pilotMode ? "✈ Pilot mode ON" : "✈ Pilot mode OFF"; }
+    if(pilotNote) pilotNote.textContent = pilotMode
+      ? "Pilot ON: website-la mudinjadha naane seiven; PC app/screen click-type vandha desktop app route kaatren, poi success solla maaten."
+      : "“Pilot mode on” sollu. Website-la site/search/song open pannuven; PC app click/type-ku desktop app dhaan pilot route.";
+  }
+  function setPilotMode(on, speakIt){
+    pilotMode = !!on;
+    try{ localStorage.setItem(LS.pilot, pilotMode ? "on" : "off"); }catch(e){}
+    setPilotUI();
+    logStep(pilotMode ? "ok" : "info", "Pilot mode " + (pilotMode ? "ON" : "OFF"));
+    if(speakIt !== false) reply(pilotMode
+      ? "Pilot mode **ON** panniten Ashik. Solradha website-la mudinja naane seiven — site open, search, song search, time, weather, notes, balance, morning brief ellame instant. Aana browser security nala vera site/app ulla click, type, scroll panna mudiyaadhu, Windows app-um open panna mudiyaadhu. Andha maathiri command vandha, desktop app pilot route-a clear-a kaatren."
+      : "Pilot mode **OFF** panniten Ashik. Normal chat + quick commands dhaan ippo.");
+  }
+  if(pilotBtn) pilotBtn.addEventListener("click", function(){ setPilotMode(!pilotMode, true); });
+  setPilotUI();
+  function triggerInstallDesktop(){
+    var b = $("installDesktopBtn");
+    logStep("run", "Desktop pilot route: Install to Desktop open panren");
+    if(b){ b.click(); logStep("ok", "Install to Desktop button trigger aachu — download/install step nee confirm pannu Ashik"); }
+    else logStep("fail", "Install to Desktop button kedaikala");
+  }
+  function pilotRoute(text, why){
+    logStep("info", "Pilot route check: " + why);
+    logStep("fail", "Website-la seiya mudiyaadhu (browser security) — desktop app pilot venum, success nu poi solla maaten");
+    reply("Ashik, idhu **PC pilot** velai: **" + String(text).slice(0,90) + "**\n" +
+      "Unmaiya sollanum-na, indha website-la browser security nala vera site/app ulla click, type, scroll panna mudiyaadhu, install panna Windows app-um open panna mudiyaadhu. Adha seidha maathiri poi solla maaten.\n" +
+      "Pilot route idhu dhaan: **1)** Keezha button-la **Install to Desktop** pannu. **2)** Laptop-la Azii Zoha desktop app open pannu. **3)** Anga adhe command-a sollu — app dhaan screen paathu cursor vachu click/type panni mudikkum. Send/pay/delete-na angayum munnadi **Aama / Illa** confirmation kekkum, banking/password/OTP screen-la pilot work pannaadhu.",
+      { action:{ label:"Install to Desktop open pannu", fn:triggerInstallDesktop } });
+    return true;
+  }
+  function listenConfirmAnswer(){
+    if(wakeEnabled){ wakePhase = "command"; logStep("run", "Confirmation kekuren — Aama illa Illa sollu Ashik");
+      setState("listening", "Aama / Illa sollu Ashik", "Confirmation kekuren"); startWakeRecognition("command"); }
+    else logStep("info", "Confirmation waiting — Aama / Illa type pannu illa mic tap panni sollu");
+  }
+  function askConfirm(label, fn){
+    pendingConfirm = { label:label, fn:fn, expires:Date.now() + 60000 };
+    logStep("run", "Risky action — confirmation kekuren: " + label);
+    reply("Niruthu Ashik, idhu risky action: **" + label + "**.\nConfirm panna **Aama** sollu, venaam-na **Illa** sollu. 1 minute-la reply illana cancel pannidren.",
+      { action:{ label:"Aama, confirm pannu", fn:function(){ resolveConfirm(true); } }, onSpoken:listenConfirmAnswer });
+    return true;
+  }
+  function resolveConfirm(yes){
+    var pc = pendingConfirm; pendingConfirm = null;
+    if(!pc){ reply("Confirm panna onnum waiting illa Ashik."); return true; }
+    if(!yes){ logStep("info", "Confirmation: Illa — cancel panniten: " + pc.label);
+      reply("Seri Ashik, **cancel** panniten. Onnum seiyala."); return true; }
+    logStep("ok", "Confirmation: Aama — " + pc.label);
+    pc.fn();
+    return true;
+  }
+  function checkPendingConfirm(t){
+    if(!pendingConfirm) return false;
+    if(Date.now() > pendingConfirm.expires){
+      logStep("info", "Confirmation time mudinjiduchu — cancel: " + pendingConfirm.label);
+      pendingConfirm = null;
+      reply("Confirmation time mudinjiduchu Ashik, cancel panniten. Venum-na command-a marupadiyum sollu.");
+      return true;
+    }
+    if(/^\s*(illa|ila|illai|no|venaa?m|vendam|cancel|stop|pannaadha|panadha)\b/.test(t)) return resolveConfirm(false);
+    if(/^\s*(aama|ama|yes|seri|sari|ok|okay|confirm|pannu|panu)\b/.test(t) && t.trim().length < 30) return resolveConfirm(true);
+    logStep("info", "Confirmation waiting — Aama / Illa mattum puriyum");
+    reply("Ashik, munnadi action waiting iruku: **" + pendingConfirm.label + "**.\n**Aama** illa **Illa** mattum sollu, apram pudhu command paakalaam.",
+      { action:{ label:"Aama, confirm pannu", fn:function(){ resolveConfirm(true); } }, onSpoken:listenConfirmAnswer });
+    return true;
+  }
+  function needsPcControl(t){
+    if(/\b(vs ?code|visual studio|notepad|calculator|paint|ms word|microsoft word|excel|powerpoint|file explorer|windows settings|control panel|task manager|spotify app|vlc|photoshop|premiere|blender)\b/.test(t) && /\b(open|thira|start|close|click|type|pannu|panu)\b/.test(t)) return "install panna Windows app control";
+    if(/\b(desktop|pc|laptop|windows|screen|mouse|cursor|keyboard|folder|file)\b/.test(t) && /\b(open|thira|click|tap|type|scroll|move|close|delete|create|rename|copy|paste|drag|select|pannu|panu|edu)\b/.test(t)) return "PC screen / file control";
+    if(/\b(click|tap|type|scroll|press|select)\b/.test(t) && /\b(ulla|inside|app|site|page|video|button|youtube|whatsapp|instagram|chrome)\b/.test(t)) return "vera site/app ulla click-type";
+    if(/\b(shutdown|restart|lock|sleep|volume|brightness|screenshot)\b/.test(t) && /\b(pc|laptop|windows|screen|pannu|panu|edu|increase|decrease|kora|kootu)\b/.test(t)) return "Windows system control";
+    if(/\b(app|application)\b/.test(t) && /\b(open|thira|start|close)\b/.test(t) && !/\b(azii|music|madrasa|portfolio|github|youtube|whatsapp|chrome)\b/.test(t)) return "install panna app open";
+    return "";
+  }
+  function riskyKind(t){
+    if(/\b(pay|payment|upi|gpay|google pay|phonepe|paytm|transfer|bank|buy|purchase|order pannu|checkout)\b/.test(t)) return "pay / order";
+    if(/\b(message|msg|mail|email|whatsapp|instagram)\b/.test(t) && /\b(anuppu|anupu|send|reply pannu)\b/.test(t)) return "message send";
+    if(/\b(anuppu|anupu|send pannu)\b/.test(t)) return "send";
+    if(/\b(delete|remove|erase|format)\b/.test(t)) return "delete";
+    return "";
+  }
+
+
+  /* ---------- zoha15 system check: real checks only, honest pass/fail/unknown ----------
+     Unknown ("check mudiyala") is never counted as pass and is excluded from Y.
+     Control is Limited on the website and counts on the fail side of Y.
+     No AI quota is used: internet/version uses same-origin version.json, and
+     balance uses the existing safe OpenRouter key-info endpoint only.
+     Key values are never shown, logged, or spoken - presence only. */
+  var checkingSystem = false;
+  var sysVersionPromise = null;
+  function matchSystemCheck(raw){
+    var t = " " + normalizeTanglishInput(String(raw || "")).toLowerCase().replace(/[?!.,]+/g, " ").replace(/\s+/g, " ").trim() + " ";
+    if(/\b(system|sistam)\s+(check|checking|status|health)\b/.test(t)) return true;
+    if(/\b(ellam|ellame|ellaam|ellathayum|ellathaiyum)\s+check\b/.test(t)) return true;
+    if(/\bcheck\s+(pannu\s+)?(ellam|ellame|ellaam)\b/.test(t)) return true;
+    if(/\bellam\s+(sariya|sari)\s+iruka\b/.test(t)) return true;
+    if(/\bstatus\s+check\b/.test(t)) return true;
+    if(/\b(full|health)\s+(system\s+)?check\b/.test(t)) return true;
+    if(/(\u0B9A\u0BBF\u0BB8\u0BCD\u0B9F\u0BAE\u0BCD|\u0B8E\u0BB2\u0BCD\u0BB2\u0BBE\u0BAE\u0BCD|\u0BB8\u0BCD\u0B9F\u0BC7\u0B9F\u0BCD\u0B9F\u0BB8\u0BCD)\s*\u0B9A\u0BC6\u0B95\u0BCD/.test(String(raw || ""))) return true;
+    return false;
+  }
+  function sysResult(id, name, status, detail){
+    return { id:id, name:name, status:status, detail:String(detail || "") };
+  }
+  function sysStatusLabel(r){
+    return r.status === "pass" ? "✓ Passed" :
+           r.status === "fail" ? "✕ Failed" :
+           r.status === "limited" ? "◐ Limited" : "? Check mudiyala";
+  }
+  function sysCounts(results){
+    var pass = 0, fail = 0, unknown = 0;
+    (results || []).forEach(function(r){
+      if(r.status === "pass") pass++;
+      else if(r.status === "unknown") unknown++;
+      else fail++; /* fail + limited */
+    });
+    return { pass:pass, fail:fail, unknown:unknown, total:pass + fail };
+  }
+  function systemCheckSummary(results){
+    var c = sysCounts(results);
+    var notClear = (results || []).filter(function(r){ return r.status !== "pass"; })
+      .map(function(r){ return r.name; });
+    if(c.fail === 0 && c.unknown === 0 && c.pass > 0){
+      return "Ellam clear Ashik, " + c.pass + " of " + c.total + " checks pass aayiduchu.";
+    }
+    var s = "Ashik, " + c.pass + " of " + c.total + " checks pass aayiduchu.";
+    if(c.unknown) s += " " + c.unknown + " check mudiyala.";
+    if(notClear.length) s += " Clear aagala: " + notClear.join(", ") + ". Details chat-la paaru Ashik.";
+    return s;
+  }
+  function sysDelay(ms){
+    return new Promise(function(resolve){ setTimeout(resolve, ms); });
+  }
+  function sysTimeout(promise, ms, fallback){
+    return new Promise(function(resolve){
+      var done = false;
+      var timer = setTimeout(function(){ if(!done){ done = true; resolve(fallback); } }, ms);
+      Promise.resolve(promise).then(function(v){
+        if(!done){ done = true; clearTimeout(timer); resolve(v); }
+      }, function(){
+        if(!done){ done = true; clearTimeout(timer); resolve(fallback); }
+      });
+    });
+  }
+  function sysFetchVersion(){
+    if(sysVersionPromise) return sysVersionPromise;
+    var started = (window.performance && performance.now) ? performance.now() : Date.now();
+    function elapsed(){ return Math.round(((window.performance && performance.now) ? performance.now() : Date.now()) - started); }
+    var ctrl = null, timer = null, opts = { method:"GET", cache:"no-store" };
+    try{
+      if(window.AbortController){ ctrl = new AbortController(); opts.signal = ctrl.signal;
+        timer = setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 4000); }
+    }catch(e){}
+    sysVersionPromise = fetch("version.json?syscheck=" + Date.now(), opts).then(function(res){
+      if(timer) clearTimeout(timer);
+      if(!res.ok) return { ok:false, status:res.status, ms:elapsed(), data:null };
+      return res.json().then(function(data){
+        return { ok:true, status:res.status, ms:elapsed(), data:data };
+      }, function(){
+        return { ok:false, status:res.status, ms:elapsed(), data:null, error:"json" };
+      });
+    }).catch(function(){
+      if(timer) clearTimeout(timer);
+      return { ok:false, status:0, ms:elapsed(), data:null, error:"network" };
+    });
+    return sysVersionPromise;
+  }
+  function checkMicPermission(){
+    var name = "Mic permission";
+    if(!navigator.permissions || !navigator.permissions.query){
+      return sysResult("mic", name, "unknown", "indha browser-la permission state check mudiyala — mic tap panni dhaan theriyum");
+    }
+    return sysTimeout(navigator.permissions.query({ name:"microphone" }).then(function(st){
+      if(st && st.state === "granted") return sysResult("mic", name, "pass", "mic permission allow aayiruku");
+      if(st && st.state === "denied") return sysResult("mic", name, "fail", "mic block aayiruku — browser settings-la mic allow pannu");
+      if(st && st.state === "prompt") return sysResult("mic", name, "fail", "innum allow pannala — mic tap panna permission kekkum");
+      return sysResult("mic", name, "unknown", "permission state theriyala");
+    }), 2500, sysResult("mic", name, "unknown", "permission query reply varala, check mudiyala"));
+  }
+  function checkTanglishVoice(){
+    var name = "Tanglish female voice";
+    if(!("speechSynthesis" in window)){
+      return sysResult("voice", name, "fail", "indha browser-la speechSynthesis illa, voice pesa mudiyaadhu");
+    }
+    function evaluate(voices){
+      voices = voices || [];
+      if(!voices.length) return null;
+      var female = voices.filter(function(v){ return isAllowedVoice(v) && isFemaleVoice(v) && !isMaleVoice(v); })
+        .sort(function(a, b){ return voiceScore(b) - voiceScore(a); });
+      if(female.length){
+        return sysResult("voice", name, "pass", female[0].name + " (" + female[0].lang + ") female voice iruku");
+      }
+      return sysResult("voice", name, "fail", "Tamil/English female voice kedaikala — default voice dhaan varum, Hindi voice use panna maaten");
+    }
+    var first = null;
+    try{ first = evaluate(window.speechSynthesis.getVoices() || []); }catch(e){}
+    if(first) return first;
+    return new Promise(function(resolve){
+      var done = false;
+      function finish(){
+        if(done) return; done = true;
+        var r = null;
+        try{ r = evaluate(window.speechSynthesis.getVoices() || []); }catch(e){}
+        resolve(r || sysResult("voice", name, "unknown", "voice list innum load aagala, check mudiyala"));
+      }
+      try{ window.speechSynthesis.addEventListener("voiceschanged", finish); }catch(e){}
+      setTimeout(finish, 900);
+    });
+  }
+  function savedKeyProviders(){
+    var saved = [], storageOk = true;
+    ["nvidia", "openrouter"].forEach(function(pid){
+      try{
+        var v = localStorage.getItem(PROVIDERS[pid].storeKey);
+        if(v && String(v).trim()) saved.push(pid);
+      }catch(e){ storageOk = false; }
+    });
+    return { saved:saved, storageOk:storageOk };
+  }
+  function checkKeySaved(){
+    var name = "AI key saved";
+    var k = savedKeyProviders();
+    if(k.saved.length){
+      var labels = k.saved.map(function(pid){ return PROVIDERS[pid].label; }).join(" + ");
+      return sysResult("key", name, "pass", labels + " key save aayiruku (value kaatala, presence mattum dhaan check)");
+    }
+    if(!k.storageOk) return sysResult("key", name, "unknown", "browser storage access mudiyala, key iruka-nu check mudiyala");
+    return sysResult("key", name, "fail", "free key innum podala — Settings-la podu, chat-la anupaadha");
+  }
+  function checkInternetLatency(){
+    var name = "Internet / latency";
+    if(navigator.onLine === false){
+      return sysResult("internet", name, "fail", "device offline-nu browser solludhu (navigator.onLine false)");
+    }
+    if(location.protocol.indexOf("http") !== 0){
+      return sysResult("internet", name, "unknown", "local file-la open panniruka, same-origin fetch check mudiyala");
+    }
+    return sysFetchVersion().then(function(r){
+      if(r.ok && r.ms < 2500){
+        return sysResult("internet", name, "pass", "online, same-origin version.json " + r.ms + " ms-la reach aachu (AI quota use pannala)");
+      }
+      if(r.ok){
+        return sysResult("internet", name, "fail", "reach aachu aana slow: " + r.ms + " ms");
+      }
+      if(r.status) return sysResult("internet", name, "fail", "version.json HTTP " + r.status + " (" + r.ms + " ms)");
+      return sysResult("internet", name, "fail", "version.json reach mudiyala (" + r.ms + " ms) — internet/server check pannu");
+    });
+  }
+  function checkBalanceSafe(){
+    var name = "Balance";
+    var k = savedKeyProviders();
+    if(!k.saved.length){
+      return sysResult("balance", name, "unknown", "key illa, balance check mudiyala — Settings-la free key potta check pannalam");
+    }
+    if(k.saved.indexOf("openrouter") === -1){
+      var usage = loadUsage();
+      return sysResult("balance", name, "unknown", "NVIDIA daily balance API-la kaatadhu, safe balance endpoint illa — quota waste panna maaten. Indha browser-la innaiki NVIDIA " + usage.nvidia + " request");
+    }
+    if(navigator.onLine === false){
+      return sysResult("balance", name, "unknown", "offline iruka, balance check mudiyala");
+    }
+    var ctrl = null, timer = null, opts = { method:"GET", headers:{ "Authorization":"Bearer " + getKey("openrouter") } };
+    try{
+      if(window.AbortController){ ctrl = new AbortController(); opts.signal = ctrl.signal;
+        timer = setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 5000); }
+    }catch(e){}
+    return fetch("https://openrouter.ai/api/v1/key", opts).then(function(res){
+      if(timer) clearTimeout(timer);
+      if(res.status === 401 || res.status === 403){
+        return sysResult("balance", name, "fail", "OpenRouter key work aagala (" + res.status + ") — Settings-la check pannu");
+      }
+      if(res.status === 429){
+        return sysResult("balance", name, "fail", "OpenRouter free limit mudinjiduchu maathiri iruku (429), reset aanadhum varum");
+      }
+      if(!res.ok) return sysResult("balance", name, "unknown", "balance endpoint HTTP " + res.status + ", check mudiyala");
+      return res.json().then(function(data){
+        var info = parseOpenRouterBalance(data);
+        var detail = (info.remaining !== null && info.limit !== null)
+          ? "OpenRouter innaiki " + info.remaining + " / " + info.limit + " free request remaining (key-info endpoint mattum, AI quota waste illa)"
+          : "OpenRouter key valid, aana exact remaining API kaatala (key-info endpoint mattum, AI quota waste illa)";
+        if(k.saved.indexOf("nvidia") !== -1) detail += "; NVIDIA daily balance API kaatadhu";
+        return sysResult("balance", name, "pass", detail);
+      }, function(){
+        return sysResult("balance", name, "unknown", "balance reply puriyala, check mudiyala");
+      });
+    }).catch(function(){
+      if(timer) clearTimeout(timer);
+      return sysResult("balance", name, "unknown", "balance endpoint reach mudiyala, check mudiyala");
+    });
+  }
+  function checkVersionUpdate(){
+    var name = "Version / auto-update";
+    var meta = document.querySelector('meta[name="azii-version"]');
+    var current = meta ? String(meta.getAttribute("content") || "") : "";
+    if(location.protocol.indexOf("http") !== 0){
+      return sysResult("version", name, "unknown", "website " + (current || "version theriyala") + ", local file-la version.json compare mudiyala");
+    }
+    return sysFetchVersion().then(function(r){
+      if(!r.ok || !r.data){
+        return sysResult("version", name, "unknown", "website " + (current || "version theriyala") + ", version.json reach mudiyala, compare mudiyala");
+      }
+      var notes = String(r.data.notes || "");
+      var m = notes.match(/zoha\s*(\d+)/i);
+      var curM = current.match(/zoha\s*(\d+)/i);
+      var appV = r.data.versionName ? ", app version " + r.data.versionName : "";
+      if(!m || !curM){
+        return sysResult("version", name, "unknown", "website " + (current || "version theriyala") + appV + ", version.json-la website version clear-a illa");
+      }
+      var latest = "zoha" + m[1];
+      function withSw(base){
+        if(!("serviceWorker" in navigator)) return base + "; service worker support illa, ?v= version redirect dhaan update route";
+        return sysTimeout(navigator.serviceWorker.getRegistration().then(function(reg){
+          return base + (reg ? "; service worker register aayiruku" : "; service worker innum register aagala");
+        }), 800, base + "; service worker state check mudiyala");
+      }
+      if(parseInt(m[1], 10) === parseInt(curM[1], 10)){
+        return Promise.resolve(withSw("")).then(function(sw){
+          return sysResult("version", name, "pass", "website " + current + ", version.json-layum " + latest + appV + sw);
+        });
+      }
+      if(parseInt(m[1], 10) > parseInt(curM[1], 10)){
+        return sysResult("version", name, "fail", "pudhu version " + latest + " iruku, nee " + current + "-la iruka — refresh panna update varum" + appV);
+      }
+      return sysResult("version", name, "fail", "version mismatch: website " + current + ", version.json " + latest + appV);
+    });
+  }
+  function checkWakeState(){
+    var name = "Wake listening";
+    var supported = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+    if(!supported){
+      return sysResult("wake", name, "fail", "indha browser-la SpeechRecognition illa — Chrome-la open panna Hi Zoha wake work aagalam");
+    }
+    return sysResult("wake", name, "pass", wakeEnabled
+      ? "support iruku, wake ippo ON (phase: " + wakePhase + ") — Hi Zoha kekuren"
+      : "support ready, wake ippo OFF — Hi Zoha button-la on pannalam (tab open + mic permission venum)");
+  }
+  function checkIdentityTheme(){
+    var name = "Identity theme";
+    var id = currentIdentity || document.documentElement.getAttribute("data-identity") || "";
+    var themeId = currentTheme || document.documentElement.getAttribute("data-theme") || "";
+    var orb = document.getElementById("orbCanvas");
+    var idName = IDENTITIES[id] ? IDENTITIES[id].name : (id === "avengers" ? "Avengers theme" : id);
+    var themeName = (typeof THEMES !== "undefined" && THEMES[themeId]) ? THEMES[themeId].name : themeId;
+    if((IDENTITIES[id] || id === "avengers") && themeId && orb){
+      return sysResult("identity", name, "pass", idName + " identity, " + themeName + " theme, particle orb ready");
+    }
+    return sysResult("identity", name, "fail", "identity/theme/orb edho onnu ready illa (identity: " + (id || "theriyala") + ", theme: " + (themeId || "theriyala") + ")");
+  }
+  function checkMorningBriefData(){
+    var name = "Morning Brief data";
+    try{
+      renderBrief();
+      var timeEl = $("briefTime");
+      var time = timeEl ? timeEl.textContent.trim() : "";
+      var notes = loadNotes(), usage = loadUsage(), focus = loadFocus(), w = briefWeather();
+      if(briefSheet && time && time !== "--:--"){
+        return sysResult("brief", name, "pass", "dashboard data ready: time " + time + ", " + notes.length + " notes, innaiki AI " +
+          (usage.nvidia + usage.openrouter) + " request, focus " + (focus ? "save aayiruku" : "innum podala") +
+          ", weather " + (w.real ? w.main : "innum theriyala (location allow panna varum)"));
+      }
+      return sysResult("brief", name, "fail", "Morning Brief time/data ready aagala");
+    }catch(e){
+      return sysResult("brief", name, "fail", "Morning Brief data load panna mudiyala");
+    }
+  }
+  function checkControlHonest(){
+    return sysResult("control", "Control", "limited",
+      "Desktop app-la dhaan — website-la browser security nala vera site/app ulla click, type, scroll panna mudiyaadhu; pilot mode " +
+      (pilotMode ? "ON" : "OFF") + ", desktop pilot route ready");
+  }
+  function checkCursorAnimation(){
+    var name = "Cursor animation";
+    try{
+      var c = showZohaCursor();
+      if(c && document.contains(c)){
+        return sysResult("cursor", name, "pass", "website-la glowing cursor animation ready (vera app ulla cursor desktop app-la dhaan)");
+      }
+    }catch(e){}
+    return sysResult("cursor", name, "fail", "website cursor animation start panna mudiyala");
+  }
+  function checkSafetyStop(){
+    var name = "Safety Stop";
+    if(stopBtn && document.contains(stopBtn) && !stopBtn.disabled){
+      return sysResult("stop", name, "pass", "Stop button ready — voice/mic-a odane niruthum");
+    }
+    return sysResult("stop", name, "fail", "Stop button ready illa");
+  }
+  function checkBattery(){
+    var name = "Battery";
+    if(!navigator.getBattery){
+      return sysResult("battery", name, "unknown", "indha browser battery level kaatadhu, check mudiyala");
+    }
+    return sysTimeout(navigator.getBattery().then(function(b){
+      var pct = Math.round((b.level || 0) * 100);
+      var detail = "battery " + pct + "%" + (b.charging ? ", charging aagudhu" : ", charging illa");
+      if(pct < 20 && !b.charging) return sysResult("battery", name, "fail", detail + " — charge podu Ashik");
+      return sysResult("battery", name, "pass", detail);
+    }), 2500, sysResult("battery", name, "unknown", "battery reply varala, check mudiyala"));
+  }
+  function sysFormatBytes(n){
+    if(!isFinite(n) || n < 0) return "theriyala";
+    if(n >= 1073741824) return (n / 1073741824).toFixed(1) + " GB";
+    if(n >= 1048576) return (n / 1048576).toFixed(1) + " MB";
+    return Math.round(n / 1024) + " KB";
+  }
+  function checkBrowserStorage(){
+    var name = "Browser storage";
+    if(!navigator.storage || !navigator.storage.estimate){
+      return sysResult("storage", name, "unknown", "indha browser storage estimate kaatadhu, check mudiyala");
+    }
+    return sysTimeout(navigator.storage.estimate().then(function(est){
+      var usage = est ? est.usage : null, quota = est ? est.quota : null;
+      if(!quota) return sysResult("storage", name, "unknown", "storage quota theriyala, check mudiyala");
+      var pct = Math.round((usage || 0) / quota * 100);
+      var detail = "site storage estimate: " + sysFormatBytes(usage || 0) + " use / " + sysFormatBytes(quota) +
+        " quota (" + pct + "%) — idhu phone total storage illa";
+      if(pct >= 90) return sysResult("storage", name, "fail", detail + " — storage almost full");
+      return sysResult("storage", name, "pass", detail);
+    }), 2500, sysResult("storage", name, "unknown", "storage estimate reply varala, check mudiyala"));
+  }
+  function runSystemCheck(){
+    if(checkingSystem){
+      logStep("info", "System check already nadakudhu — konjam wait pannu Ashik");
+      addMsg("zoha", "System check nadakudhu Ashik, konjam wait pannu — mudinjadhum list kaatren.");
+      return true;
+    }
+    if(busy){
+      logStep("info", "Vera velai nadakudhu — system check konjam apram");
+      addMsg("zoha", "Ippo vera velai nadakudhu Ashik, adhu mudinjadhum **system check pannu** nu marupadiyum sollu.");
+      return true;
+    }
+    checkingSystem = true;
+    busy = true;
+    sendBtn.disabled = true;
+    sysVersionPromise = null;
+    reactor.classList.add("system-checking");
+    reactor.setAttribute("data-system-check", "checking");
+    setState("thinking", "System check panren Ashik…", "Orb expand aagudhu — real checks dhaan, AI quota waste illa");
+    logStep("run", "System check start — orb expand aagudhu, real checks dhaan");
+    var checks = [
+      { label:"Mic permission", fn:checkMicPermission },
+      { label:"Tanglish female voice", fn:checkTanglishVoice },
+      { label:"AI key saved", fn:checkKeySaved },
+      { label:"Internet / latency", fn:checkInternetLatency },
+      { label:"Balance", fn:checkBalanceSafe },
+      { label:"Version / auto-update", fn:checkVersionUpdate },
+      { label:"Wake listening", fn:checkWakeState },
+      { label:"Identity theme", fn:checkIdentityTheme },
+      { label:"Morning Brief data", fn:checkMorningBriefData },
+      { label:"Control", fn:checkControlHonest },
+      { label:"Cursor animation", fn:checkCursorAnimation },
+      { label:"Safety Stop", fn:checkSafetyStop },
+      { label:"Battery", fn:checkBattery },
+      { label:"Browser storage", fn:checkBrowserStorage }
+    ];
+    var results = [];
+    function finish(){
+      checkingSystem = false;
+      busy = false;
+      sendBtn.disabled = false;
+      reactor.classList.remove("system-checking");
+      reactor.removeAttribute("data-system-check");
+      var c = sysCounts(results);
+      logStep(c.fail === 0 && c.unknown === 0 ? "ok" : "info",
+        "System check mudinjiduchu — " + c.pass + " of " + c.total + " pass" +
+        (c.unknown ? ", " + c.unknown + " check mudiyala" : "") + "; orb settle aagudhu");
+      var lines = ["**System check mudinjiduchu Ashik** — **" + c.pass + " of " + c.total + " checks pass**" +
+        (c.unknown ? ", **" + c.unknown + " check mudiyala** (unknown-a pass-nu solla maaten)" : "") + "."];
+      results.forEach(function(r){
+        lines.push("- " + sysStatusLabel(r) + " — **" + r.name + ":** " + r.detail);
+      });
+      lines.push("AI quota waste pannala Ashik; key value-um kaatala.");
+      addMsg("zoha", lines.join("\n"));
+      speak(systemCheckSummary(results), function(){
+        if(wakeEnabled){
+          wakePhase = "wake";
+          logStep("info", "Wake mode: marupadiyum Hi Zoha kekuren");
+          startWakeRecognition("wake");
+        }else if(!listening){
+          idleStatus();
+        }
+      });
+    }
+    function next(i){
+      if(i >= checks.length){ finish(); return; }
+      logStep("run", "Check panren: " + checks[i].label);
+      var p;
+      try{ p = checks[i].fn(); }
+      catch(e){ p = sysResult("check" + i, checks[i].label, "unknown", "check panna mudiyala"); }
+      Promise.resolve(p).then(function(r){ return r; }, function(){
+        return sysResult("check" + i, checks[i].label, "unknown", "check panna mudiyala");
+      }).then(function(r){
+        results.push(r);
+        logStep(r.status === "pass" ? "ok" : r.status === "fail" ? "fail" : "info",
+          sysStatusLabel(r) + " — " + r.name + ": " + r.detail);
+        return sysDelay(70);
+      }).then(function(){ next(i + 1); });
+    }
+    next(0);
+    return true;
+  }
+  window.__zohaSystemCheckTest = {
+    matchSystemCheck:matchSystemCheck, systemCheckSummary:systemCheckSummary,
+    sysCounts:sysCounts, sysStatusLabel:sysStatusLabel, runSystemCheck:runSystemCheck,
+    get checking(){ return checkingSystem; }
+  };
+
   /* ---------- quick commands ---------- */
   function openLink(link){
     logStep("run","Open panren: " + link.name);
@@ -1958,9 +2494,13 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       "- **Portfolio open pannu** / **GitHub open pannu**\n" +
       "- **☀ Morning Brief sollu** / **Innaiki brief** — dashboard open panni innaiki summary solluven\n" +
       "- **Balance evlo iruku** / **Quota check** — free remaining evlo nu kaatren\n" +
+      "- **System check pannu** / **Ellam check pannu** / **Status check** — orb expand aagi mic, voice, key, balance, internet, version, wake, identity, brief, control, cursor, Stop, battery, storage ellame real-a check panni Passed / Failed / Check mudiyala list kaatren (AI quota waste illa)\n" +
       "- **Time enna** / **Innaiki date enna**\n" +
       "- **Note add pannu** <un note> — e.g. note add pannu Python practice\n" +
       "- **En notes kaattu** — save panna notes paakalam\n" +
+      "- **Pilot mode on/off** — solradhellam website-la mudinja seiven; PC app click/type-na desktop pilot route kaatren (poi success illa)\n" +
+      "- **Weather enna** / **Google-la <vishayam> search pannu** / **<site.com> open pannu**\n" +
+      "- Send / pay / delete-na munnadi **Aama / Illa** confirmation kekkuven\n" +
       "- **Aurora mode** / **Bloom mode** / **Orbit mode** — Zoha identity maathu (Aurora Z teal-violet, Bloom rose-gold, Orbit silver)\n" +
       "- **Theme maathu** — Customize: identity main + 6 Avengers theme secondary (Iron Man, Black Panther, Thor, Captain America, Hulk, Spider-Man)\n" +
       "- **Font maathu** — 4 font combo, **Style maathu** — Cinematic / Hologram / Liquid\n" +
@@ -1979,17 +2519,27 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   }
 
   function showZohaCursor(){
-    var c = document.createElement("div"); c.textContent = "\u27A4";
+    var c = document.createElement("div"); c.className = "zoha-cursor"; c.textContent = "\u27A4";
     c.style.cssText = "position:fixed;left:50%;top:60%;z-index:9999;width:64px;height:64px;margin:-32px;border:3px solid #00e5ff;border-radius:50%;background:rgba(0,229,255,.18);color:#00e5ff;font-size:30px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 28px #00e5ff;pointer-events:none;transition:all .6s ease-in-out";
     document.body.appendChild(c);
     requestAnimationFrame(function(){ c.style.left = "50%"; c.style.top = "32%"; c.style.transform = "scale(1.15)"; });
     setTimeout(function(){ c.remove(); }, 1500);
+    return c;
   }
   // returns true if handled as a quick command
   function runCommand(raw){
     var text = String(raw || "").trim();
     var t = " " + normalizeTanglishInput(text).toLowerCase().replace(/[?!.,]+$/,"") + " ";
 
+    if(checkPendingConfirm(t)) return true;
+    if(matchSystemCheck(text)) return runSystemCheck();
+    if(/\b(pilot mode|pilot|pc control|desktop pilot)\b/.test(t) && /\b(off|niruthu|stop)\b/.test(t)){ setPilotMode(false, true); return true; }
+    if(/\b(pilot mode|pilot|pc control|desktop pilot)\b/.test(t) && /\b(on|start|pannu|panu)\b/.test(t)){ setPilotMode(true, true); return true; }
+    if(/\bpilot\b/.test(t) && /\b(enna|epdi|what|how|explain|sollu)\b/.test(t)){
+      reply("Pilot mode-na solradhellam seiya try panren Ashik. Website-la site/search/song open, time, date, weather, notes, balance, morning brief, identity mode ellame instant, AI thevai illa. Browser security nala vera site/app ulla click/type/scroll-um, Windows app open-um website-la mudiyaadhu — andha command vandha desktop app pilot route kaatren, poi success solla maaten. **Pilot mode on** nu sollu, start pannidren.");
+      logStep("info", "Pilot mode explain panniten (website limit-um serthu)");
+      return true;
+    }
     var identityPick = matchIdentityCommand(t);
     if(identityPick){ applyIdentity(identityPick, true); return true; }
     if(/\b(identity|zoha look)\b/.test(t) && /\b(maathu|change|kaattu|show|open|picker)\b/.test(t)){
@@ -2019,9 +2569,14 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       var arr = loadNotes();
       var idx = parseInt(delMatch[1], 10) - 1;
       if(idx >= 0 && idx < arr.length){
-        var removed = arr.splice(idx, 1)[0];
-        saveNotes(arr);
-        reply("Note delete panniten Ashik: **" + removed.text + "**");
+        var delIdx = idx, delText = arr[idx].text;
+        return askConfirm("Note delete: " + delText, function(){
+          var a2 = loadNotes();
+          if(delIdx < a2.length && a2[delIdx].text === delText){ a2.splice(delIdx, 1); saveNotes(a2);
+            logStep("ok", "Note delete aachu (confirm pannadhuku apram)");
+            reply("Note delete panniten Ashik: **" + delText + "**");
+          }else reply("Andha note ippo illa Ashik, delete panna onnum illa.");
+        });
       }else{
         reply("Andha number-la note illa Ashik. **En notes kaattu** nu sollu, list kaatren.");
       }
@@ -2043,6 +2598,46 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
         return true;
       }
     }
+    if(/\b(weather|veyil|mazhai|temperature|climate)\b/.test(t) && /\b(enna|epdi|kaattu|show|sollu|check|iruku|today|innaiki)\b/.test(t)){
+      var wm = $("weatherMain"), ws = $("weatherSub");
+      var wtxt = wm ? wm.textContent.trim() : "";
+      logStep("run", "Weather instant command (AI illa) — Open-Meteo state paakuren");
+      if(wtxt && !/kaattu|edukuren|kekuren|kedaikala|support illa/.test(wtxt)){
+        logStep("ok", "Weather solliten: " + wtxt);
+        reply("Weather Ashik: **" + wtxt + "**" + (ws && ws.textContent.trim() ? " — " + ws.textContent.trim() : "") + ".");
+      }else{
+        var wb2 = $("weatherBtn"); if(wb2) wb2.click();
+        reply("Weather edukuren Ashik — location allow panna Open-Meteo free-la real weather kaatren, guess panna maaten. Mela weather-la varum.");
+      }
+      return true;
+    }
+    var gSearch = text.match(/google(?:-la|\s+la)?\s+(.+?)\s+search\s+pannu/i)
+      || text.match(/google(?:-la|\s+la)?\s+search\s+(?:pannu\s+)?(.+)$/i)
+      || text.match(/^(.+?)\s+search\s+pannu$/i);
+    if(gSearch && gSearch[1].trim() && !/youtube/i.test(gSearch[1])){
+      var gq = gSearch[1].trim().replace(/\s+(da|please)$/i, "");
+      showZohaCursor();
+      openLink({ name:"Google search: " + gq, url:"https://www.google.com/search?q=" + encodeURIComponent(gq) });
+      return true;
+    }
+    var domOpen = text.match(/\b([a-z0-9-]+\.(?:com|in|org|net|io|app|co))\b/i);
+    if(domOpen && /\b(open|thira|podu|start)\b/.test(t)){
+      showZohaCursor();
+      openLink({ name:domOpen[1], url:"https://" + domOpen[1].toLowerCase() });
+      return true;
+    }
+    if(/\binstagram\b/.test(t) && /\b(open|thira|start)\b/.test(t)){ openLink({ name:"Instagram", url:"https://www.instagram.com" }); return true; }
+    if(/\b(gmail|mail)\b/.test(t) && /\b(open|thira|start)\b/.test(t) && !/\b(anuppu|send)\b/.test(t)){ openLink({ name:"Gmail", url:"https://mail.google.com" }); return true; }
+    if(/\bmaps\b/.test(t) && /\b(open|thira|start)\b/.test(t)){ openLink({ name:"Google Maps", url:"https://maps.google.com" }); return true; }
+    var rk = riskyKind(t);
+    if(rk){
+      var riskyText = text;
+      return askConfirm(rk + ": " + riskyText.slice(0, 80), function(){
+        pilotRoute(riskyText, "risky " + rk + " — confirm aachu, aana website-la direct-a seiya mudiyaadhu");
+      });
+    }
+    var pcWhy = needsPcControl(t);
+    if(pcWhy) return pilotRoute(text, pcWhy + (pilotMode ? " (pilot ON)" : " (pilot OFF irundhaalum route kaatren)"));
     if(/\b(style|look)\b/.test(t) && /\b(cinemat|hologram|liquid|glass|hud)/.test(t)){
       applyStyle(/hologram|hud/.test(t)?"hologram":(/liquid|glass/.test(t)?"liquid":"cinematic"), true); return true;
     }
@@ -2118,10 +2713,11 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       return true;
     }
     if(/\b(chat clear|clear chat|chat-a clear)\b/.test(t)){
-      chatEl.innerHTML = "";
-      aiHistory = [];
-      reply("Chat clear panniten Ashik. Pudhu start, sollu enna pannanum?");
-      return true;
+      return askConfirm("Chat history full-a clear", function(){
+        chatEl.innerHTML = ""; aiHistory = [];
+        logStep("ok", "Chat clear aachu (confirm pannadhuku apram)");
+        reply("Chat clear panniten Ashik. Pudhu start, sollu enna pannanum?");
+      });
     }
     return false;
   }
@@ -2730,6 +3326,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   }
 
   var rotY = 0;
+  var orbExpand = 1; /* system check: JS radius expansion, lerps back to 1 after */
   function drawStars(t){
     sctx.clearRect(0, 0, starW, starH);
     for(var i = 0; i < stars.length; i++){
@@ -2751,7 +3348,11 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     var motion = STATE_MOTION[stName];
     var colors = [blend(pal[0], tint), blend(pal[1], tint), blend(pal[2], tint)];
     var cx = orbW / 2, cy = orbH / 2;
-    var R = Math.min(orbW, orbH) * 0.355;
+    var reactorEl = document.getElementById("reactor");
+    var expandTarget = (reactorEl && reactorEl.getAttribute("data-system-check") === "checking") ? (reduced ? 1.07 : 1.16) : 1;
+    orbExpand += (expandTarget - orbExpand) * (reduced ? 1 : 0.055);
+    if(Math.abs(expandTarget - orbExpand) < 0.002) orbExpand = expandTarget;
+    var R = Math.min(orbW, orbH) * 0.355 * orbExpand;
     var pulse = 1 + (reduced ? 0 : motion.pulseAmp * Math.sin(t * 0.001 * motion.pulseHz));
     /* centre glow */
     var glow = octx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.45);
