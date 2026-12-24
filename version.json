@@ -1,9 +1,9 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "6.8",
+  "laptop_version": "6.9",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha62",
-  "notes": "Azii Zoha zoha62 + Laptop v6.8: entry always awake direct listening no mic tap, stop awake/thoongu/sleep sleep, Hi Zoha/double clap re-wake, clean idle/key/no lag."
+  "website_version": "zoha63",
+  "notes": "Azii Zoha zoha63 + Laptop v6.9: Hi Zoha once ON, apram continuous owner listening, Zoha repeat thevai illa; reply caption+spoken always; STT en-IN/ta-IN alternate, gibberish spoken retry; stop awake sleep."
 }

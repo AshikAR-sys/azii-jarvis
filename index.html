@@ -7,13 +7,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha62" />
+<meta name="azii-version" content="zoha63" />
 <meta name="theme-color" content="#150826" />
 
 
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha62"){q.set("v","zoha62");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha63"){q.set("v","zoha63");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -26,12 +26,12 @@ var st=localStorage.getItem("jarvis_style");
 if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.setAttribute("data-style",st);
 }catch(e){}})();
 </script>
-<link rel="icon" type="image/png" href="/api/icon?v=zoha62" />
+<link rel="icon" type="image/png" href="/api/icon?v=zoha63" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Azii Zoha" />
-<link rel="apple-touch-icon" href="/api/icon?v=zoha62" />
+<link rel="apple-touch-icon" href="/api/icon?v=zoha63" />
 <title>Azii Zoha</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1420,8 +1420,9 @@ header:hover .head-actions,header:hover #menuBtn,header:focus-within .head-actio
 .hero[data-state="speaking"] .core-img,body[data-zoha-state="speaking"] .core-img{animation:zoha53Speak .75s ease-in-out infinite alternate!important}
 @media(max-width:899px){.hero{width:min(94vw,56dvh)!important;top:42%!important}.top-hud{left:16px!important;top:72px!important}.hud-time{font-size:30px!important}.lower{bottom:16px!important}.mic-row{gap:22px!important}}
 @media(prefers-reduced-motion:reduce){header .head-actions,header #menuBtn{transition:none!important}}
-</style><style>/* zoha62 idle ONLY reference: strip all chrome, Ashik real laptop video fix */
-#briefBtn,#installDesktopBtn,.composer,.wake-row,.conn-row,.pilot-row,.away-row,.state-chip,.hud-wave,.char-sub,.latest,.mic-label,.mobile-tools{display:none!important}
+</style><style>/* zoha63 idle ONLY reference: strip all chrome, Ashik real laptop video fix */
+#briefBtn,#installDesktopBtn,.composer,.wake-row,.conn-row,.pilot-row,.away-row,.state-chip,.hud-wave,.char-sub,.mic-label,.mobile-tools{display:none!important}
+.latest{display:none!important}.latest.zoha-reply-show{display:block!important;max-width:min(680px,92vw);max-height:64px;overflow:hidden;text-align:center;font-size:14px;line-height:1.45;padding:8px 14px;border-radius:14px;background:rgba(0,0,0,.45)}
 body.zoha-tools .composer{display:flex!important}
 body.zoha-tools .wake-row{display:flex!important}
 body.zoha-tools #briefBtn,body.zoha-tools #installDesktopBtn{display:inline-flex!important}
@@ -1540,7 +1541,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
       </div>
       <button class="side-btn" id="historyBtn" type="button" aria-label="Chat history open pannu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="width:15px;height:15px"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-        Chat
+        CHAT
       </button>
     </div>
   </main>
@@ -2121,7 +2122,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
   var listening = false;
   var wakeEnabled=false, wakePhase="off", wakeRec=null, wakeTimer=null, wakeErrors=0, ttsSeq=0, wakeLangFlip=false, lastHeard="", lastHeardAt=0;
   var speakingNow=false, speakingText="", bargeArmed=false; /* zoha37 barge-in */
-  var convoActive=false, convoMisses=0, awakeSleeping=false, awakeStoppedSession=false; /* zoha62 always awake on entry; stop awake=sleep, Hi Zoha/clap re-wake */ /* zoha50 continuous conversation: reply -> direct listen, no mic tap / no wake word repeat */
+  var convoActive=false, convoMisses=0, awakeSleeping=false, awakeStoppedSession=false; /* zoha63 always awake on entry; stop awake=sleep, Hi Zoha/clap re-wake */ /* zoha50 continuous conversation: reply -> direct listen, no mic tap / no wake word repeat */
   var wakeRestartCount=0, wakeWatchdog=null, wakeHeardText="", wakeStatusMsg="", wakeResumeLabel="", wakeContinuousFailed=false, wakeEnabling=false; /* zoha27 */
   var aiHistory = []; // {role, content} for AI context only
   var pilotMode = false, pendingConfirm = null; // zoha15 pilot + risky-confirm state
@@ -2280,7 +2281,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
       return idx % 2 === 1 ? part : tanglishCleanPart(part);
     }).join("").replace(/\n{3,}/g, "\n\n").trim();
   }
-  /* zoha62: reasoning/thinking leak display/speech-la varakoodadhu.
+  /* zoha63: reasoning/thinking leak display/speech-la varakoodadhu.
      Think blocks strip; leak-only reply empty -> backup model try aagum. */
   function cleanAIReply(text){
     var t=String(text||"").trim();
@@ -2749,10 +2750,14 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
   }
   function reply(text, opts){
     addMsg("zoha", text, opts);
+    /* zoha63: reply eppovum caption-la visible + spoken. Hidden bubble dhaan 'reply varala' feel. */
+    try{ latestBubble.classList.add("zoha-reply-show");
+      var cap=String(text||"").replace(/\*\*/g,"").replace(/\s+/g," ").trim();
+      setState("speaking", cap.length>150?cap.slice(0,150)+"…":cap, ""); }catch(e){}
     var resumeWake = wakeEnabled && (wakePhase==="busy" || convoActive);
     var after = function(){ if(!wakeEnabled) return; if(awakeSleeping){ wakePhase="wake"; setState("idle","Thoonguren Ashik","Ezha 'Hi Zoha' sollu illa double clap pannu"); startWakeRecognition("wake"); } else if(convoActive) convoListen(); else { wakePhase="wake"; logStep("info","Wake mode: marupadiyum Hi Zoha kekuren"); startWakeRecognition("wake"); } };
     if(!opts || opts.speak !== false){
-      speak(text, (opts && opts.onSpoken) ? opts.onSpoken : (resumeWake ? after : null));
+      speak(text, (opts && opts.onSpoken) ? opts.onSpoken : (resumeWake ? after : after), true); /* zoha63 voice toggle off irundhaalum reply spoken */
     }else if(opts && opts.onSpoken){ opts.onSpoken();
     }else if(resumeWake){ after(); }
     if(!busy && !listening && !("speechSynthesis" in window && window.speechSynthesis.speaking)) idleStatus();
@@ -5459,7 +5464,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
 
 
 
-    /* zoha62 OpenUltron gaps: calendar local, web search, camera translate */
+    /* zoha63 OpenUltron gaps: calendar local, web search, camera translate */
     var calM=text.match(/calendar(?:la)?\s+(?:add|set)\s+(?:pannu\s*)?[:\-]?\s*(.+)$/i)||text.match(/event\s+add\s+(?:pannu\s*)?[:\-]?\s*(.+)$/i);
     if(calM){ try{var ev=JSON.parse(localStorage.getItem("zoha_calendar")||"[]");ev.push({text:calM[1].trim(),at:Date.now()});localStorage.setItem("zoha_calendar",JSON.stringify(ev.slice(-100)));reply("Calendar-la save panniten Ashik 📅 "+calM[1].trim()+" — indha device-la mattum dhaan, Google Calendar connect pannala.");}catch(e){reply("Calendar save panna mudiyala Ashik.");} return true; }
     if(/\bcalendar\b.*\b(kaami|show|enna|today|innaiku|list)\b/i.test(t)){ var ev2=[]; try{ev2=JSON.parse(localStorage.getItem("zoha_calendar")||"[]");}catch(e){} reply(ev2.length?("Calendar events Ashik 📅\n"+ev2.slice(-10).map(function(x){return "• "+x.text;}).join("\n")):"Calendar-la event edhuvum illa Ashik. 'calendar add pannu: naalaiku 10am class' nu sollu."); return true; }
@@ -6247,6 +6252,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
   function showHeard(heard){
     wakeHeardText = heard;
     if(statusSub) statusSub.textContent = "Kettadhu: “" + heard.slice(0,70) + "”";
+    try{ statusText.firstChild.textContent = "Kettadhu: “" + heard.slice(0,70) + "”"; }catch(e){} /* zoha63 heard caption visible */
     setWakeUI();
   }
   function clearWakeTimer(){ if(wakeTimer){ clearTimeout(wakeTimer); wakeTimer=null; } }
@@ -6494,9 +6500,9 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
     if(d.action==="retry"){
       ownerRetryUsed=true;
       logStep("info","Voice close-a iruku, clear-a kekala — marupadiyum Hi Zoha sollu Ashik");
-      wakeStatusMsg="Clear-a kekala Ashik — marupadiyum “Hi Zoha” sollu, indha thadava allow pannuven.";
+      wakeStatusMsg="Clear-a kekala Ashik — marupadiyum sollu, indha thadava allow pannuven.";
       setWakeUI();
-      speak("Ashik, clear-a kekala. Marupadiyum Hi Zoha sollu.",function(){ wakeStatusMsg=""; setWakeUI(); if(wakeEnabled) startWakeRecognition("wake"); });
+      speak("Ashik, clear-a kekala. Marupadiyum sollu, kekuren.",function(){ wakeStatusMsg=""; setWakeUI(); if(wakeEnabled){ convoActive=true; wakePhase="command"; startWakeRecognition("command"); } }); /* zoha63 thirumba Zoha solla thevai illa */
       return false;
     }
     /* confident mismatch mattum dhaan block — adhayum visible-a sollu, silent illa */
@@ -6604,6 +6610,19 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
       startWakeRecognition("command");
     });
   }
+  /* zoha63: gibberish/low-confidence heard -> spoken retry, stay awake command */
+  function zohaGibberish(cmd,conf){
+    var t=normalizeWakeText(cmd); if(!t) return true;
+    if(conf!==null && conf!==undefined && conf>0 && conf<0.35) return true;
+    var known=/\b(zoha|hi|hello|time|enna|eppo|sollu|pannu|open|search|song|paattu|music|youtube|downloads|note|calendar|email|gmail|stop|awake|thoongu|sleep|peru|yaaru|eppadi|iruka|venum|kaami|check|system|morning|brief|python|list|oru|line|tanglish|tamil|voice|mic|reply|pesu|kekuren|ashik|size|heart)\b/;
+    if(/^(size your heart|hello|hi)$/.test(t)) return true;
+    return t.split(" ").length<=3 && !known.test(t);
+  }
+  function zohaRetryHeard(cmd){
+    logStep("info","Clear-a kekala ("+String(cmd||"").slice(0,50)+") — retry kekuren, awake dhaan");
+    reply("Ashik, clear-a kekala. Marupadiyum sollu, kekuren.");
+  }
+  window.__zohaSttTest={zohaGibberish:zohaGibberish};
   function startWakeRecognition(mode){
     if(!wakeEnabled || !SR) return;
     if(wakeRec) return;
@@ -6617,12 +6636,12 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
     wakeRec = rec;
     wakeRestartCount++;
     /* zoha27: en-IN primary; ta-IN ovvoru 4th restart mattum (flip confusion illa) */
-    rec.lang = (mode==="wake" && wakeRestartCount%4===0) ? "ta-IN" : "en-IN";
+    rec.lang = (wakeRestartCount%3===0) ? "ta-IN" : "en-IN"; /* zoha63 Tanglish: en-IN/ta-IN alternate, gibberish kammi */
     wakeLangFlip = rec.lang==="ta-IN";
     rec.interimResults = true;
     try{ rec.continuous = !wakeContinuousFailed; }catch(e){ rec.continuous = false; }
     rec.maxAlternatives = 5;
-    var settled = false, startedAt = Date.now(), gotStart = false, gotResult = false, lastResultAt = 0;
+    var settled = false, startedAt = Date.now(), gotStart = false, gotResult = false, lastResultAt = 0, lastInterim="";
     /* zoha27 watchdog: start/result varala-na stuck rec-a kill panni restart (OFF aagadhu).
        Result vandhutu irundha re-arm — continuous session stuck aanaalum kandupudikum. */
     function armWatchdog(){
@@ -6676,8 +6695,12 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
       for(var a=event.resultIndex;a<event.results.length;a++){
         if(event.results[a].isFinal){
           var cmd = (event.results[a][0].transcript || "").trim();
+          var _conf = event.results[a][0].confidence;
+          if(cmd && zohaGibberish(cmd,_conf) && !isStopAwake(cmd) && !matchWake(cmd)){
+            settled=true; stopWakeRecognition(); convoActive=true; wakePhase="busy"; zohaRetryHeard(cmd); return;
+          }
           if(cmd){
-            if(!ownerGate()){ settled=true; stopWakeRecognition(); wakePhase="wake"; scheduleWakeRestart("wake",400); return; }
+            if(!ownerGate()){ settled=true; stopWakeRecognition(); convoActive=true; wakePhase="command"; scheduleWakeRestart("command",900); return; } /* zoha63 awake aanadhum wake-ku thirumba pogadhu */
             settled = true;
             stopWakeRecognition();
             var hit2 = matchWake(cmd);
@@ -6693,7 +6716,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
         }
       }
       var interim = transcripts.join(" ").trim();
-      if(interim) statusSub.textContent = "“" + interim.slice(0,80) + "”";
+      if(interim){ lastInterim=interim; statusSub.textContent = "“" + interim.slice(0,80) + "”"; showHeard(interim); }
     };
     rec.onerror = function(event){
       var err = event && event.error ? String(event.error) : "unknown";
@@ -6728,6 +6751,15 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
       clearWakeWatchdog();
       listening = false; micBtn.classList.remove("listening");
       if(!wakeEnabled || settled) return;
+      /* zoha63: final varala, interim mattum vandha adhaiye command-a edu — utterance reply illaama pogadhu */
+      if(mode==="command" && lastInterim && !awakeSleeping){
+        var _cmd=lastInterim.trim(); lastInterim="";
+        if(_cmd && !zohaGibberish(_cmd,null)){ convoActive=true; wakePhase="busy";
+          var _hit=matchWake(_cmd); if(_hit && _hit.command) _cmd=_hit.command;
+          if(isStopAwake(_cmd)){ sleepAwake(); return; }
+          handleUserText(_cmd); return; }
+        if(_cmd){ convoActive=true; wakePhase="busy"; zohaRetryHeard(_cmd); return; }
+      }
       if(mode==="barge" && !speakingNow) return;
       if(wakePhase===mode) scheduleWakeRestart(mode, 120); /* zoha27: gap 250 -> 120ms */
     };
@@ -6825,7 +6857,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
      avoid panna) auto-enable. Honest: tap illaama mic start panna browser vidaadhu. */
   (function initWakePref(){
     setWakeUI();
-    setWakePref(true); /* zoha62 entry-na always awake */
+    setWakePref(true); /* zoha63 entry-na always awake */
     /* zoha50: open pannadhume auto wake ON try; mic permission once kudutha
        apram ella open-layum automatic. Browser block panna first tap resume. */
     logStep("info","Wake pref ON save aayiruku — auto-enable try panren, block aana oru tap-la resume aagum");
@@ -7509,7 +7541,7 @@ kick();setTimeout(kick,3200);
 document.addEventListener("pointerdown",function(e){if(e.clientY<76&&(e.clientX<84||e.clientX>innerWidth-220))show();},{passive:true});
 document.addEventListener("mousemove",function(e){if(e.clientY<64)show();},{passive:true});})();
 </script>
-<script>/* zoha62: idle clean, chrome only CHAT/menu/corner, steps brief */
+<script>/* zoha63: idle clean, chrome only CHAT/menu/corner, steps brief */
 (function(){document.body.classList.remove("zoha-tools","zoha-chrome");
 var p=document.querySelector(".step-panel");if(p)p.classList.remove("zoha-steps-live");
 /* corner hover only, not whole header/top */
@@ -7521,7 +7553,7 @@ document.addEventListener("mousemove",function(e){if(e.clientY<56&&(e.clientX<70
 mic:"micBtn",stop:"stopBtn",chat:"historyBtn",weather:"weatherMain",
 settings:function(){var b=document.getElementById("settingsBtn");if(b)b.click();},
 theme:function(id){var b=document.querySelector('[data-identity-option="'+id+'"]');if(b)b.click();}};</script>
-<!-- zoha62 REFERENCE STAGE: full 16:9 approved art base, baked text cleaned,
+<!-- zoha63 REFERENCE STAGE: full 16:9 approved art base, baked text cleaned,
      real thin HUD overlay in reference positions, animated particle/ring/wave.
      Root cause fix: orb-crop + recreated HUD never matched reference. -->
 <style>
@@ -7618,6 +7650,17 @@ body.panel-open .side,body.zoha-tools .side{display:block!important;position:fix
  z-index:85!important;right:14px!important;top:14px!important;width:min(460px,94vw)!important;
  max-height:92dvh!important;overflow:auto!important;background:rgba(3,10,22,.94)!important;
  border:1px solid rgba(150,210,255,.3)!important;border-radius:18px!important;padding:14px!important}
+</style>
+<style>/* zoha63 CHAT visible tappable, overlay block illa */
+#z55 .z55-bg,#z55Canvas,#z55Wave,.z55-fade,.z55-left,.z55-right{pointer-events:none!important}
+#z55 .z55-weather{pointer-events:auto!important}
+#z55 .z55-controls,#z55MicSlot,#z55StopSlot{pointer-events:auto!important;z-index:90!important}
+#z55ChatSlot{position:fixed!important;right:18px!important;bottom:18px!important;z-index:120!important;opacity:1!important;pointer-events:auto!important;visibility:visible!important}
+#z55ChatSlot button{width:auto!important;height:48px!important;min-width:96px!important;border-radius:999px!important;padding:0 20px!important;font-size:13px!important;font-weight:700!important;letter-spacing:.22em!important;color:#eaf6ff!important;background:rgba(2,10,22,.62)!important;border:1px solid rgba(var(--mic-glow,96,190,255),.85)!important;box-shadow:0 0 22px rgba(var(--mic-glow,96,190,255),.35)!important;cursor:pointer!important;touch-action:manipulation}
+#z55ChatSlot button svg{display:none!important}
+body.zoha-tools .lower{z-index:130!important;pointer-events:auto!important}
+body.zoha-tools .composer{display:flex!important;pointer-events:auto!important}
+#textInput,#sendBtn,#micBtn,#historyBtn{touch-action:manipulation}
 </style>
 <div id="z55" aria-label="Azii Zoha">
  <div class="z55-stage">
@@ -7719,7 +7762,7 @@ function sync(){
  var st=document.getElementById("statusText");
  if(tr&&tr.textContent.trim())t=tr.textContent.trim();
  else if(st&&st.childNodes.length)t=(st.childNodes[0].textContent||"").trim();
- if(!t||t.length>90)t={idle:"Hi Zoha kekuren Ashik",listening:"Listening…",
+ if(!t||t.length>170)t={idle:"Hi Zoha kekuren Ashik",listening:"Listening…",
   speaking:"Pesuren Ashik",thinking:"Yosikuren…",working:"Velai seiyuren…",
   entrance:"Hi Zoha kekuren Ashik"}[s];
  cap.textContent=t;kick();}
@@ -7788,7 +7831,7 @@ document.addEventListener("keydown",function(e){
  if(e.key==="Escape")document.body.classList.remove("zoha-tools");});
 })();
 </script>
-<!-- zoha62 WIDE NEBULA (Reznikov reel): orb spreads wide horizontal nebula speaking/listening/thinking/entrance, SYSTEM CHECK ticks one by one then SYSTEM CLEAR. Capped 30fps, idle static = no lag. -->
+<!-- zoha63 WIDE NEBULA (Reznikov reel): orb spreads wide horizontal nebula speaking/listening/thinking/entrance, SYSTEM CHECK ticks one by one then SYSTEM CLEAR. Capped 30fps, idle static = no lag. -->
 <style>
 #z59Nebula{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 #z55 .z55-bg{transform-origin:50% 45%}
