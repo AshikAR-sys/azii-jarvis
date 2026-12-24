@@ -7,13 +7,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha43" />
+<meta name="azii-version" content="zoha44" />
 <meta name="theme-color" content="#150826" />
 
 
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha43"){q.set("v","zoha43");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha44"){q.set("v","zoha44");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -26,12 +26,12 @@ var st=localStorage.getItem("jarvis_style");
 if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.setAttribute("data-style",st);
 }catch(e){}})();
 </script>
-<link rel="icon" type="image/png" href="/api/icon?v=zoha43" />
+<link rel="icon" type="image/png" href="/api/icon?v=zoha44" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Azii Zoha" />
-<link rel="apple-touch-icon" href="/api/icon?v=zoha43" />
+<link rel="apple-touch-icon" href="/api/icon?v=zoha44" />
 <title>Azii Zoha</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1210,7 +1210,7 @@ body{background:#000!important}.ambient{opacity:.06!important}
 .hero[data-state="listening"] #orbCanvas{animation:zohaListen 1.35s ease-in-out infinite!important}
 @media(prefers-reduced-motion:reduce){.hero .core-img,.hero #orbCanvas{animation:none!important}}
 
-/* ===== zoha43 bottom clean: no clutter/overlap, ONE mic, no red/amber flash ===== */
+/* ===== zoha44 bottom clean: no clutter/overlap, ONE mic, no red/amber flash ===== */
 .ambient{opacity:.04!important}
 .hero{top:41%!important;width:min(80dvh,780px,92vw)!important}
 .step-panel{max-height:calc(100dvh - 400px)!important}
@@ -1244,6 +1244,19 @@ body{background:#000!important}.ambient{opacity:.06!important}
  #briefBtn,#installDesktopBtn{display:none!important}
 }
 @media(min-width:900px) and (max-height:920px){.hero{width:min(74dvh,700px,86vw)!important;top:40%!important}}
+
+/* ===== zoha44 exact approved pic: orb only, bottom STOP/mic/CHAT tiny only ===== */
+.composer,.wake-row,#briefBtn,#installDesktopBtn{display:none!important}
+body.zoha-tools .composer{display:flex!important}
+body.zoha-tools .wake-row{display:flex!important}
+body.zoha-tools #briefBtn,body.zoha-tools #installDesktopBtn{display:inline-flex!important}
+.status.zoha-ready{display:none!important}
+.lower{bottom:16px!important;gap:4px!important;width:min(520px,94vw)!important}
+.mic-row{gap:26px!important}
+.mic-btn{width:58px!important;height:58px!important}
+.side-btn{min-height:32px!important;padding:6px 13px!important;font-size:11px!important;letter-spacing:.14em;text-transform:uppercase;background:transparent!important;border-color:rgba(150,195,255,.22)!important;opacity:.85}
+.latest{font-size:13.5px!important;max-height:36px!important}
+@media(max-width:899px){.lower{bottom:12px!important}.mic-btn{width:54px!important;height:54px!important}}
 </style>
 </head>
 <body>
@@ -7115,5 +7128,11 @@ btn.addEventListener("click",function(){
 })();
 </script>
 <script>/*zoha42 steps out of transformed lower*/(function(){var p=document.querySelector(".step-panel");if(p&&p.parentNode!==document.body)document.body.appendChild(p);})();</script>
+<script>/*zoha44 tools toggle + Ready caption remove*/(function(){
+function ready(){var st=document.getElementById('statusText');if(st)st.classList.toggle('zoha-ready',/^\s*Ready\b/.test(st.textContent||''));}
+ready();var st=document.getElementById('statusText');if(st&&window.MutationObserver)new MutationObserver(ready).observe(st,{childList:true,characterData:true,subtree:true});
+function toggle(){document.body.classList.toggle('zoha-tools');var c=document.getElementById('textInput');if(document.body.classList.contains('zoha-tools')&&c)setTimeout(function(){c.focus();},60);}
+['menuBtn','historyBtn'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',toggle);});
+})();</script>
 </body>
 </html>
