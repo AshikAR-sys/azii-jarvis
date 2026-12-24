@@ -1,9 +1,9 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "4.6",
-  "versionCode": 34,
-  "versionName": "4.3",
-  "website_version": "zoha36",
-  "notes": "Azii Zoha remote laptop files: paired Tailscale phone page browse/search Downloads/Documents/Desktop/D Drive, 'Downloads la file anupu' command lists matches, tap+confirm download to phone (100MB limit, sensitive/traversal blocked, no public). Website zoha36, phone v4.3/code34, laptop v4.6. Zero cost, no lag."
+  "laptop_version": "4.7",
+  "versionCode": 35,
+  "versionName": "4.4",
+  "website_version": "zoha37",
+  "notes": "Azii Zoha clean Aurora Z revert: Aurora Z/Bloom/Orbit 3 identities only, coral/jellyfish/wireframe/particle-face clutter removed, panels no overlap, phone idle zero loop. All features kept. Website zoha37, phone v4.4/code35, laptop v4.7. Zero cost, low RAM, no lag."
 }
