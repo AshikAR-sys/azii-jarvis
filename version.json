@@ -1,1 +1,8 @@
-{"apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64", "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64", "laptop_version": "3.4", "notes": "Azii Zoha website zoha21: call screen, owner-voice Zoha lock (phone PIN bypass illa), favourite song memory, multi-device honest route, build mode preview+download, low-RAM adaptive quality/FPS. Full free, key Settings only.", "versionCode": 25, "versionName": "3.4"}
+{
+  "versionCode": 27,
+  "versionName": "3.6",
+  "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
+  "laptop_version": "3.6",
+  "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
+  "notes": "Azii Zoha v3.6 phone+laptop, website zoha21: call-style voice screen (reply mudinjadhum marupadiyum kekum), owner voice unlock Zoha lock animation (phone PIN bypass illa), favourite song memory/play, same-WiFi laptop command client (private IP mattum, send/pay/delete/OTP block), build mode preview+download, low RAM + adaptive FPS zero-lag. Permanent free, key Settings only, chat-la venaam."
+}
