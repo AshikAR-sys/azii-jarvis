@@ -1,0 +1,115 @@
+<style>
+#z55{--light:#8ce8ff;--line:#2a647d;--muted:#7b9fb4;background:#010308;color:var(--light)}
+#z55[data-theme="bloom"]{--light:#fbd3ca;--line:#8a534d;--muted:#b48d8b;background:#030104}
+#z55[data-theme="orbit"]{--light:#f7e9cb;--line:#75674e;--muted:#aaa093;background:#030304}
+#z55 .z55-stage{width:100%;height:100%;max-width:none}
+#z55Bg{display:none!important}
+#z55Canvas{inset:0;position:absolute;width:100%;height:100%}
+#z55 .z55-left{top:7%;left:3.5%;color:var(--light)}
+#z55 .z55-time{font-family:"Segoe UI Light","Helvetica Neue",sans-serif;font-weight:200;font-size:clamp(34px,5.2vw,97px);letter-spacing:-.045em;line-height:1.04;margin:14px 0}
+#z55[data-theme=bloom] .z55-time{font-family:Georgia,serif;font-weight:400}
+#z55 .z55-brand{font-size:11px;color:var(--muted);letter-spacing:.36em}
+#z55 .z55-date{letter-spacing:.28em;font-size:clamp(10px,1vw,17px);color:var(--light);border-top:1px solid var(--line);padding-top:15px;line-height:2}
+#z55 .z55-right{right:3.4%;top:7%;width:15%;min-width:148px}
+#z55[data-theme=aurora] .z55-right{top:27%;width:17%}
+#z55 .z55-right h4{font-size:11px;letter-spacing:.3em;color:var(--light)}
+#z55 .z55-row{border-color:var(--line);padding:13px 0;font-size:clamp(10px,1.02vw,17px);color:var(--light)}
+#z55 .z55-row b{color:var(--muted);letter-spacing:.06em}
+#z55 .z55-controls{bottom:9%;gap:13px}
+#z55 #z55MicSlot button{width:clamp(52px,6vw,78px)!important;height:clamp(52px,6vw,78px)!important;border-color:var(--light)!important;box-shadow:0 0 23px color-mix(in srgb,var(--light) 23%,transparent)!important;background:#04060ab5!important;color:var(--light)!important;font-size:0!important}
+#z55 #z55MicSlot button::after{content:"";height:22px;width:15px;border:1.5px solid var(--light);border-radius:12px;box-shadow:0 7px 0 -5px var(--light);display:block}
+#z55 .z55-caption{bottom:2.7%;color:var(--light);letter-spacing:.19em;font-size:clamp(10px,1.05vw,18px)}
+#z55Wave{bottom:5.5%;width:min(300px,45vw)}
+#z55 .z55-dots{bottom:4%;left:3.5%;opacity:.7}
+#z55Gear{top:auto;bottom:4%;right:3.5%;color:var(--light)}
+#z55ChatSlot{right:7%;bottom:4%}
+#z55 .z55-id{position:absolute;left:3.5%;bottom:8%;color:var(--muted);font-size:10px;letter-spacing:.24em}
+#z55 .z55-emblem{position:absolute;left:50%;top:45.7%;transform:translate(-50%,-50%);width:21%;height:34%;display:grid;place-items:center;pointer-events:none;font:italic 400 clamp(100px,18vw,350px)/1 Georgia,serif;color:transparent;-webkit-text-stroke:1px var(--light);text-shadow:0 0 26px color-mix(in srgb,var(--light) 36%,transparent);opacity:.92}
+#z55[data-theme=aurora] .z55-emblem{font:italic 200 clamp(100px,17vw,310px)/1 "Segoe UI",sans-serif;-webkit-text-stroke:1.6px var(--light)}
+#z55 .frame{position:absolute;inset:2%;pointer-events:none;background:linear-gradient(var(--line),var(--line)) top left/46px 1px,linear-gradient(var(--line),var(--line)) top left/1px 46px,linear-gradient(var(--line),var(--line)) top right/46px 1px,linear-gradient(var(--line),var(--line)) top right/1px 46px,linear-gradient(var(--line),var(--line)) bottom left/46px 1px,linear-gradient(var(--line),var(--line)) bottom left/1px 46px,linear-gradient(var(--line),var(--line)) bottom right/46px 1px,linear-gradient(var(--line),var(--line)) bottom right/1px 46px;background-repeat:no-repeat;opacity:.6}
+#z55[data-theme=orbit] .frame{opacity:0}
+body[data-z55-state=sleep] #z55 .z55-emblem,body[data-z55-state=sleep] #z55 .z55-left,body[data-z55-state=sleep] #z55 .z55-right{opacity:0;transition:opacity .35s}
+body[data-z55-state=sleep] #z55Canvas{opacity:.08;transition:opacity .5s}
+body[data-z55-state=sleep] #z55Wave{opacity:0}
+#z55Mute{background:transparent;border:1px solid var(--line);color:var(--light);border-radius:50%;width:36px;height:36px;padding:0;position:absolute;right:11%;bottom:4%;cursor:pointer;font-size:12px}
+#z55 .z55-caption{white-space:normal;max-height:2.7em;overflow:hidden}
+#z55StopSlot button:after{content:"■";font-size:14px!important}
+#z55ChatSlot button:after{content:"▤";color:var(--light);font-size:19px!important}
+@media(max-width:700px){#z55 .z55-emblem{font-size:26vw}#z55 .z55-id{display:none}#z55Mute{right:20%}#z55ChatSlot{right:12%}}
+</style>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id), root=$("z55"), stage=root.querySelector(".z55-stage"), cv=$("z55Canvas"), ctx=cv.getContext("2d"), wave=$("z55Wave"), wc=wave.getContext("2d");
+const palettes={aurora:["#68e6ff","#269dff","#8e8aff","#d4faff"],bloom:["#ffb7af","#e27778","#ffded0","#fff3e9"],orbit:["#fdf2da","#e7b981","#c2c5d8","#fffdf6"]};
+const emblem=document.createElement("div");emblem.className="z55-emblem";emblem.textContent="Z";stage.appendChild(emblem);
+const frame=document.createElement("div");frame.className="frame";stage.appendChild(frame);
+const ident=document.createElement("div");ident.className="z55-id";ident.textContent="Z · PERSONAL AI";stage.appendChild(ident);
+const mute=document.createElement("button");mute.id="z55Mute";mute.type="button";mute.textContent="MIC";mute.title="Mute / unmute microphone";stage.appendChild(mute);
+const mic=$("zohaMicBtn"),stop=$("zohaStopBtn"),chat=$("zohaChatBtn");
+$("z55MicSlot").append(mic);$("z55StopSlot").append(stop);$("z55ChatSlot").append(chat);
+document.body.append($("chatPanel"),document.querySelector(".side"));
+mic.onclick=async()=>{if(zohaSpeakingNow){bargeIn("mic");return}if(muted){muted=false;mute.textContent="MIC"}if(!wakeOn||wakePaused)await startWake();if(!clapOn)startClap();if(wakeMode==="wake"&&!wakePaused)handleWake("","manual",true);};
+stop.onclick=()=>{stopTask().catch(()=>{});zohaSpeakSeq++;zohaSpeakingNow=false;speechSynthesis.cancel();convoActive=false;wakeMode=wakeOn?"wake":"off";setOrbState("idle");if(wakeOn){stopWakeRec();startWakeRec()}};
+chat.onclick=()=>{document.body.classList.toggle("panel-open");if(document.body.classList.contains("panel-open"))$("box").focus()};
+$("z55Gear").onclick=()=>{document.body.classList.toggle("zoha-tools");if(document.body.classList.contains("zoha-tools"))$("settings").open=true};
+document.querySelectorAll("[data-z55-theme]").forEach(b=>b.onclick=()=>applyTheme(b.dataset.z55Theme));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){stop.click();document.body.classList.remove("panel-open","zoha-tools")}if(e.ctrlKey&&e.code==="Space"){e.preventDefault();chat.click()}});
+let muted=false;mute.onclick=()=>{muted=!muted;if(muted){stopWake();stopClap();mute.textContent="OFF";wakeStatus("Microphone off");}else{mute.textContent="MIC";startWake();startClap()}};
+function theme(){return document.documentElement.dataset.theme||"aurora"}
+let lastTheme="", raf=0, last=0, phase=0, smooth=0, scale=1, entered=0, prevState="", frames=0, avg=16, density=12000;
+let seed=910223;function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+const pts=Array.from({length:18000},(_,i)=>{let z=rnd()*2-1,a=rnd()*Math.PI*2,r=Math.sqrt(1-z*z);return {x:r*Math.cos(a),y:z,z:r*Math.sin(a),a:a,h:rnd(),s:rnd(),k:i%4}});
+const stars=Array.from({length:1200},()=>[rnd(),rnd(),rnd(),rnd()]);
+const dust=Array.from({length:2600},()=>[rnd()*Math.PI*2,rnd(),rnd(),rnd()]);
+const petals=Array.from({length:22},()=>[rnd()*Math.PI*2,1.1+rnd()*.7,6+rnd()*18,rnd()]);
+const bg=document.createElement("canvas"),bc=bg.getContext("2d");
+function backdrop(w,h,p,id){bg.width=w;bg.height=h;bc.fillStyle=id==="aurora"?"#01040a":"#030204";bc.fillRect(0,0,w,h);let g=bc.createRadialGradient(w*.51,h*.46,0,w*.51,h*.46,h*.72);g.addColorStop(0,id==="aurora"?"#08223b":id==="bloom"?"#261014":"#22201b");g.addColorStop(.55,"#08090b");g.addColorStop(1,"#000");bc.fillStyle=g;bc.fillRect(0,0,w,h);for(const s of stars){bc.globalAlpha=.1+s[2]*.7;bc.fillStyle=s[3]>.85?p[0]:"#c4d9fd";let r=s[2]>.992?2: s[2]>.85?1:.45;bc.fillRect(s[0]*w,s[1]*h,r,r)}bc.globalAlpha=1}
+function state(){if(zohaSpeakingNow)return "speaking";if(wakeMode==="wake"&&wakeOn&&!convoActive)return "sleep";return document.body.dataset.orbState||"idle"}
+function ellipse(x,y,r,ry,rot,c,alpha,line=1){ctx.beginPath();ctx.ellipse(x,y,r,ry,rot,0,Math.PI*2);ctx.strokeStyle=c;ctx.globalAlpha=alpha;ctx.lineWidth=line;ctx.stroke()}
+function draw(now){
+ const w=stage.clientWidth,h=stage.clientHeight;if(w<1||h<1)return;
+ const id=theme(),p=palettes[id]||palettes.aurora,st=state(),dt=Math.min(45,now-last||16);
+ if(cv.width!==w||cv.height!==h||lastTheme!==id){cv.width=w;cv.height=h;backdrop(w,h,p,id);lastTheme=id;root.dataset.theme=id}
+ if(st!==prevState){if(prevState==="sleep"&&st!=="sleep")entered=now;prevState=st;document.body.dataset.z55State=st}
+ let target=st==="listening"?Math.min(1,(window.__zohaMicLevel||0)*5):st==="speaking"?Number(getComputedStyle(document.documentElement).getPropertyValue("--tts-level"))||0:0;
+ smooth+=(target-smooth)*.17;scale+=(1+smooth*.12-(st==="thinking"?.04:0)-scale)*.1;
+ let t=entered?Math.min(1,(now-entered)/950):1,assemble=.55+.45*(1-Math.pow(1-t,3));
+ phase+=dt*(st==="working"?.00055:st==="thinking"?.0004:.00013);
+ const cx=w*.5,cy=h*.457,R=Math.min(w*.195,h*.295)*scale*assemble;ctx.clearRect(0,0,w,h);ctx.drawImage(bg,0,0);
+ let halo=ctx.createRadialGradient(cx,cy,R*.45,cx,cy,R*1.45);halo.addColorStop(0,"transparent");halo.addColorStop(.48,p[1]+"14");halo.addColorStop(.69,p[0]+"19");halo.addColorStop(1,"transparent");ctx.fillStyle=halo;ctx.fillRect(cx-R*1.45,cy-R*1.45,R*2.9,R*2.9);
+ ctx.globalCompositeOperation="lighter";
+ const ang=phase,co=Math.cos(ang),si=Math.sin(ang),tilt=-.38,ct=Math.cos(tilt),sn=Math.sin(tilt);
+ const max=localStorage.getItem("zoha_perf")==="1"?2500:density;
+ for(let i=0;i<max;i++){const q=pts[i],xx=q.x*co-q.z*si,zz=q.x*si+q.z*co;
+  const swirl=.10*Math.sin(q.y*10+phase*2+q.a*2),bx=xx+swirl*q.y,by=q.y+.04*Math.cos(q.a*3+phase);
+  const x=bx*ct-by*sn,y=bx*sn+by*ct,limb=Math.pow(1-Math.abs(zz),2),band=Math.pow(.5+.5*Math.cos(q.y*18+q.a*3+phase*3),7);
+  let alpha=(.10+limb*.54+band*.40)*(zz>0?1:.43);alpha*=.6+.4*q.h;
+  ctx.globalAlpha=Math.min(1,alpha);ctx.fillStyle=p[q.k];let size=.7+q.s*q.s*1.4;
+  ctx.fillRect(cx+x*R,cy+y*R,size,size);
+ }
+ // Fluid equatorial streams, separately moved from globe.
+ const rot=-.40;
+ for(let k=0;k<4;k++)ellipse(cx,cy,R*(1.37+k*.14),R*(.30+k*.04),rot+.04*k,p[k],k===0?.52:.21,.7);
+ for(let i=0;i<dust.length;i++){let d=dust[i],a=d[0]+phase*(.42+d[3]*.9),r=R*(1.19+d[1]*.64),x=Math.cos(a)*r,y=Math.sin(a)*r*(.32+d[3]*.09);ctx.fillStyle=p[i%4];ctx.globalAlpha=(.1+d[2]*.52)*(d[1]<.4?1:.5);ctx.fillRect(cx+x*Math.cos(rot)-y*Math.sin(rot),cy+x*Math.sin(rot)+y*Math.cos(rot),.8+d[2],.8+d[2])}
+ if(id==="aurora"){ellipse(cx,cy,R*1.37,R*1.37,0,p[0],.33);ctx.setLineDash([1,7]);ellipse(cx,cy,R*1.43,R*1.43,0,p[0],.47);ctx.setLineDash([])}
+ if(id==="bloom")for(let d of petals){let a=d[0]+phase*.3,x=Math.cos(a)*R*d[1],y=Math.sin(a)*R*d[1]*.39;ctx.save();ctx.translate(cx+x*Math.cos(rot)-y*Math.sin(rot),cy+x*Math.sin(rot)+y*Math.cos(rot));ctx.rotate(a+.9);ctx.globalAlpha=.65;let g=ctx.createLinearGradient(-d[2],0,d[2],0);g.addColorStop(0,"#512332");g.addColorStop(.7,"#fa9a9a");g.addColorStop(1,"#fff3e8");ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(-d[2],0);ctx.quadraticCurveTo(0,-d[2]*.73,d[2],0);ctx.quadraticCurveTo(0,d[2]*.5,-d[2],0);ctx.fill();ctx.restore()}
+ if(id!=="bloom")for(let i=0;i<2;i++){let a=phase*.6+i*Math.PI+.5,x=Math.cos(a)*R*1.61,y=Math.sin(a)*R*.5,px=cx+x*Math.cos(rot)-y*Math.sin(rot),py=cy+x*Math.sin(rot)+y*Math.cos(rot);ctx.globalAlpha=.88;ctx.fillStyle=p[3];ctx.beginPath();ctx.arc(px,py,3.8,0,6.283);ctx.fill()}
+ if(t<1){for(let i=0;i<2;i++){let pr=(now-entered-i*210)/740;if(pr>0&&pr<1)ellipse(cx,cy,R*(1+pr*.9),R*(1+pr*.9),0,p[3],.6*(1-pr),1.5)}}
+ ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";
+ wc.clearRect(0,0,340,30);wc.fillStyle=p[0];
+ let values=window.__zohaMicBins;for(let i=0;i<54;i++){let v=st==="listening"&&values?values[Math.floor(i*values.length/54)]/255:st==="speaking"?smooth:0;let hh=1+25*v*Math.sin(i/54*Math.PI);wc.fillRect(i*6.3,15-hh/2,1.7,hh)}
+ frames++;avg=avg*.95+dt*.05;if(frames%90===0&&avg>24)density=Math.max(3500,density-1500);
+ last=now;
+}
+function loop(now){raf=0;if(document.hidden)return;let st=state();if(now-last>=15)draw(now);if(st!=="sleep"&&st!=="idle"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)raf=requestAnimationFrame(loop)}
+function kick(){if(!raf&&!document.hidden)raf=requestAnimationFrame(loop)}
+function update(){let st=state();document.body.dataset.z55State=st;let d=new Date();$("z55Time").textContent=d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",hour12:false});$("z55Date").textContent=d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"}).toUpperCase();$("z55SysNet").textContent=navigator.onLine?"ONLINE":"OFFLINE";$("z55SysVoice").textContent=muted?"MUTED":!wakeOn?"OFF":wakePaused?"BLOCKED":wakeRecRunning?"ACTIVE":"READY";$("z55SysId").textContent=theme()==="aurora"?"ELECTRIC BLUE":theme()==="bloom"?"ROSE COSMOS":"CHAMPAGNE GOLD";let cap=$("z55Caption");let status=st==="sleep"?"STANDBY · HI ZOHA OR DOUBLE CLAP":st==="listening"?"LISTENING":st==="speaking"?"SPEAKING · WORD TIMING":st==="working"?"EXECUTING":st==="thinking"?"THINKING":st==="idle"?"TAP MIC TO WAKE":st.toUpperCase();if(cap.textContent!==status)cap.textContent=status;if(st!==prevState||theme()!==lastTheme||st!=="sleep"&&st!=="idle")kick()}
+new MutationObserver(update).observe(document.body,{attributes:true,attributeFilter:["data-orb-state"]});new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+addEventListener("resize",kick);document.addEventListener("visibilitychange",kick);setInterval(update,250);update();
+const panel=root.querySelector(".z55-right");
+const extra=document.createElement("div");extra.innerHTML='<div class="z55-row"><span>Memory</span><b id="zohaRam">—</b></div><div class="z55-row"><span>Power</span><b id="zohaBat">—</b></div>';panel.appendChild(extra);
+async function metrics(){if(document.hidden)return;try{let m=(await (await fetch("/api/metrics?light=1")).json()).metrics;$("z55SysMetricRow").style.display="flex";$("z55SysMetric").textContent=m.cpu_percent==null?"—":Math.round(m.cpu_percent)+"%";$("zohaRam").textContent=m.ram?.percent==null?"—":m.ram.percent+"%";$("zohaBat").textContent=m.battery?.percent==null?"—":m.battery.percent+"%"}catch(e){$("z55SysMetric").textContent="—";$("zohaRam").textContent="—";$("zohaBat").textContent="—"}}
+metrics();setInterval(metrics,30000);
+})();
+</script>
