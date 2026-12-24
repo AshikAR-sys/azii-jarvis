@@ -7,13 +7,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha54" />
+<meta name="azii-version" content="zoha55" />
 <meta name="theme-color" content="#150826" />
 
 
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha54"){q.set("v","zoha54");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha55"){q.set("v","zoha55");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -26,12 +26,12 @@ var st=localStorage.getItem("jarvis_style");
 if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.setAttribute("data-style",st);
 }catch(e){}})();
 </script>
-<link rel="icon" type="image/png" href="/api/icon?v=zoha54" />
+<link rel="icon" type="image/png" href="/api/icon?v=zoha55" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Azii Zoha" />
-<link rel="apple-touch-icon" href="/api/icon?v=zoha54" />
+<link rel="apple-touch-icon" href="/api/icon?v=zoha55" />
 <title>Azii Zoha</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1420,7 +1420,7 @@ header:hover .head-actions,header:hover #menuBtn,header:focus-within .head-actio
 .hero[data-state="speaking"] .core-img,body[data-zoha-state="speaking"] .core-img{animation:zoha53Speak .75s ease-in-out infinite alternate!important}
 @media(max-width:899px){.hero{width:min(94vw,56dvh)!important;top:42%!important}.top-hud{left:16px!important;top:72px!important}.hud-time{font-size:30px!important}.lower{bottom:16px!important}.mic-row{gap:22px!important}}
 @media(prefers-reduced-motion:reduce){header .head-actions,header #menuBtn{transition:none!important}}
-</style><style>/* zoha54 idle ONLY reference: strip all chrome, Ashik real laptop video fix */
+</style><style>/* zoha55 idle ONLY reference: strip all chrome, Ashik real laptop video fix */
 #briefBtn,#installDesktopBtn,.composer,.wake-row,.conn-row,.pilot-row,.away-row,.state-chip,.hud-wave,.char-sub,.latest,.mic-label,.mobile-tools{display:none!important}
 body.zoha-tools .composer{display:flex!important}
 body.zoha-tools .wake-row{display:flex!important}
@@ -7477,12 +7477,271 @@ kick();setTimeout(kick,3200);
 document.addEventListener("pointerdown",function(e){if(e.clientY<76&&(e.clientX<84||e.clientX>innerWidth-220))show();},{passive:true});
 document.addEventListener("mousemove",function(e){if(e.clientY<64)show();},{passive:true});})();
 </script>
-<script>/* zoha54: idle clean, chrome only CHAT/menu/corner, steps brief */
+<script>/* zoha55: idle clean, chrome only CHAT/menu/corner, steps brief */
 (function(){document.body.classList.remove("zoha-tools","zoha-chrome");
 var p=document.querySelector(".step-panel");if(p)p.classList.remove("zoha-steps-live");
 /* corner hover only, not whole header/top */
 var t=0;function show(){document.body.classList.add("zoha-chrome");clearTimeout(t);t=setTimeout(function(){document.body.classList.remove("zoha-chrome")},3500)}
 document.addEventListener("mousemove",function(e){if(e.clientY<56&&(e.clientX<70||e.clientX>innerWidth-70))show()},{passive:true});
+})();
+</script>
+<script>window.Z55CFG={img:function(id){return "/api/theme?name=full-"+id},
+mic:"micBtn",stop:"stopBtn",chat:"historyBtn",weather:"weatherMain",
+settings:function(){var b=document.getElementById("settingsBtn");if(b)b.click();},
+theme:function(id){var b=document.querySelector('[data-identity-option="'+id+'"]');if(b)b.click();}};</script>
+<!-- zoha55 REFERENCE STAGE: full 16:9 approved art base, baked text cleaned,
+     real thin HUD overlay in reference positions, animated particle/ring/wave.
+     Root cause fix: orb-crop + recreated HUD never matched reference. -->
+<style>
+html,body{background:#000!important;margin:0!important;overflow:hidden!important}
+#z55{position:fixed;inset:0;z-index:40;background:#000;overflow:hidden;
+ font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:#eaf4ff}
+#z55 .z55-stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:min(100vw,177.78dvh);height:min(100dvh,56.25vw)}
+@media(max-aspect-ratio:1/1){#z55 .z55-stage{width:100vw;height:100dvh}}
+#z55 .z55-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+ object-position:50% 50%;transform-origin:50% 45%;animation:z55Enter 2.4s cubic-bezier(.16,1,.3,1) both}
+@keyframes z55Enter{from{opacity:.25;transform:scale(1.07)}to{opacity:1;transform:scale(1)}}
+body[data-z55-state="speaking"] #z55 .z55-bg{animation:z55Speak .72s ease-in-out infinite alternate}
+body[data-z55-state="listening"] #z55 .z55-bg{animation:z55Listen 1.15s ease-in-out infinite alternate}
+body[data-z55-state="thinking"] #z55 .z55-bg,body[data-z55-state="working"] #z55 .z55-bg{animation:z55Think 1.7s ease-in-out infinite alternate}
+@keyframes z55Speak{from{transform:scale(1.004)}to{transform:scale(1.032)}}
+@keyframes z55Listen{from{transform:scale(1.002)}to{transform:scale(1.018)}}
+@keyframes z55Think{from{transform:scale(1.006) rotate(-.12deg)}to{transform:scale(1.02) rotate(.12deg)}}
+#z55Canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#z55 .z55-fade{position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+ width:34%;height:24%;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 100%,rgba(0,0,0,.55),transparent 70%)}
+#z55 .z55-left{position:absolute;left:3.2%;top:4.5%;pointer-events:none;
+ animation:z55Hud 1.6s .5s ease both;text-shadow:0 1px 12px #000}
+#z55 .z55-brand{font-size:clamp(10px,1.05vw,15px);letter-spacing:.52em;font-weight:300;color:rgba(234,244,255,.92)}
+#z55 .z55-time{font-size:clamp(30px,3.6vw,56px);font-weight:100;letter-spacing:.04em;line-height:1.15;margin-top:.35em}
+#z55 .z55-date{font-size:clamp(9px,.85vw,13px);letter-spacing:.34em;font-weight:300;color:rgba(234,244,255,.78)}
+#z55 .z55-weather{font-size:clamp(9px,.8vw,12px);letter-spacing:.22em;font-weight:300;
+ color:rgba(234,244,255,.6);margin-top:.9em;pointer-events:auto;cursor:pointer;background:none;border:0;padding:0;text-align:left}
+#z55 .z55-right{position:absolute;right:3.2%;top:6%;width:min(240px,19vw);pointer-events:none;
+ animation:z55Hud 1.6s .7s ease both;text-shadow:0 1px 12px #000}
+#z55 .z55-right h4{margin:0 0 .7em;font-size:clamp(9px,.8vw,12px);letter-spacing:.34em;font-weight:300;
+ color:rgba(234,244,255,.85);border-bottom:1px solid rgba(234,244,255,.28);padding-bottom:.7em}
+#z55 .z55-row{display:flex;justify-content:space-between;gap:12px;padding:.55em 0;
+ border-bottom:1px solid rgba(234,244,255,.13);font-size:clamp(9px,.85vw,13px);font-weight:300}
+#z55 .z55-row b{font-weight:300;letter-spacing:.18em;color:rgba(168,216,255,.95);font-size:.82em}
+@keyframes z55Hud{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#z55 .z55-caption{position:absolute;left:50%;bottom:3.2%;transform:translateX(-50%);
+ width:min(720px,88vw);text-align:center;font-size:clamp(12px,1.25vw,18px);font-weight:200;
+ letter-spacing:.14em;color:rgba(240,248,255,.94);text-shadow:0 1px 14px #000;pointer-events:none;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#z55Wave{position:absolute;left:50%;bottom:7.2%;transform:translateX(-50%);
+ width:min(340px,52vw);height:30px;pointer-events:none;opacity:.9}
+#z55 .z55-controls{position:absolute;left:50%;bottom:11.5%;transform:translateX(-50%);
+ display:flex;align-items:center;gap:18px;z-index:5}
+#z55 .z55-controls button{cursor:pointer}
+#z55MicSlot button,#z55 .z55-mic{width:60px!important;height:60px!important;border-radius:50%!important;
+ background:rgba(2,10,22,.38)!important;border:1px solid rgba(190,225,255,.75)!important;color:#eaf6ff!important;
+ display:grid!important;place-items:center!important;backdrop-filter:blur(3px);
+ box-shadow:0 0 22px rgba(96,190,255,.35),inset 0 0 14px rgba(96,190,255,.18)!important;
+ font-size:24px!important;padding:0!important}
+#z55MicSlot button svg{width:24px;height:24px}
+body[data-z55-state="listening"] #z55MicSlot button{box-shadow:0 0 34px rgba(96,220,255,.75),inset 0 0 18px rgba(96,220,255,.3)!important}
+#z55StopSlot{display:none}
+body[data-z55-state="speaking"] #z55StopSlot,body[data-z55-state="working"] #z55StopSlot,
+body[data-z55-state="thinking"] #z55StopSlot,body[data-z55-state="listening"] #z55StopSlot{display:block}
+#z55StopSlot button{width:40px!important;height:40px!important;border-radius:50%!important;
+ background:rgba(20,4,8,.45)!important;border:1px solid rgba(255,170,170,.65)!important;color:#ffd7d7!important;
+ font-size:0!important;display:grid!important;place-items:center!important;padding:0!important}
+#z55StopSlot button svg{width:15px;height:15px}
+#z55Gear{position:absolute;right:18px;top:16px;z-index:6;width:36px;height:36px;border-radius:50%;
+ background:transparent;border:1px solid rgba(234,244,255,.22);color:rgba(234,244,255,.55);
+ cursor:pointer;font-size:16px;opacity:.55;transition:opacity .2s}
+#z55Gear:hover{opacity:1}
+#z55ChatSlot{position:absolute;right:18px;bottom:16px;z-index:6;opacity:.4;transition:opacity .2s}
+#z55ChatSlot:hover{opacity:1}
+#z55ChatSlot button{width:38px!important;height:38px!important;border-radius:50%!important;overflow:hidden!important;
+ background:transparent!important;border:1px solid rgba(234,244,255,.25)!important;color:transparent!important;
+ font-size:0!important;display:grid!important;place-items:center!important;padding:0!important;cursor:pointer}
+#z55ChatSlot button svg{width:16px;height:16px;color:rgba(234,244,255,.8)}
+#z55 .z55-dots{position:absolute;left:20px;bottom:20px;z-index:6;display:flex;gap:10px;opacity:.5;transition:opacity .2s}
+#z55 .z55-dots:hover{opacity:1}
+#z55 .z55-dots button{width:13px;height:13px;border-radius:50%;border:1px solid rgba(255,255,255,.55);cursor:pointer;padding:0}
+#z55 .z55-dots [data-z55-theme="aurora"]{background:radial-gradient(circle at 35% 35%,#a5f3fc,#2563eb)}
+#z55 .z55-dots [data-z55-theme="bloom"]{background:radial-gradient(circle at 35% 35%,#ffe4d6,#c97b5a)}
+#z55 .z55-dots [data-z55-theme="orbit"]{background:radial-gradient(circle at 35% 35%,#fff7e0,#b8860b)}
+@media(max-width:700px){#z55 .z55-right{display:none}#z55 .z55-left{top:3%}}
+@media(prefers-reduced-motion:reduce){#z55 .z55-bg{animation:none!important}}
+/* hide recreated HUD / clutter idle; features preserved hidden */
+.hero,header,.top-hud,#briefBtn,#installDesktopBtn,.ambient,#starCanvas,#stars,
+.lower,.pills,.identity-chips,#hudAlive,.diag,.armor,.steps-panel,#dashboard,
+#chatPanel,#wakeMainStatus,#zohaHudBar,#zohaStatePill,#zohaWave,#zohaTranscript,
+.layout,main>.layout{display:none!important}
+body.zoha-tools .lower,body.panel-open #chatPanel,body.panel-open .steps-panel{
+ display:block!important;position:fixed!important;z-index:80!important;left:50%!important;
+ bottom:18px!important;transform:translateX(-50%)!important;width:min(680px,94vw)!important;
+ max-height:62dvh!important;overflow:auto!important;background:rgba(3,10,22,.88)!important;
+ border:1px solid rgba(150,210,255,.3)!important;border-radius:18px!important;padding:14px!important}
+body.zoha-tools .composer,body.zoha-tools .wake-row{display:flex!important}
+.sheet,.plan-overlay,.eye-overlay{z-index:95!important}
+body.panel-open .side,body.zoha-tools .side{display:block!important;position:fixed!important;
+ z-index:85!important;right:14px!important;top:14px!important;width:min(460px,94vw)!important;
+ max-height:92dvh!important;overflow:auto!important;background:rgba(3,10,22,.94)!important;
+ border:1px solid rgba(150,210,255,.3)!important;border-radius:18px!important;padding:14px!important}
+</style>
+<div id="z55" aria-label="Azii Zoha">
+ <div class="z55-stage">
+  <img class="z55-bg" id="z55Bg" alt="" decoding="async" fetchpriority="high">
+  <canvas id="z55Canvas" aria-hidden="true"></canvas>
+  <div class="z55-fade"></div>
+  <div class="z55-left">
+    <div class="z55-brand">AZII&nbsp;ZOHA</div>
+    <div class="z55-time" id="z55Time">--:--</div>
+    <div class="z55-date" id="z55Date"></div>
+    <button class="z55-weather" id="z55Weather" type="button"></button>
+  </div>
+  <div class="z55-right" aria-label="System check">
+    <h4>SYSTEM CHECK</h4>
+    <div class="z55-row"><span>Voice Interface</span><b id="z55SysVoice">READY</b></div>
+    <div class="z55-row"><span>Network</span><b id="z55SysNet">—</b></div>
+    <div class="z55-row"><span>Identity</span><b id="z55SysId">—</b></div>
+    <div class="z55-row" id="z55SysMetricRow" style="display:none"><span id="z55SysMetricName">Processor</span><b id="z55SysMetric">—</b></div>
+  </div>
+  <canvas id="z55Wave" width="340" height="30" aria-hidden="true"></canvas>
+  <div class="z55-controls">
+    <span id="z55StopSlot"></span><span id="z55MicSlot"></span><span style="width:40px"></span>
+  </div>
+  <div class="z55-caption" id="z55Caption">Hi Zoha kekuren Ashik</div>
+  <button id="z55Gear" type="button" aria-label="Settings" title="Settings">&#9881;</button>
+  <span id="z55ChatSlot"></span>
+  <div class="z55-dots" aria-label="Theme">
+    <button type="button" data-z55-theme="aurora" title="Electric Blue" aria-label="Electric Blue theme"></button>
+    <button type="button" data-z55-theme="bloom" title="Rose Cosmos" aria-label="Rose Cosmos theme"></button>
+    <button type="button" data-z55-theme="orbit" title="Champagne Gold" aria-label="Champagne Gold theme"></button>
+  </div>
+ </div>
+</div>
+<script>
+(function(){
+"use strict";
+var CFG=window.Z55CFG||{};
+var NAMES={aurora:"ELECTRIC BLUE",bloom:"ROSE COSMOS",orbit:"CHAMPAGNE GOLD"};
+var COLORS={aurora:["#7dd3fc","#38bdf8","#a78bfa","#e0f2fe"],
+ bloom:["#fecdd3","#fda4af","#f5c6a5","#fff1f2"],
+ orbit:["#fde68a","#f5c56b","#fff7e0","#e7c873"]};
+function identity(){
+ var h=document.documentElement;
+ return h.getAttribute("data-identity")||h.getAttribute("data-theme")||"aurora";}
+var bg=document.getElementById("z55Bg");
+function setBg(){var id=identity();if(!NAMES[id])id="aurora";
+ bg.src=CFG.img(id);document.getElementById("z55SysId").textContent=NAMES[id];}
+setBg();
+try{new MutationObserver(setBg).observe(document.documentElement,
+ {attributes:true,attributeFilter:["data-identity","data-theme"]});}catch(e){}
+/* move real controls into reference positions (handlers preserved) */
+function move(id,slot){var el=document.getElementById(id),s=document.getElementById(slot);
+ if(el&&s)s.appendChild(el);return el;}
+move(CFG.mic,"z55MicSlot");move(CFG.stop,"z55StopSlot");move(CFG.chat,"z55ChatSlot");
+var gear=document.getElementById("z55Gear");
+gear.onclick=function(){if(CFG.settings)CFG.settings();};
+document.querySelectorAll("[data-z55-theme]").forEach(function(b){
+ b.onclick=function(){var id=b.getAttribute("data-z55-theme");
+  if(CFG.theme)CFG.theme(id);setTimeout(setBg,60);};});
+/* real clock/date */
+function tick(){var d=new Date();
+ var h=d.getHours(),m=("0"+d.getMinutes()).slice(-2);
+ document.getElementById("z55Time").textContent=(h%12||12)+":"+m;
+ var days=["SUNDAY","MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY"];
+ var mon=["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"];
+ document.getElementById("z55Date").textContent=days[d.getDay()]+"  ·  "+d.getDate()+" "+mon[d.getMonth()];
+ document.getElementById("z55SysNet").textContent=navigator.onLine?"ONLINE":"OFFLINE";}
+tick();setInterval(tick,10000);
+addEventListener("online",tick);addEventListener("offline",tick);
+/* weather sync from existing real weather element */
+var wEl=document.getElementById("z55Weather");
+function syncWeather(){var src=document.getElementById(CFG.weather||"weatherMain");
+ var t=src?src.textContent.trim():"";wEl.textContent=t&&t.length<42?t.toUpperCase():"";}
+syncWeather();setInterval(syncWeather,4000);
+wEl.onclick=function(){var b=document.getElementById("weatherBtn");if(b)b.click();};
+/* laptop real metrics only */
+if(CFG.metrics){var loadM=function(){fetch(CFG.metrics).then(function(r){return r.json()})
+ .then(function(j){var mm=j.metrics||j;var cpu=mm.cpu_percent!=null?mm.cpu_percent:(mm.cpu&&mm.cpu.percent);
+  if(cpu!=null){document.getElementById("z55SysMetricRow").style.display="flex";
+   document.getElementById("z55SysMetric").textContent=Math.round(cpu)+"%";}})
+ .catch(function(){});};loadM();setInterval(loadM,15000);}
+/* state + caption sync */
+function state(){
+ var b=document.body.dataset;
+ var s=b.zohaState||b.orbState||"";
+ if(!s){var r=document.getElementById("reactor");s=r?r.getAttribute("data-state"):"";}
+ if(!s){var c=document.getElementById("stateChip");s=c?c.getAttribute("data-state"):"";}
+ s=(s||"idle").toLowerCase();
+ if(["listening","speaking","thinking","working","entrance"].indexOf(s)<0)s="idle";
+ return s;}
+var cap=document.getElementById("z55Caption");
+function sync(){
+ var s=state();document.body.dataset.z55State=s;
+ var t="";
+ var tr=document.getElementById("zohaTranscript");
+ var st=document.getElementById("statusText");
+ if(tr&&tr.textContent.trim())t=tr.textContent.trim();
+ else if(st&&st.childNodes.length)t=(st.childNodes[0].textContent||"").trim();
+ if(!t||t.length>90)t={idle:"Hi Zoha kekuren Ashik",listening:"Listening…",
+  speaking:"Pesuren Ashik",thinking:"Yosikuren…",working:"Velai seiyuren…",
+  entrance:"Hi Zoha kekuren Ashik"}[s];
+ cap.textContent=t;kick();}
+try{new MutationObserver(sync).observe(document.body,
+ {attributes:true,subtree:true,attributeFilter:["data-state","data-zoha-state","data-orb-state","class"]});}catch(e){}
+setInterval(sync,2500);
+/* animated particle + ring layer over orb (not static) */
+var cv=document.getElementById("z55Canvas"),ctx=cv.getContext("2d");
+var wave=document.getElementById("z55Wave"),wctx=wave.getContext("2d");
+var pts=[],raf=0,last=0,reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+for(var i=0;i<150;i++)pts.push({a:Math.random()*6.283,r:.55+Math.random()*.55,
+ sp:.25+Math.random()*.8,sz:.7+Math.random()*1.7,ph:Math.random()*6.283,c:i%4});
+function draw(now){
+ var stage=cv.parentElement,W=stage.clientWidth,H=stage.clientHeight;
+ if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
+ ctx.clearRect(0,0,W,H);
+ var s=state(),id=identity(),cols=COLORS[id]||COLORS.aurora;
+ var CX=W*.5,CY=H*.45,R=Math.min(W,H)*.335;
+ var amp=s==="speaking"?.075+.04*Math.sin(now/95):s==="listening"?.045+.025*Math.sin(now/180):
+  (s==="thinking"||s==="working")?.035:.012;
+ var speed=s==="speaking"?1.5:s==="listening"?.85:(s==="thinking"||s==="working")?1.05:.22;
+ ctx.globalCompositeOperation="lighter";
+ /* orbit rings */
+ for(var k=0;k<2;k++){ctx.beginPath();
+  ctx.ellipse(CX,CY,R*(1.18+k*.14),R*(.42+k*.1),-.42+k*.18,0,6.283);
+  ctx.strokeStyle=cols[k%4];ctx.globalAlpha=s==="idle"?.16:.34;ctx.lineWidth=1;
+  ctx.setLineDash([2,7]);ctx.lineDashOffset=-now/(k?46:30);ctx.stroke();}
+ ctx.setLineDash([]);
+ for(var j=0;j<pts.length;j++){var q=pts[j];
+  q.a+=.0016*q.sp*speed*(0.4+q.r);
+  var wob=1+amp*Math.sin(now/150+q.ph+q.r*5);
+  var x=CX+Math.cos(q.a)*R*q.r*1.06*wob;
+  var y=CY+Math.sin(q.a)*R*q.r*.86*wob;
+  ctx.globalAlpha=.35+.55*Math.abs(Math.sin(now/260+q.ph*3));
+  ctx.fillStyle=cols[q.c];ctx.beginPath();
+  ctx.arc(x,y,q.sz*(s==="speaking"?1.4:1.1),0,6.283);ctx.fill();}
+ ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";
+ /* waveform */
+ wctx.clearRect(0,0,340,30);wctx.fillStyle=cols[0];
+ var wa=s==="speaking"?12:s==="listening"?8:(s==="thinking"||s==="working")?5:1.6;
+ for(var x2=0;x2<340;x2+=6){var hh=2+Math.abs(Math.sin(x2/22+now/(s==="speaking"?90:170)))*wa*
+   Math.sin(x2/340*Math.PI);wctx.globalAlpha=.85;
+  wctx.fillRect(x2,15-hh/2,2.4,hh);}
+ wctx.globalAlpha=1;
+}
+function loop(now){raf=0;if(document.hidden)return;
+ if(now-last<33){raf=requestAnimationFrame(loop);return;}
+ last=now;draw(now);
+ if(state()!=="idle")raf=requestAnimationFrame(loop);}
+function kick(){if(reduced){draw(performance.now());return;}
+ if(!raf)raf=requestAnimationFrame(loop);}
+addEventListener("resize",kick);document.addEventListener("visibilitychange",kick);
+sync();kick();setTimeout(kick,600);
+/* tools: double-tap background / Esc */
+document.getElementById("z55").addEventListener("dblclick",function(e){
+ if(e.target.closest("button"))return;
+ document.body.classList.toggle("zoha-tools");});
+document.addEventListener("keydown",function(e){
+ if(e.key==="Escape")document.body.classList.remove("zoha-tools");});
 })();
 </script>
 </body>

@@ -1,9 +1,9 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "6.0",
+  "laptop_version": "6.1",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha54",
-  "notes": "Azii Zoha zoha54 website + Laptop v6.0 desktop upgrade: clean cinematic HUD, Electric Blue/Rose Cosmos/Champagne Gold themes, double clap/Hi Zoha, continuous Tanglish, real Windows planner (Downloads/files/metrics/security/Brave/website build), modular toggles, performance mode, zero cost free."
+  "website_version": "zoha55",
+  "notes": "Azii Zoha zoha55 + Laptop v6.1 reference-stage look: full 16:9 approved Electric Blue/Rose Cosmos/Champagne Gold art as base (baked text cleaned), real thin time/date/weather/system overlay, animated particles/rings/waveform, speaking widen/swirl, idle only discreet mic, STOP only while active, settings corner. Features preserved hidden."
 }
