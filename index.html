@@ -7,13 +7,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha58" />
+<meta name="azii-version" content="zoha59" />
 <meta name="theme-color" content="#150826" />
 
 
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha58"){q.set("v","zoha58");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha59"){q.set("v","zoha59");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -26,12 +26,12 @@ var st=localStorage.getItem("jarvis_style");
 if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.setAttribute("data-style",st);
 }catch(e){}})();
 </script>
-<link rel="icon" type="image/png" href="/api/icon?v=zoha58" />
+<link rel="icon" type="image/png" href="/api/icon?v=zoha59" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Azii Zoha" />
-<link rel="apple-touch-icon" href="/api/icon?v=zoha58" />
+<link rel="apple-touch-icon" href="/api/icon?v=zoha59" />
 <title>Azii Zoha</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1420,7 +1420,7 @@ header:hover .head-actions,header:hover #menuBtn,header:focus-within .head-actio
 .hero[data-state="speaking"] .core-img,body[data-zoha-state="speaking"] .core-img{animation:zoha53Speak .75s ease-in-out infinite alternate!important}
 @media(max-width:899px){.hero{width:min(94vw,56dvh)!important;top:42%!important}.top-hud{left:16px!important;top:72px!important}.hud-time{font-size:30px!important}.lower{bottom:16px!important}.mic-row{gap:22px!important}}
 @media(prefers-reduced-motion:reduce){header .head-actions,header #menuBtn{transition:none!important}}
-</style><style>/* zoha58 idle ONLY reference: strip all chrome, Ashik real laptop video fix */
+</style><style>/* zoha59 idle ONLY reference: strip all chrome, Ashik real laptop video fix */
 #briefBtn,#installDesktopBtn,.composer,.wake-row,.conn-row,.pilot-row,.away-row,.state-chip,.hud-wave,.char-sub,.latest,.mic-label,.mobile-tools{display:none!important}
 body.zoha-tools .composer{display:flex!important}
 body.zoha-tools .wake-row{display:flex!important}
@@ -2280,7 +2280,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
       return idx % 2 === 1 ? part : tanglishCleanPart(part);
     }).join("").replace(/\n{3,}/g, "\n\n").trim();
   }
-  /* zoha58: reasoning/thinking leak display/speech-la varakoodadhu.
+  /* zoha59: reasoning/thinking leak display/speech-la varakoodadhu.
      Think blocks strip; leak-only reply empty -> backup model try aagum. */
   function cleanAIReply(text){
     var t=String(text||"").trim();
@@ -7493,7 +7493,7 @@ kick();setTimeout(kick,3200);
 document.addEventListener("pointerdown",function(e){if(e.clientY<76&&(e.clientX<84||e.clientX>innerWidth-220))show();},{passive:true});
 document.addEventListener("mousemove",function(e){if(e.clientY<64)show();},{passive:true});})();
 </script>
-<script>/* zoha58: idle clean, chrome only CHAT/menu/corner, steps brief */
+<script>/* zoha59: idle clean, chrome only CHAT/menu/corner, steps brief */
 (function(){document.body.classList.remove("zoha-tools","zoha-chrome");
 var p=document.querySelector(".step-panel");if(p)p.classList.remove("zoha-steps-live");
 /* corner hover only, not whole header/top */
@@ -7505,7 +7505,7 @@ document.addEventListener("mousemove",function(e){if(e.clientY<56&&(e.clientX<70
 mic:"micBtn",stop:"stopBtn",chat:"historyBtn",weather:"weatherMain",
 settings:function(){var b=document.getElementById("settingsBtn");if(b)b.click();},
 theme:function(id){var b=document.querySelector('[data-identity-option="'+id+'"]');if(b)b.click();}};</script>
-<!-- zoha58 REFERENCE STAGE: full 16:9 approved art base, baked text cleaned,
+<!-- zoha59 REFERENCE STAGE: full 16:9 approved art base, baked text cleaned,
      real thin HUD overlay in reference positions, animated particle/ring/wave.
      Root cause fix: orb-crop + recreated HUD never matched reference. -->
 <style>
@@ -7765,6 +7765,132 @@ document.getElementById("z55").addEventListener("dblclick",function(e){
  document.body.classList.toggle("zoha-tools");});
 document.addEventListener("keydown",function(e){
  if(e.key==="Escape")document.body.classList.remove("zoha-tools");});
+})();
+</script>
+<!-- zoha59 WIDE NEBULA (Reznikov reel): orb spreads wide horizontal nebula speaking/listening/thinking/entrance, SYSTEM CHECK ticks one by one then SYSTEM CLEAR. Capped 30fps, idle static = no lag. -->
+<style>
+#z59Nebula{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#z55 .z55-bg{transform-origin:50% 45%}
+@keyframes z59Enter{0%{transform:scale(.72,.88);opacity:.3}42%{transform:scale(1.38,1.12);opacity:1}72%{transform:scale(.96,.98)}100%{transform:scale(1,1);opacity:1}}
+#z55 .z55-bg{animation:z59Enter 2.6s cubic-bezier(.16,1,.3,1) both!important}
+@keyframes z59Speak{from{transform:scale(1.10,1.03) rotate(-.5deg)}to{transform:scale(1.34,1.12) rotate(.5deg)}}
+@keyframes z59Listen{from{transform:scale(1.04,1.01) rotate(-.35deg)}to{transform:scale(1.22,1.07) rotate(.35deg)}}
+@keyframes z59Think{from{transform:scale(1.08,1.03) rotate(-.7deg)}to{transform:scale(1.28,1.09) rotate(.7deg)}}
+body[data-z55-state="speaking"] #z55 .z55-bg{animation:z59Speak .78s ease-in-out infinite alternate!important}
+body[data-z55-state="listening"] #z55 .z55-bg{animation:z59Listen 1.15s ease-in-out infinite alternate!important}
+body[data-z55-state="thinking"] #z55 .z55-bg,body[data-z55-state="working"] #z55 .z55-bg{animation:z59Think 1.6s ease-in-out infinite alternate!important}
+#z59Ticks{display:none;margin-top:.6em}
+#z59Ticks.show{display:block;animation:z55Hud .5s ease both}
+#z59Ticks .z59-row{display:flex;justify-content:space-between;gap:10px;padding:.34em 0;border-bottom:1px solid rgba(234,244,255,.10);font-size:clamp(8.5px,.78vw,11.5px);font-weight:300;letter-spacing:.08em;color:rgba(234,244,255,.55)}
+#z59Ticks .z59-row b{font-weight:400;color:rgba(234,244,255,.35)}
+#z59Ticks .z59-row.ok{color:rgba(234,244,255,.92)}
+#z59Ticks .z59-row.ok b{color:#4ade80;text-shadow:0 0 8px rgba(74,222,128,.8)}
+#z59Ticks .z59-row.bad b{color:#fbbf24}
+#z59Clear{display:none;margin-top:.7em;font-size:clamp(10px,.95vw,14px);letter-spacing:.34em;font-weight:300;color:#4ade80;text-shadow:0 0 14px rgba(74,222,128,.75)}
+#z59Clear.show{display:block;animation:z55Hud .5s ease both}
+#z59Clear.warn{color:#fbbf24;text-shadow:0 0 14px rgba(251,191,36,.6)}
+@media(prefers-reduced-motion:reduce){#z55 .z55-bg{animation:none!important}}
+</style>
+<script>
+(function(){
+"use strict";
+var stage=document.querySelector("#z55 .z55-stage");if(!stage||document.getElementById("z59Nebula"))return;
+var cv=document.createElement("canvas");cv.id="z59Nebula";cv.setAttribute("aria-hidden","true");
+var bg=document.getElementById("z55Bg");stage.insertBefore(cv,bg?bg.nextSibling:stage.firstChild);
+var ctx=cv.getContext("2d");if(!ctx)return;
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var phone=Math.min(innerWidth,innerHeight)<700;
+var N=phone?140:260,pts=[],i;
+for(i=0;i<N;i++)pts.push({a:Math.random()*6.283,r:Math.pow(Math.random(),.6),sp:.3+Math.random(),sz:.7+Math.random()*2,ph:Math.random()*6.283,c:i%4,band:Math.random()});
+var COLORS={aurora:["#7dd3fc","#38bdf8","#a78bfa","#e0f2fe"],bloom:["#fecdd3","#fda4af","#f5c6a5","#fff1f2"],orbit:["#fde68a","#f5c56b","#fff7e0","#e7c873"]};
+function identity(){var id=document.documentElement.getAttribute("data-identity")||"aurora";return COLORS[id]?id:"aurora";}
+function state(){return document.body.dataset.z55State||"idle";}
+var t0=performance.now(),raf=0,last=0,spread=1;
+function draw(now){
+ var W=stage.clientWidth,H=stage.clientHeight;
+ if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
+ ctx.clearRect(0,0,W,H);
+ var s=state(),cols=COLORS[identity()],CX=W*.5,CY=H*.45,R=Math.min(W,H)*.335;
+ var target=1,speed=.25,bright=.5;
+ var age=(now-t0)/1000;
+ if(age<2.6){var p=age/2.6;target=1+0.85*Math.sin(Math.min(1,p)*Math.PI);speed=1.6-1.1*p;bright=1.25;}
+ else if(s==="speaking"){target=1.62+.16*Math.sin(now/110);speed=1.6;bright=1.4;}
+ else if(s==="listening"){target=1.42+.09*Math.sin(now/190);speed=.95;bright=1.2;}
+ else if(s==="thinking"||s==="working"){target=1.52+.07*Math.sin(now/240);speed=1.15;bright=1.15;}
+ spread+=(target-spread)*.07; /* smooth morph, no jump */
+ ctx.globalCompositeOperation="lighter";
+ /* wide nebula glow ellipse */
+ var g=ctx.createRadialGradient(CX,CY,0,CX,CY,R*1.9*spread);
+ g.addColorStop(0,cols[1]+"2e");g.addColorStop(.55,cols[2]+"14");g.addColorStop(1,"transparent");
+ ctx.save();ctx.translate(CX,CY);ctx.scale(1,.52);ctx.translate(-CX,-CY);
+ ctx.fillStyle=g;ctx.beginPath();ctx.arc(CX,CY,R*1.9*spread,0,6.283);ctx.fill();ctx.restore();
+ for(var j=0;j<N;j++){var q=pts[j];
+  q.a+=.0018*q.sp*speed*(.35+q.r);
+  var wob=1+.05*Math.sin(now/150+q.ph+q.r*5)*(s==="idle"?.3:1);
+  var x=CX+Math.cos(q.a)*R*q.r*1.72*spread*wob;      /* WIDE horizontal spread */
+  var y=CY+Math.sin(q.a)*R*q.r*(.78+.16*Math.sin(q.band*6.283))*wob;
+  ctx.globalAlpha=Math.min(1,bright*(.3+.6*Math.abs(Math.sin(now/260+q.ph*3))));
+  ctx.fillStyle=cols[q.c];ctx.beginPath();
+  ctx.arc(x,y,q.sz*(s==="speaking"?1.45:1.12),0,6.283);ctx.fill();}
+ ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";
+}
+function active(){return state()!=="idle"||performance.now()-t0<3000;}
+function loop(now){raf=0;if(document.hidden)return;
+ if(now-last<33){raf=requestAnimationFrame(loop);return;}
+ last=now;draw(now);
+ if(active())raf=requestAnimationFrame(loop);else draw(now);} /* idle static frame, loop stops */
+function kick(){if(reduced){draw(performance.now());return;}if(!raf)raf=requestAnimationFrame(loop);}
+try{new MutationObserver(kick).observe(document.body,{attributes:true,attributeFilter:["data-z55-state"]});}catch(e){}
+addEventListener("resize",kick);document.addEventListener("visibilitychange",kick);
+kick();
+/* ---- SYSTEM CHECK ticks one by one (real checks only) ---- */
+var right=document.querySelector("#z55 .z55-right");if(!right)return;
+var box=document.createElement("div");box.id="z59Ticks";right.appendChild(box);
+var clear=document.createElement("div");clear.id="z59Clear";right.appendChild(clear);
+function hasKey(){try{for(var k=0;k<localStorage.length;k++){var n=localStorage.key(k)||"";
+ if(/key|token/i.test(n)&&localStorage.getItem(n))return true;}}catch(e){}return false;}
+function checks(){return [
+ ["Network",navigator.onLine],
+ ["Voice Interface",!!window.speechSynthesis],
+ ["Microphone API",!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)],
+ ["Speech Recognition",!!(window.SpeechRecognition||window.webkitSpeechRecognition)],
+ ["AI Key Saved",hasKey()],
+ ["Local Storage",(function(){try{localStorage.setItem("__z59","1");localStorage.removeItem("__z59");return true;}catch(e){return false;}})()],
+ ["Theme / Identity",!!COLORS[identity()]],
+ ["Particle Nebula",!!ctx],
+ ["Secure Context",!!window.isSecureContext],
+ ["Clipboard API",!!navigator.clipboard],
+ ["Battery API",!!navigator.getBattery],
+ ["Canvas / GPU",!!document.createElement("canvas").getContext("2d")],
+ ["Wake Listener",!!(window.SpeechRecognition||window.webkitSpeechRecognition)]
+];}
+var running=false,lastRun=0;
+function runTicks(){
+ if(running||performance.now()-lastRun<15000)return;running=true;lastRun=performance.now();
+ var list=checks(),rows=list.map(function(c){
+  return '<div class="z59-row"><span>'+c[0]+'</span><b>…</b></div>';}).join("");
+ box.innerHTML=rows;box.classList.add("show");clear.className="";clear.textContent="";
+ var els=box.children,idx=0,fails=0;
+ (function step(){
+  if(idx>=list.length){
+   running=false;
+   if(fails===0){clear.textContent="SYSTEM CLEAR";clear.className="show";}
+   else{clear.textContent=fails+" CHECK CLEAR AAGALA";clear.className="show warn";}
+   setTimeout(function(){box.classList.remove("show");clear.className="";},5200);
+   return;}
+  var ok=list[idx][1];if(!ok)fails++;
+  els[idx].className="z59-row "+(ok?"ok":"bad");
+  els[idx].querySelector("b").textContent=ok?"✓":"✕";
+  idx++;setTimeout(step,170); /* tick one by one like reel */
+ })();
+}
+setTimeout(runTicks,700); /* entrance: checks tick, SYSTEM CLEAR */
+try{new MutationObserver(function(){
+ var cap=document.getElementById("z55Caption");
+ var st=document.getElementById("statusText");
+ var t=((cap&&cap.textContent)||"")+" "+((st&&st.textContent)||"");
+ if(/system check/i.test(t))runTicks();
+}).observe(document.body,{subtree:true,childList:true,characterData:true});}catch(e){}
 })();
 </script>
 </body>

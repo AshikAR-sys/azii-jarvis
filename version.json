@@ -1,9 +1,9 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "6.4",
+  "laptop_version": "6.5",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha58",
-  "notes": "Azii Zoha zoha58 + Laptop v6.4: answer quality fix, direct Tanglish first sentence, few-shot examples, no code unless asked, one-line obey, temp 0.2, clean idle/key/no lag preserved."
+  "website_version": "zoha59",
+  "notes": "Azii Zoha zoha59 + Laptop v6.5: wide nebula spread like reel (speaking/listening/thinking/entrance orb spreads wide horizontal, swirl morph, idle settle, capped no lag), SYSTEM CHECK 13 real checks tick one by one then SYSTEM CLEAR, themes/clean idle/key/no thinking leak preserved."
 }
