@@ -1,8 +1,1 @@
-{
-  "versionCode": 26,
-  "versionName": "3.5",
-  "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
-  "laptop_version": "3.5",
-  "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "notes": "Azii Zoha v3.5 phone+laptop, website zoha20: purple wireframe sphere redesign, reel2-4 HUD alive, pilot phase HUD, plan Allow/Deny, timer + fast-path multi, God's Eye globe (free weather, honest no satellite/CCTV), away mode, holo desk, particle face, clap wake, webcam gesture, print confirmation-ku apram. Full free, key Settings only, chat-la venaam."
-}
+{"apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64", "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64", "laptop_version": "3.4", "notes": "Azii Zoha website zoha21: call screen, owner-voice Zoha lock (phone PIN bypass illa), favourite song memory, multi-device honest route, build mode preview+download, low-RAM adaptive quality/FPS. Full free, key Settings only.", "versionCode": 25, "versionName": "3.4"}

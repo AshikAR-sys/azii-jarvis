@@ -7,13 +7,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha20" />
+<meta name="azii-version" content="zoha21" />
 <meta name="theme-color" content="#150826" />
 
 
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha20"){q.set("v","zoha20");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha21"){q.set("v","zoha21");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -75,7 +75,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   .ring-dash{width:96%;border:1px dashed rgba(var(--accent2-rgb),.30);animation:spin-cr 80s linear infinite}
   .ring-ticks{display:none;width:110%;background:repeating-conic-gradient(rgba(var(--accent2-rgb),.5) 0 .6deg,transparent .6deg 7.5deg);-webkit-mask:radial-gradient(circle,transparent 69%,#000 70%,#000 72%,transparent 73%);mask:radial-gradient(circle,transparent 69%,#000 70%,#000 72%,transparent 73%);animation:spin-c 110s linear infinite;opacity:.65}
   .shine{display:none;position:absolute;top:-15%;bottom:-15%;left:-70%;width:42%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.13) 48%,transparent);transform:skewX(-16deg);animation:shine 7s ease-in-out infinite}
-  @keyframes shine{0%,58%{left:-70%}90%,100%{left:135%}}
+  @keyframes shine{0%,58%{transform:skewX(-16deg) translateX(0);opacity:0}70%{opacity:1}90%,100%{transform:skewX(-16deg) translateX(520%);opacity:0}}
   @keyframes spin-c{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
   @keyframes spin-cr{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(-360deg)}}
   @keyframes breathe{0%,100%{opacity:.75}50%{opacity:1}}
@@ -85,10 +85,10 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   :root[data-theme="vibranium"] .core-img{animation:vib-float 7s ease-in-out infinite}
   :root[data-theme="shield"] .ring-rot{animation-duration:64s}
   :root[data-theme="armored"] .ring-rot{animation-duration:38s}
-  @keyframes flicker{0%,100%{filter:brightness(1.08)}7%{filter:brightness(1.34)}9%{filter:brightness(1.0)}12%{filter:brightness(1.24)}15%{filter:brightness(1.08)}58%{filter:brightness(1.08)}60%{filter:brightness(1.3)}63%{filter:brightness(1.08)}}
-  @keyframes gamma-pulse{0%,100%{filter:brightness(1.06)}50%{filter:brightness(1.22)}}
-  @keyframes web-shimmer{0%,100%{filter:brightness(1.05) saturate(1.08)}50%{filter:brightness(1.18) saturate(1.22)}}
-  @keyframes vib-float{0%,100%{filter:brightness(1.04)}50%{filter:brightness(1.16)}}
+  @keyframes flicker{0%,100%{opacity:.94}7%{opacity:1}9%{opacity:.9}12%{opacity:.98}58%{opacity:.94}60%{opacity:1}63%{opacity:.94}}
+  @keyframes gamma-pulse{0%,100%{opacity:.93;transform:scale(1)}50%{opacity:1;transform:scale(1.015)}}
+  @keyframes web-shimmer{0%,100%{opacity:.94}50%{opacity:1}}
+  @keyframes vib-float{0%,100%{opacity:.94;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
   .hero[data-state="listening"] .halo{animation:breathe .9s ease-in-out infinite}
   .hero[data-state="thinking"] .ring-rot{animation-duration:4.5s}
   .hero[data-state="thinking"] .ring-dash{animation-duration:9s}
@@ -546,9 +546,9 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   :root[data-identity="aurora"] .core-img{animation:aurora-flow 7s ease-in-out infinite}
   :root[data-identity="bloom"] .core-img{animation:bloom-open 6s ease-in-out infinite}
   :root[data-identity="orbit"] .core-img{animation:orbit-drift 11s ease-in-out infinite}
-  @keyframes aurora-flow{0%,100%{transform:scale(.96) rotate(-1.2deg);filter:brightness(1.05) saturate(1.15) hue-rotate(0deg)}50%{transform:scale(1.0) rotate(1.2deg);filter:brightness(1.16) saturate(1.3) hue-rotate(14deg)}}
-  @keyframes bloom-open{0%,100%{transform:scale(.93);filter:brightness(1.02) saturate(1.1)}50%{transform:scale(1.01);filter:brightness(1.18) saturate(1.25)}}
-  @keyframes orbit-drift{0%,100%{transform:scale(.97) rotate(-2deg);filter:brightness(1.04) saturate(1.05)}50%{transform:scale(.99) rotate(2deg);filter:brightness(1.14) saturate(1.12)}}
+  @keyframes aurora-flow{0%,100%{transform:scale(.96) rotate(-1.2deg);opacity:.94}50%{transform:scale(1.0) rotate(1.2deg);opacity:1}}
+  @keyframes bloom-open{0%,100%{transform:scale(.93);opacity:.94}50%{transform:scale(1.01);opacity:1}}
+  @keyframes orbit-drift{0%,100%{transform:scale(.97) rotate(-2deg);opacity:.95}50%{transform:scale(.99) rotate(2deg);opacity:1}}
   .identity-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
   .identity-opt{text-align:left;border-radius:18px;padding:10px;overflow:hidden;position:relative;background:rgba(0,0,0,.38);border:2px solid var(--line);color:var(--text);display:flex;flex-direction:column;gap:8px;transition:border-color .18s,transform .12s;cursor:pointer}
   .identity-opt:hover{border-color:var(--line2)}
@@ -563,7 +563,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   @media (max-width:640px){.identity-grid{gap:8px}.identity-thumb{height:104px}.identity-opt{padding:8px}.identity-opt .t-name{font-size:9.5px;letter-spacing:.08em}.identity-opt .t-desc{font-size:11.5px}}
   @media (prefers-reduced-motion:reduce){.identity-opt{transition:none}}
 
-  /* ===== zoha20 reel redesign: dark purple ambient, blue wireframe sphere (desktop),
+  /* ===== zoha21 reel redesign: dark purple ambient, blue wireframe sphere (desktop),
      huge clean conversation text, minimal premium; mobile keeps Aurora adapted ===== */
   body{background:radial-gradient(ellipse 95% 72% at 50% 34%,#2a1150 0%,#1a0b33 46%,#0d051e 78%,#070313 100%)!important}
   .ambient{background:
@@ -662,16 +662,16 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   }
 
 
-  /* zoha20 reel2: alive HUD wave, plan card, God's Eye, away, timer */
+  /* zoha21 reel2: alive HUD wave, plan card, God's Eye, away, timer */
   .hud-wave{display:flex;align-items:center;justify-content:center;gap:3px;height:20px;margin-top:2px;opacity:.35;transition:opacity .3s}
-  .hud-wave i{width:3px;height:5px;border-radius:2px;background:linear-gradient(180deg,#c4b5fd,#60a5fa);display:block}
+  .hud-wave i{width:3px;height:19px;transform:scaleY(.26);transform-origin:center;will-change:transform;border-radius:2px;background:linear-gradient(180deg,#c4b5fd,#60a5fa);display:block}
   body[data-zoha-state="speaking"] .hud-wave{opacity:1}
   body[data-zoha-state="speaking"] .hud-wave i{animation:waveAlive .62s ease-in-out infinite alternate}
   body[data-zoha-state="listening"] .hud-wave{opacity:.85}
   body[data-zoha-state="listening"] .hud-wave i{animation:waveAlive 1.05s ease-in-out infinite alternate;background:linear-gradient(180deg,#67e8f9,#818cf8)}
   body[data-zoha-state="thinking"] .hud-wave{opacity:.7}
   body[data-zoha-state="thinking"] .hud-wave i{animation:waveAlive 1.5s ease-in-out infinite alternate}
-  @keyframes waveAlive{from{height:4px}to{height:19px}}
+  @keyframes waveAlive{from{transform:scaleY(.22)}to{transform:scaleY(1)}}
   .hud-wave i:nth-child(3n){animation-delay:.12s}.hud-wave i:nth-child(4n){animation-delay:.24s}
   .hud-wave i:nth-child(5n){animation-delay:.36s}.hud-wave i:nth-child(7n){animation-delay:.48s}
   body[data-zoha-state="speaking"] .status{text-shadow:0 4px 40px rgba(96,165,250,.65)}
@@ -713,7 +713,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   .eye-src b.live{color:#6ee7b7}.eye-src b.demo{color:#fbbf24}
 
 
-  /* zoha20 reel3: particle face identity, autonomous cursor + live action HUD */
+  /* zoha21 reel3: particle face identity, autonomous cursor + live action HUD */
   .identity-grid{grid-template-columns:repeat(4,1fr)!important}
   @media (max-width:640px){.identity-grid{grid-template-columns:repeat(2,1fr)!important}}
   #faceCanvas{position:absolute;inset:-14%;width:128%;height:128%;z-index:2;pointer-events:none;display:none}
@@ -747,11 +747,11 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   #actionHud li.run i{border-color:#67e8f9;color:#67e8f9;animation:ahPulse .7s ease-in-out infinite alternate}
   #actionHud li.ok{color:#d1fae5}#actionHud li.ok i{background:rgba(52,211,153,.25);border-color:#34d399;color:#6ee7b7}
   #actionHud li.blocked{color:#fde68a}#actionHud li.blocked i{background:rgba(251,191,36,.18);border-color:#fbbf24;color:#fbbf24}
-  @keyframes ahPulse{from{box-shadow:0 0 0 0 rgba(103,232,249,.0)}to{box-shadow:0 0 0 7px rgba(103,232,249,.18)}}
+  @keyframes ahPulse{from{transform:scale(1);opacity:.75}to{transform:scale(1.35);opacity:1}}
   #actionHud .ah-note{margin-top:10px;font:400 12px/1.5 var(--font-ui);color:rgba(221,214,254,.8)}
   @media (max-width:899px){#actionHud{right:12px;left:12px;width:auto;bottom:calc(150px + env(safe-area-inset-bottom,0px))}}
 
-  /* zoha20 reel4: holo desk circular HUD, clap wake, hand gesture */
+  /* zoha21 reel4: holo desk circular HUD, clap wake, hand gesture */
   .holo-rings{position:absolute;inset:-34%;z-index:1;pointer-events:none;display:none;border-radius:50%}
   body.holo-desk .holo-rings{display:block}
   .holo-rings::before,.holo-rings::after{content:"";position:absolute;border-radius:50%}
@@ -778,7 +778,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   @media (max-width:899px){#gestureBox{left:12px;bottom:calc(150px + env(safe-area-inset-bottom,0px));width:138px}#gestureVideo{height:96px}}
 
 
-  /* zoha20 polish fixes from screenshot test */
+  /* zoha21 polish fixes from screenshot test */
   .latest{-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 82%,transparent 100%)}
   .wake-row,.pilot-row,.away-row{width:auto!important}
   .wake-row{order:1}.away-row{order:2}.pilot-row{order:3}.mic-row{order:4}
@@ -799,6 +799,54 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
 
   @media (max-width:899px){.brand h1{font-size:16px;letter-spacing:.34em}.brand small{font-size:8.5px;letter-spacing:.22em}
     #briefBtn,#installDesktopBtn{font-size:10px;padding:7px 9px}}
+
+  /* zoha21: call screen, Zoha lock screen, device route (low-RAM: CSS only, no libs) */
+  .z21-overlay{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(10,4,24,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .z21-overlay[hidden]{display:none}
+  .z21-card{width:min(420px,100%);max-height:92dvh;overflow:auto;text-align:center;padding:28px 22px 24px;border-radius:28px;background:linear-gradient(165deg,rgba(58,28,110,.92),rgba(18,8,40,.96));border:1px solid rgba(196,181,253,.35);box-shadow:0 24px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14);color:#f5f1ff}
+  .z21-kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#c4b5fd}
+  .z21-orb{position:relative;width:148px;height:148px;margin:20px auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:58px;font-weight:800;color:#fff;background:radial-gradient(circle at 35% 30%,#a78bfa,#6d28d9 55%,#2e1065);box-shadow:0 0 44px rgba(139,92,246,.65)}
+  .z21-orb::before,.z21-orb::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1.5px solid rgba(167,139,250,.55);animation:z21ring 2.2s ease-out infinite}
+  .z21-orb::after{animation-delay:1.1s}
+  @keyframes z21ring{0%{transform:scale(.86);opacity:.9}100%{transform:scale(1.22);opacity:0}}
+  .z21-name{font-size:30px;font-weight:800;letter-spacing:.02em}
+  .z21-status{margin-top:6px;color:#ddd6fe;font-size:15px;min-height:22px}
+  .z21-timer{font-variant-numeric:tabular-nums;color:#a5f3fc;font-size:15px;margin-top:2px;min-height:20px}
+  .z21-wave{display:flex;gap:4px;justify-content:center;align-items:center;height:34px;margin:14px 0 4px}
+  .z21-wave i{width:4px;border-radius:3px;background:#a78bfa;height:30px;transform:scaleY(.27);transform-origin:center;will-change:transform;animation:z21wave 1s ease-in-out infinite}
+  .z21-wave i:nth-child(2n){animation-delay:.15s}.z21-wave i:nth-child(3n){animation-delay:.3s}.z21-wave i:nth-child(4n){animation-delay:.45s}
+  @keyframes z21wave{0%,100%{transform:scaleY(.27)}50%{transform:scaleY(1)}}
+  .z21-transcript{color:#e9e4ff;font-size:14px;line-height:1.5;min-height:42px;margin:8px 4px}
+  .z21-row[hidden]{display:none}
+  .z21-row{display:flex;gap:14px;justify-content:center;align-items:center;margin-top:16px;flex-wrap:wrap}
+  .z21-btn{border:1px solid rgba(196,181,253,.4);background:rgba(255,255,255,.08);color:#f5f1ff;border-radius:999px;padding:12px 18px;font-size:15px;font-weight:700;cursor:pointer}
+  .z21-btn[aria-pressed="true"]{background:#7c3aed;border-color:#c4b5fd}
+  .z21-round{width:68px;height:68px;border-radius:50%;border:none;font-size:26px;cursor:pointer;color:#fff;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+  .z21-accept{background:#16a34a;animation:z21bounce 1s ease-in-out infinite}
+  .z21-end{background:#dc2626;transform:rotate(135deg)}
+  @keyframes z21bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .z21-note{margin-top:16px;font-size:12.5px;line-height:1.55;color:#c9bdf5}
+  .z21-locktime{font-size:56px;font-weight:800;letter-spacing:.01em;margin-top:8px}
+  .z21-lockdate{color:#ddd6fe;font-size:15px}
+  .z21-lockicon{font-size:44px;margin:18px auto 6px;width:104px;height:104px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,rgba(167,139,250,.5),rgba(46,16,101,.9));border:1.5px solid rgba(196,181,253,.55);box-shadow:0 0 36px rgba(139,92,246,.5);transition:transform .5s ease}
+  .z21-card.unlocking .z21-lockicon{transform:scale(1.18);box-shadow:0 0 70px rgba(52,211,153,.85)}
+  .z21-card.shake{animation:z21shake .45s ease}
+  @keyframes z21shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+  .z21-dev{text-align:left;margin:14px 0 4px;display:grid;gap:10px}
+  .z21-dev div{padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(196,181,253,.25);font-size:14px;line-height:1.5}
+  .z21-dev b{color:#a5f3fc}
+  .z21-cmd{word-break:break-word;color:#fde68a}
+  body[data-quality="low"] .z21-overlay,body[data-quality="low"] #actionHud{backdrop-filter:none;-webkit-backdrop-filter:none}
+  body[data-quality="low"] .z21-orb::before,body[data-quality="low"] .z21-orb::after{animation:none;opacity:.35}
+  .z21-build-card{width:min(860px,100%);text-align:left}
+  .z21-build-card textarea{width:100%;min-height:74px;resize:vertical;border-radius:16px;border:1px solid rgba(196,181,253,.4);background:rgba(255,255,255,.08);color:#f5f1ff;padding:13px 15px;font:400 15px/1.5 var(--font-ui);box-sizing:border-box}
+  .z21-progress{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin:14px 0 8px}
+  .z21-progress i{display:block;height:100%;background:linear-gradient(90deg,#7c3aed,#22d3ee);transform:scaleX(0);transform-origin:left;transition:transform .5s ease;will-change:transform}
+  .z21-steps{font-size:13px;color:#ddd6fe;line-height:1.7;min-height:24px}
+  #buildPreviewWrap{margin-top:12px;border-radius:18px;overflow:hidden;border:1px solid rgba(196,181,253,.35);background:#fff}
+  #buildPreviewWrap iframe{display:block;width:100%;height:min(52dvh,520px);border:0;background:#fff}
+  @media (prefers-reduced-motion:reduce){.z21-orb::before,.z21-orb::after,.z21-wave i,.z21-accept{animation:none}}
+
 </style>
 </head>
 <body>
@@ -965,6 +1013,84 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   <button id="gestureStop" type="button">Gesture off pannu</button>
 </div>
 
+
+<div class="z21-overlay" id="callOverlay" role="dialog" aria-modal="true" aria-labelledby="callName" hidden>
+  <div class="z21-card">
+    <div class="z21-kicker" id="callKicker">Azii Zoha · Call</div>
+    <div class="z21-orb" aria-hidden="true">Z</div>
+    <div class="z21-name" id="callName">Azii Zoha</div>
+    <div class="z21-status" id="callStatus" role="status">Calling…</div>
+    <div class="z21-timer" id="callTimer"></div>
+    <div class="z21-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="z21-transcript" id="callTranscript"></div>
+    <div class="z21-row" id="callIncomingRow" hidden>
+      <button class="z21-round z21-end" id="callDeclineBtn" type="button" aria-label="Call decline pannu">📞</button>
+      <button class="z21-round z21-accept" id="callAcceptBtn" type="button" aria-label="Call accept pannu">📞</button>
+    </div>
+    <div class="z21-row" id="callLiveRow" hidden>
+      <button class="z21-btn" id="callMuteBtn" type="button" aria-pressed="false">🔇 Mute</button>
+      <button class="z21-btn" id="callTalkBtn" type="button">🎙 Pesu</button>
+      <button class="z21-btn" id="callSpeakerBtn" type="button" aria-pressed="true">🔊 Speaker</button>
+      <button class="z21-round z21-end" id="callEndBtn" type="button" aria-label="Call end pannu">📞</button>
+    </div>
+    <p class="z21-note">Idhu Zoha website call screen dhaan Ashik — real phone call illa, charge-um illa. Pesu tap panna mic-la command kekuren.</p>
+  </div>
+</div>
+
+<div class="z21-overlay" id="lockOverlay" role="dialog" aria-modal="true" aria-labelledby="lockTitle" hidden>
+  <div class="z21-card" id="lockCard">
+    <div class="z21-kicker" id="lockTitle">Azii Zoha · Lock Screen</div>
+    <div class="z21-locktime" id="lockTime">--:--</div>
+    <div class="z21-lockdate" id="lockDate"></div>
+    <div class="z21-lockicon" id="lockIcon" aria-hidden="true">🔒</div>
+    <div class="z21-status" id="lockStatus" role="status">“Hi Zoha” sollu Ashik</div>
+    <div class="z21-row">
+      <button class="z21-btn" id="lockVoiceBtn" type="button">🎙 Hi Zoha — voice unlock</button>
+      <button class="z21-btn" id="lockTapBtn" type="button">Zoha screen open pannu</button>
+    </div>
+    <p class="z21-note"><b>Mukkiyam:</b> idhu Zoha website screen mattum dhaan. Phone PIN / fingerprint bypass panna mudiyaadhu — phone unlock panna un PIN illa fingerprint dhaan venum. Owner voice convenience lock dhaan, bank security illa.</p>
+  </div>
+</div>
+
+<div class="z21-overlay" id="deviceOverlay" role="dialog" aria-modal="true" aria-labelledby="deviceTitle" hidden>
+  <div class="z21-card">
+    <div class="z21-kicker">Azii Zoha · Multi-Device</div>
+    <div class="z21-name" id="deviceTitle" style="font-size:24px;margin-top:10px">Honest paired route</div>
+    <div class="z21-dev">
+      <div><b>Indha website (ippo):</b> inga dhaan command seiven — site/search/song/notes/brief.</div>
+      <div><b>Phone app / Laptop app:</b> live paired channel illa, so website-la irundhu vera device-ku direct-a command anuppa mudiyaadhu. Poi success solla maaten.</div>
+      <div><b>Route:</b> keezha command-a copy pannu → andha device-la Azii Zoha app open pannu → paste pannu illa voice-la sollu. Send/pay/delete-na angayum confirmation kekkum; PIN/banking screen-la work pannaadhu.</div>
+      <div>Command: <span class="z21-cmd" id="deviceCmd">—</span></div>
+    </div>
+    <div class="z21-row">
+      <button class="z21-btn" id="deviceCopyBtn" type="button">📋 Command copy pannu</button>
+      <button class="z21-btn" id="deviceInstallBtn" type="button">⬇ Install to Desktop</button>
+      <button class="z21-btn" id="deviceCloseBtn" type="button">Close</button>
+    </div>
+    <p class="z21-note" id="deviceMsg" role="status"></p>
+  </div>
+</div>
+
+<div class="z21-overlay" id="buildOverlay" role="dialog" aria-modal="true" aria-labelledby="buildTitle" hidden>
+  <div class="z21-card z21-build-card">
+    <div class="z21-kicker">Azii Zoha · Build Mode</div>
+    <div class="z21-name" id="buildTitle" style="font-size:25px;margin-top:8px">Voice-la sollu, website build panren 🛠</div>
+    <p class="z21-note" style="margin:8px 0 14px">Single-file HTML mattum dhaan Ashik — preview inga paakalam, download-um pannalam. Backend / database / login / payment illa, vera site-oda exact clone-um panna maaten. Publish panna apram separate-a dhaan.</p>
+    <textarea id="buildPrompt" placeholder="E.g. oru simple expense tracker app, purple theme, mobile friendly" aria-label="Build panna vendiya website prompt"></textarea>
+    <div class="z21-progress" aria-hidden="true"><i id="buildBar"></i></div>
+    <div class="z21-steps" id="buildSteps" role="status">Prompt sollu illa type pannu, apram Build tap pannu.</div>
+    <div class="z21-row" style="justify-content:flex-start">
+      <button class="z21-btn" id="buildVoiceBtn" type="button">🎙 Pesu</button>
+      <button class="z21-btn" id="buildGoBtn" type="button">🛠 Build pannu</button>
+      <button class="z21-btn" id="buildSampleBtn" type="button">Sample preview</button>
+      <button class="z21-btn" id="buildDownloadBtn" type="button" disabled>⬇ HTML download</button>
+      <button class="z21-btn" id="buildCloseBtn" type="button">Close</button>
+    </div>
+    <div id="buildPreviewWrap" hidden></div>
+    <p class="z21-note" id="buildMsg" role="status"></p>
+  </div>
+</div>
+
 <div class="scrim" id="scrim"></div>
 
 <!-- Menu sheet: quick commands + voice/language -->
@@ -996,6 +1122,13 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     <button class="chip" type="button" data-cmd="Activate Holo Desk"><b>◎ Holo Desk</b> circular HUD<span class="arr" aria-hidden="true">›</span></button>
     <button class="chip" type="button" data-cmd="Clap wake on"><b>👏 Clap wake</b> on — rendu clap-na wake up<span class="arr" aria-hidden="true">›</span></button>
     <button class="chip" type="button" data-cmd="Hand gesture on"><b>✋ Hand gesture</b> on — local camera, no upload<span class="arr" aria-hidden="true">›</span></button>
+    <button class="chip" type="button" data-cmd="Zoha-ku call pannu"><b>📞 Zoha call</b> — call screen-la pesalam<span class="arr" aria-hidden="true">›</span></button>
+    <button class="chip" type="button" data-cmd="Incoming call kaattu"><b>📲 Incoming call</b> kaattu<span class="arr" aria-hidden="true">›</span></button>
+    <button class="chip" type="button" data-cmd="Lock screen kaattu"><b>🔒 Lock screen</b> — owner voice unlock<span class="arr" aria-hidden="true">›</span></button>
+    <button class="chip" type="button" data-cmd="Favourite song play pannu"><b>♥ Favourite song</b> play pannu<span class="arr" aria-hidden="true">›</span></button>
+    <button class="chip" type="button" data-cmd="Multi device route kaattu"><b>📱💻 Multi-device</b> honest route<span class="arr" aria-hidden="true">›</span></button>
+    <button class="chip" type="button" data-cmd="Perf check pannu"><b>⚡ Perf / RAM</b> check — honest measure<span class="arr" aria-hidden="true">›</span></button>
+    <button class="chip" type="button" data-cmd="Build mode open pannu"><b>🛠 Build mode</b> — voice-la website build<span class="arr" aria-hidden="true">›</span></button>
     <button class="chip" type="button" data-cmd="Help">Help<span class="arr" aria-hidden="true">›</span></button>
   </nav>
   <h3>Voice</h3>
@@ -1072,6 +1205,26 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     </label>
   </div>
   <div class="sheet-msg" id="ownerVoiceMsg" role="status"></div>
+
+  <h3>♥ Favourite Song Memory</h3>
+  <p class="hint">Un favourite song-a inga save pannu Ashik — indha browser-la mattum dhaan save aagum. Apram <b>“favourite song play pannu”</b> nu sonna adhe song YouTube search open pannuven (first video nee tap pannanum, browser security).</p>
+  <div class="field">
+    <label for="favSongInput">Favourite song peru</label>
+    <input type="text" id="favSongInput" placeholder="e.g. Hukum song" autocomplete="off" spellcheck="false">
+    <div class="saved show missing" id="favSongMsg" role="status">Favourite song innum save pannala.</div>
+  </div>
+  <div class="menu-row">
+    <button class="toggle" id="favSaveBtn" type="button">♥ Save pannu</button>
+    <button class="toggle" id="favPlayBtn" type="button">▶ Favourite play pannu</button>
+    <button class="toggle" id="favClearBtn" type="button">Delete pannu</button>
+  </div>
+  <h3>⚡ Low RAM / Perf (Permanent Free)</h3>
+  <p class="hint">Heavy library/model edhuvum illa Ashik. Particles capped, DPR capped, tab hidden-na animation pause, gesture camera + God's Eye globe command kudutha mattum dhaan start aagum (lazy). Ellame free, paid upgrade illa.</p>
+  <div class="menu-row">
+    <button class="toggle" id="perfBtn" type="button">⚡ Perf check pannu</button>
+    <button class="toggle" id="deviceBtn" type="button">📱💻 Multi-device route</button>
+  </div>
+  <div class="sheet-msg" id="perfMsg" role="status"></div>
   <div class="warn-box"><b>Mukkiyam Ashik:</b> key-a chat-layum screenshot-layum share pannaadha — inga mattum dhaan paste pannanum. Madrasa PIN, phone number maathiri private details AI-ku poda koodadhu.</div>
   <div class="sheet-actions">
     <button class="btn-primary" id="saveKeysBtn" type="button">Save pannu</button>
@@ -3011,6 +3164,12 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       "- **👏 Clap wake on/off** — rendu clap-na wake up (mic local mattum, upload illa)\n" +
       "- **✋ Hand gesture on/off** — swipe identity, pinch voice stop (camera local mattum, upload illa)\n" +
       "- **Print pannu** — indha page-na browser print, file-na desktop route honest-a\n" +
+      "- **📞 Zoha-ku call pannu** / **Incoming call kaattu** — call screen-la pesalam (real phone call illa, free)\n" +
+      "- **🔒 Lock screen kaattu** — owner voice match aana Zoha screen unlock (phone PIN bypass mudiyaadhu)\n" +
+      "- **♥ En favourite song <peru>** save pannu, **Favourite song play pannu** — nyabagam vechu play pannuven\n" +
+      "- **📱 Phone-la / laptop-la <command>** — live paired illa, copy-command honest route kaatren\n" +
+      "- **⚡ Perf check pannu** — particles/DPR/FPS/RAM honest measure (browser kaatadha number poi solla maaten)\n" +
+      "- **🛠 Build mode** / **<idea> website build pannu** — AI single-file HTML preview + download (backend/clone illa)\n" +
       "- **Nee yaaru**\n" +
       "Coding/study kelvi ellam AI brain answer pannum — adhuku Settings-la free key podanum."
     );
@@ -3034,7 +3193,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     return c;
   }
 
-  /* ---------- zoha20 reel2: alive HUD, fast-path multi, plan card, God's Eye, Away ---------- */
+  /* ---------- zoha21 reel2: alive HUD, fast-path multi, plan card, God's Eye, Away ---------- */
   var awayMode = false, awayEvents = [];
   try{ awayMode = localStorage.getItem("zoha_away_mode") === "on"; }catch(e){}
   var awayBtn = $("awayBtn");
@@ -3306,11 +3465,12 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     cv.addEventListener("pointercancel", function(){ eye.drag = null; });
   })();
   function drawEye(now){
-    if(!eye.open) return;
+    if(!eye.open || document.hidden) return; /* pause hidden */
     eye.raf = requestAnimationFrame(drawEye);
+    if(eye._last && now-eye._last<40) return; eye._last=now;
     var cv = $("eyeCanvas"), r = cv.getBoundingClientRect();
     if(r.width < 10) return;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.25);
     if(cv.width !== Math.round(r.width*dpr)){ cv.width = Math.round(r.width*dpr); cv.height = Math.round(r.height*dpr); }
     var ctx = cv.getContext("2d"), W = cv.width, H = cv.height, cx = W/2, cy = H/2;
     var R = Math.min(W, H) * 0.42;
@@ -3369,7 +3529,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   }
 
 
-  /* ---------- zoha20 reel3: autonomous cursor + live action HUD ---------- */
+  /* ---------- zoha21 reel3: autonomous cursor + live action HUD ---------- */
   var actionHudTimer = null, actionHudSeq = 0;
   var AH_STEPS = ["CHECKING SCREEN","FOLLOWING","OPENING CHAT","TYPING","SENDING"];
   function ahRender(activeIdx, blockedIdx){
@@ -3440,7 +3600,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     return true;
   }
 
-  /* ---------- zoha20 reel4: clap wake (local mic analysis, no upload) ---------- */
+  /* ---------- zoha21 reel4: clap wake (local mic analysis, no upload) ---------- */
   var clap = { on:false, stream:null, ctx:null, raf:0, lastClap:0, lastPeak:0 };
   function stopClapWake(silent){
     clap.on = false;
@@ -3467,9 +3627,12 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       var buf = new Uint8Array(an.fftSize);
       var baseline = 0.02;
       logStep("ok", "Clap wake ON — rendu clap kekuren (local mattum)");
-      function loop(){
+      var lastC=0;
+      function loop(now){
         if(!clap.on) return;
         clap.raf = requestAnimationFrame(loop);
+        if(document.hidden) return;
+        if(now && now-lastC<50) return; lastC=now||Date.now();
         an.getByteTimeDomainData(buf);
         var peak = 0;
         for(var i=0;i<buf.length;i++){ var v = Math.abs(buf[i]-128)/128; if(v>peak) peak = v; }
@@ -3496,7 +3659,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     return true;
   }
 
-  /* ---------- zoha20 reel4: holo desk circular HUD ---------- */
+  /* ---------- zoha21 reel4: holo desk circular HUD ---------- */
   function setHoloDesk(on, speakIt){
     document.body.classList.toggle("holo-desk", !!on);
     try{ localStorage.setItem("zoha_holo_desk", on ? "on" : "off"); }catch(e){}
@@ -3508,7 +3671,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   }
   try{ if(localStorage.getItem("zoha_holo_desk") === "on") document.body.classList.add("holo-desk"); }catch(e){}
 
-  /* ---------- zoha20 reel4: webcam hand gesture (local only, no upload) ---------- */
+  /* ---------- zoha21 reel4: webcam hand gesture (local only, no upload) ---------- */
   var gesture = { on:false, stream:null, raf:0, prev:null, lastAction:0, baseArea:0 };
   function stopGesture(silent){
     gesture.on = false;
@@ -3532,10 +3695,12 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       var cv = document.createElement("canvas"); cv.width = 64; cv.height = 48;
       var cx2 = cv.getContext("2d", { willReadFrequently:true });
       var lastCx = null, swipeStart = null;
-      function loop(){
+      var lastG=0;
+      function loop(now){
         if(!gesture.on) return;
         gesture.raf = requestAnimationFrame(loop);
-        if(vid.readyState < 2) return;
+        if(document.hidden || vid.readyState < 2) return;
+        if(now && now-lastG<80) return; lastG=now||Date.now(); /* ~12fps processing, low RAM/CPU */
         cx2.drawImage(vid, 0, 0, 64, 48);
         var img;
         try{ img = cx2.getImageData(0,0,64,48).data; }catch(e){ return; }
@@ -3664,12 +3829,571 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   window.__zohaReel2Test = { parseFastActions:parseFastActions, reel2Route:reel2Route,
     get awayMode(){ return awayMode; }, get eye(){ return eye; } };
 
+
+  /* ---------- zoha21: call screen, owner-voice lock, favourite song,
+     multi-device honest route, low-RAM adaptive quality (no libs/models) ---------- */
+  var LS_FAV = "zoha_favourite_song", LS_QUALITY = "zoha_quality";
+  var QUALITY = {
+    high:     { scale:1,    dprCap:1.25, idleGap:50,  activeGap:33 },
+    balanced: { scale:0.7,  dprCap:1.1,  idleGap:66,  activeGap:40 },
+    low:      { scale:0.45, dprCap:1,    idleGap:100, activeGap:50 }
+  };
+  function qualityTier(){
+    try{ var q = localStorage.getItem(LS_QUALITY); if(QUALITY[q]) return q; }catch(e){}
+    var mem = navigator.deviceMemory || 0, cores = navigator.hardwareConcurrency || 0;
+    if((navigator.connection && navigator.connection.saveData) || (mem && mem <= 2) || (cores && cores <= 2)) return "low";
+    if(window.innerWidth < 700 || (cores && cores <= 4)) return "balanced";
+    return "high";
+  }
+  function applyQuality(tier, why){
+    if(!QUALITY[tier]) tier = "balanced";
+    var q = QUALITY[tier]; q.tier = tier;
+    window.__zohaQuality = q;
+    try{ localStorage.setItem(LS_QUALITY, tier); }catch(e){}
+    if(document.body) document.body.setAttribute("data-quality", tier);
+    try{ document.dispatchEvent(new Event("zoha-quality")); }catch(e){}
+    logStep("info", "Quality " + tier + (why ? " (" + why + ")" : "") + " — particles x" + q.scale + ", DPR cap " + q.dprCap);
+    return tier;
+  }
+  window.__zohaQuality = QUALITY[qualityTier()]; window.__zohaQuality.tier = qualityTier();
+  if(document.body) document.body.setAttribute("data-quality", window.__zohaQuality.tier);
+
+  function measureFps(ms){
+    return new Promise(function(resolve){
+      if(document.hidden){ resolve({ fps:0, frames:0, hidden:true }); return; }
+      var frames = 0, gaps = [], last = 0, start = 0;
+      function tick(ts){
+        if(!start) start = ts;
+        if(last) gaps.push(ts - last);
+        last = ts; frames++;
+        if(ts - start < ms) requestAnimationFrame(tick);
+        else{
+          gaps.sort(function(a,b){ return a-b; });
+          var p95 = gaps.length ? gaps[Math.min(gaps.length-1, Math.floor(gaps.length*0.95))] : 0;
+          resolve({ fps: Math.round(frames / ((ts-start)/1000)), frames:frames, p95:Math.round(p95) });
+        }
+      }
+      requestAnimationFrame(tick);
+      setTimeout(function(){ if(frames && last && start && (last-start) < ms)
+        resolve({ fps: Math.round(frames / Math.max(0.1,(last-start)/1000)), frames:frames, p95:0, partial:true }); }, ms + 2000);
+    });
+  }
+  function perfReport(speakIt){
+    logStep("run", "Perf check — FPS measure panren (2 sec)…");
+    return measureFps(2000).then(function(m){
+      var tier = m.hidden ? window.__zohaQuality.tier : (m.fps >= 50 ? "high" : m.fps >= 30 ? "balanced" : "low");
+      if(!m.hidden) applyQuality(tier, "FPS test " + m.fps);
+      var perf = (typeof window.__zohaPerf === "function") ? window.__zohaPerf() : {};
+      var heap = (performance && performance.memory && performance.memory.usedJSHeapSize)
+        ? Math.round(performance.memory.usedJSHeapSize/1048576) + " MB JS heap (browser report)"
+        : "browser RAM number kaatala — poi number solla maaten";
+      var dev = [];
+      if(navigator.deviceMemory) dev.push("deviceMemory ~" + navigator.deviceMemory + " GB (browser estimate)");
+      if(navigator.hardwareConcurrency) dev.push(navigator.hardwareConcurrency + " CPU threads");
+      var txt = "⚡ **Perf check mudinjiduchu Ashik**\n" +
+        "- FPS: **" + (m.hidden ? "tab hidden, measure mudiyala" : m.fps + " fps") + "**" + (m.p95 ? " (frame p95 " + m.p95 + " ms)" : "") + " — indha browser-la ippo measure panna number dhaan\n" +
+        "- Quality: **" + tier + "** (adaptive — lag vandha particles/DPR automatic-a kammi aagum, look cut aagadhu)\n" +
+        "- Particles: **" + (perf.particles != null ? perf.particles : "?") + "** orb + **" + (perf.stars != null ? perf.stars : "?") + "** stars, DPR cap **" + (perf.dprCap || "?") + "**\n" +
+        "- RAM: " + heap + (dev.length ? " · " + dev.join(" · ") : "") + "\n" +
+        "- Tab hidden-na animation pause aagum. Gesture camera + God's Eye globe command kudutha mattum dhaan start (lazy). Heavy library/model edhuvum illa — permanent free.";
+      var pm = $("perfMsg"); if(pm) pm.textContent = txt.replace(/\*\*/g,"");
+      logStep("ok", "Perf: " + m.fps + " fps, quality " + tier + ", particles " + (perf.particles != null ? perf.particles : "?"));
+      if(speakIt !== false) reply(txt);
+      return m;
+    });
+  }
+  /* auto zero-lag guard: slow start-na quality drop, silent */
+  setTimeout(function(){
+    measureFps(1500).then(function(m){
+      if(m.hidden || !m.fps) return;
+      var cur = window.__zohaQuality.tier;
+      if(m.fps < 28 && cur !== "low") applyQuality("low", "auto FPS " + m.fps);
+      else if(m.fps < 42 && cur === "high") applyQuality("balanced", "auto FPS " + m.fps);
+    });
+  }, 1800);
+
+  /* ----- favourite song memory (local only) ----- */
+  function getFav(){ try{ return (localStorage.getItem(LS_FAV) || "").trim(); }catch(e){ return ""; } }
+  function refreshFavUI(){
+    var inp = $("favSongInput"), msg = $("favSongMsg"), fav = getFav();
+    if(inp && document.activeElement !== inp) inp.value = fav;
+    if(msg){ msg.textContent = fav ? ("♥ Favourite save aayiruku: " + fav) : "Favourite song innum save pannala.";
+      msg.className = "saved show" + (fav ? "" : " missing"); }
+  }
+  function setFav(name, speakIt){
+    name = String(name || "").replace(/\s+/g," ").trim().slice(0,120);
+    if(!name){ reply("Favourite song peru sollu Ashik — e.g. **en favourite song Hukum** nu sollu, save pannidren."); return false; }
+    try{ localStorage.setItem(LS_FAV, name); }catch(e){}
+    refreshFavUI();
+    logStep("ok", "Favourite song save panniten: " + name);
+    if(speakIt !== false) reply("♥ Save panniten Ashik — un favourite song **" + name + "**. **Favourite song play pannu** nu sonna adhe play panna open pannuven.");
+    return true;
+  }
+  function playFav(){
+    var fav = getFav();
+    if(!fav){
+      reply("Innum favourite song save pannala Ashik. **En favourite song <peru>** nu sollu — e.g. en favourite song Hukum — save panni, apram play pannuven. Settings-layum save pannalam.");
+      logStep("info", "Favourite song illa — save panna solliten");
+      return true;
+    }
+    showZohaCursor();
+    openLink({ name:"YouTube: " + fav, url:"https://www.youtube.com/results?search_query=" + encodeURIComponent(fav + " song") });
+    logStep("ok", "Favourite song open panren: " + fav);
+    reply("♥ Un favourite **" + fav + "** open panren Ashik. Website-la browser security YouTube ulla click panna vidaadhu, first video nee tap pannu — phone/laptop app-la cursor-eh click panni play pannum.");
+    return true;
+  }
+
+  /* ----- call-style voice screen ----- */
+  var call = { open:false, mode:null, connected:false, sec:0, timer:null, ringTimer:null, ringCtx:null, muted:false, speaker:true };
+  function callEls(){ return { ov:$("callOverlay"), kicker:$("callKicker"), status:$("callStatus"),
+    timer:$("callTimer"), transcript:$("callTranscript"), inRow:$("callIncomingRow"), liveRow:$("callLiveRow") }; }
+  function ringBeep(){
+    try{
+      var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+      if(!call.ringCtx) call.ringCtx = new AC();
+      var ctx = call.ringCtx, o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.value = 880; g.gain.value = 0.04;
+      o.connect(g); g.connect(ctx.destination); o.start();
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.45);
+      o.stop(ctx.currentTime + 0.5);
+    }catch(e){}
+  }
+  function startRing(){ stopRing(); ringBeep(); call.ringTimer = setInterval(ringBeep, 1600); }
+  function stopRing(){ if(call.ringTimer){ clearInterval(call.ringTimer); call.ringTimer = null; } }
+  function fmtCall(sec){ var m = Math.floor(sec/60), s = sec%60; return (m<10?"0":"")+m+":"+(s<10?"0":"")+s; }
+  function openCall(mode){
+    var e = callEls(); if(!e.ov) return true;
+    call.open = true; call.mode = mode; call.connected = false; call.sec = 0; call.muted = false;
+    e.ov.hidden = false; e.timer.textContent = "";
+    var muteBtn = $("callMuteBtn"); if(muteBtn) muteBtn.setAttribute("aria-pressed","false");
+    if(mode === "incoming"){
+      e.kicker.textContent = "Azii Zoha · Incoming Call";
+      e.status.textContent = "Zoha calling… 📲";
+      e.transcript.textContent = "Green button tap panni accept pannu Ashik, illa red-la decline pannu.";
+      e.inRow.hidden = false; e.liveRow.hidden = true;
+      logStep("run", "Incoming Zoha call screen kaatren");
+      startRing();
+    }else{
+      e.kicker.textContent = "Azii Zoha · Outgoing Call";
+      e.status.textContent = "Calling Zoha… 📞";
+      e.transcript.textContent = "Ring aagudhu Ashik, oru second…";
+      e.inRow.hidden = true; e.liveRow.hidden = false;
+      logStep("run", "Zoha-ku call panren (website call screen)");
+      startRing();
+      setTimeout(function(){ if(call.open && !call.connected) connectCall(); }, 1900);
+    }
+    return true;
+  }
+  function connectCall(){
+    var e = callEls(); stopRing();
+    call.connected = true; call.sec = 0;
+    e.kicker.textContent = "Azii Zoha · Call Connected";
+    e.status.textContent = "Connected — pesalam Ashik 🎙";
+    e.inRow.hidden = true; e.liveRow.hidden = false;
+    e.timer.textContent = "00:00";
+    clearInterval(call.timer);
+    call.timer = setInterval(function(){ call.sec++; e.timer.textContent = fmtCall(call.sec); }, 1000);
+    logStep("ok", "Zoha call connected");
+    e.transcript.textContent = "Vanakkam Ashik, naan Zoha. Sollu, enna pannanum? Pesu button tap panni pesalam.";
+    speak("Vanakkam Ashik, naan Zoha. Sollu, enna pannanum?");
+  }
+  function endCall(reason){
+    var e = callEls(); if(!call.open) return true;
+    var dur = call.connected ? fmtCall(call.sec) : null;
+    call.open = false; call.connected = false;
+    stopRing(); clearInterval(call.timer); stopSpeaking();
+    if(e.ov) e.ov.hidden = true;
+    logStep("info", "Call mudinjiduchu" + (dur ? " (" + dur + ")" : "") + (reason ? " — " + reason : ""));
+    reply(reason === "declined" ? "Seri Ashik, call decline panniten. Venumna **Zoha-ku call pannu** nu sollu."
+      : "Call mudinjiduchu Ashik" + (dur ? " (" + dur + ")" : "") + ". Marupadiyum pesalamna **Zoha-ku call pannu** nu sollu.", { speak:false });
+    return true;
+  }
+
+  /* ----- owner-voice Zoha lock screen (phone PIN bypass illa) ----- */
+  function lockClock(){
+    var now = new Date();
+    try{
+      $("lockTime").textContent = new Intl.DateTimeFormat("en-IN",{hour:"numeric",minute:"2-digit",hour12:true}).format(now);
+      $("lockDate").textContent = new Intl.DateTimeFormat("en-IN",{weekday:"long",day:"numeric",month:"long"}).format(now);
+    }catch(e){}
+  }
+  function openLock(note){
+    var ov = $("lockOverlay"); if(!ov) return true;
+    lockClock();
+    $("lockCard").classList.remove("unlocking","shake");
+    $("lockIcon").textContent = "🔒";
+    var enrolled = (typeof ownerPrint === "function") && ownerPrint();
+    $("lockStatus").textContent = note || (enrolled
+      ? "“Hi Zoha” sollu Ashik — un voice match aana Zoha screen unlock aagum"
+      : "Owner voice innum enroll pannala Ashik — Settings-la enroll pannu, illa keezha tap panni Zoha screen open pannu");
+    ov.hidden = false;
+    logStep("run", "Zoha lock screen kaatren (phone PIN bypass illa)");
+    return true;
+  }
+  function closeLock(unlocked){
+    var ov = $("lockOverlay"); if(ov) ov.hidden = true;
+    if(unlocked){ logStep("ok", "Zoha screen unlock aachu"); speak("Unlock aayiduchu Ashik. Sollu, enna pannanum?"); }
+  }
+  function voiceUnlock(){
+    var st = $("lockStatus"), card = $("lockCard");
+    if(!(typeof ownerPrint === "function") || !ownerPrint()){
+      st.textContent = "Owner voice enroll pannala Ashik — Settings → En voice enroll pannu, apram voice unlock work aagum.";
+      logStep("fail", "Voice unlock: owner voice enroll pannala");
+      return;
+    }
+    st.textContent = "Kekuren Ashik… “Hi Zoha” sollu 🎙";
+    logStep("run", "Owner voice unlock check panren (local mattum)");
+    captureFeature(1900).then(function(feat){
+      if(!feat){
+        st.textContent = "Voice clear-a kekala Ashik. Mic permission kuduthu, kitta pesi marupadiyum try pannu.";
+        logStep("fail", "Voice unlock: voice clear-a kekala");
+        return;
+      }
+      var data = ownerData();
+      var scores = (data.samples || [data.v]).map(function(t){ return cosine(feat, t); }).sort(function(a,b){ return b-a; });
+      var score = 0.6*scores[0] + 0.4*(scores[1] !== undefined ? scores[1] : scores[0]);
+      if(score >= ownerThreshold()){
+        $("lockIcon").textContent = "🔓";
+        card.classList.add("unlocking");
+        st.textContent = "Owner voice match aachu (" + score.toFixed(2) + ") — unlock aagudhu Ashik ✅";
+        logStep("ok", "Owner voice match (" + score.toFixed(2) + ") — Zoha screen unlock");
+        setTimeout(function(){ closeLock(true); }, 950);
+      }else{
+        card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+        st.textContent = "Indha voice match aagala Ashik (" + score.toFixed(2) + "). Un voice-la marupadiyum “Hi Zoha” sollu.";
+        logStep("fail", "Voice unlock match illa (" + score.toFixed(2) + ") — lock-la dhaan iruku");
+      }
+    });
+  }
+
+  /* ----- multi-device honest paired route ----- */
+  var deviceCommand = "";
+  function openDeviceRoute(cmd){
+    deviceCommand = String(cmd || "").trim() || "Hi Zoha";
+    $("deviceCmd").textContent = deviceCommand;
+    $("deviceMsg").textContent = "";
+    $("deviceOverlay").hidden = false;
+    logStep("info", "Multi-device route kaatren — live paired illa, copy-command route dhaan real");
+    return true;
+  }
+
+  function reelDblcRoute(text, t){
+    /* PIN bypass: clear-a mudiyaadhu, Zoha lock screen mattum */
+    if(/\b(pin|lockscreen|lock screen|phone)\b/.test(t) && /\b(bypass|hack|break|unlock|crack)\b/.test(t) && !/\bzoha\b/.test(t)){
+      reply("Phone PIN bypass panna mudiyaadhu Ashik 🔒 Adhu un phone security — PIN illa fingerprint dhaan venum, vera vazhi illa, try-um panna maaten. Aana Zoha website lock screen kaatren — owner voice match aana andha screen unlock aagum.");
+      return openLock("Phone PIN bypass mudiyaadhu Ashik — idhu Zoha screen mattum. “Hi Zoha” sollu, un voice match aana unlock aagum.");
+    }
+    if(/\b(perf|fps|ram|lag|speed check|quality)\b/.test(t) && /\b(check|test|evlo|kaattu|pannu|measure)\b/.test(t)){
+      perfReport(true); return true;
+    }
+    var devEarly = text.match(/^(?:phone|mobile|laptop|pc|computer|vera device|innoru device)(?:-la|\s+la)?\s+(.+)$/i);
+    if(devEarly && devEarly[1] && /\b(play|open|pannu|anuppu|send|start|podu)\b/i.test(devEarly[1])){
+      reply("Andha device-ku live paired channel illa Ashik, so inga irundhu direct-a anuppa mudiyaadhu — poi success solla maaten. Honest route kaatren: command copy panni andha device Zoha app-la paste/sollu.");
+      return openDeviceRoute(devEarly[1].trim());
+    }
+    var qm = t.match(/\bquality\s+(high|balanced|low)\b/);
+    if(qm){ applyQuality(qm[1], "nee sonna"); reply("Quality **" + qm[1] + "** set panniten Ashik — particles/DPR adhukku etha maathiri maaridum. Lag vandha **perf check pannu** nu sollu, automatic-a adjust pannuven."); return true; }
+    /* build mode */
+    var buildM = text.match(/^(?:build mode|website build|app build)(?:\s+open)?(?:\s+pannu)?$/i)
+              || text.match(/^(.+?)\s+(?:website|app|page|site)\s+build\s+pannu$/i)
+              || text.match(/^build\s+pannu\s*[:\-]?\s*(.+)$/i)
+              || text.match(/^(.+?)\s+build\s+pannu$/i);
+    if(buildM){
+      var idea = (buildM[1] || "").trim();
+      if(!idea || /^(mode|open)$/i.test(idea)){
+        reply("Build mode open panniten Ashik 🛠 Enna website/app venum-nu voice-la sollu illa type pannu — AI single-file HTML build panni preview + download tharen. Backend/clone illa, honest-a solliten.", { speak:false });
+        return openBuild("", false);
+      }
+      reply("Seri Ashik, **" + idea + "** build panren 🛠 Single-file HTML preview + download varum. Backend/database/login illa, vera site clone-um illa.", { speak:false });
+      return openBuild(idea, true);
+    }
+    /* favourite song */
+    if(/\bfavou?rite\b/.test(t) || /\bpidicha song\b/.test(t)){
+      if(/\b(delete|clear|remove|marandhudu)\b/.test(t)){
+        try{ localStorage.removeItem(LS_FAV); }catch(e){}
+        refreshFavUI(); reply("Favourite song delete panniten Ashik. Pudhu favourite save panna **en favourite song <peru>** nu sollu."); return true;
+      }
+      if(/\b(play|podu|kelu|podunga)\b/.test(t)) return playFav();
+      if(/\b(enna|which|kaattu|sollu)\b/.test(t) && !/\bsong\s+\w+\s+(save|vai)\b/.test(t)){
+        var fav = getFav();
+        reply(fav ? "Un favourite song **" + fav + "** Ashik ♥ **Favourite song play pannu** nu sonna play panna open pannuven."
+                  : "Innum favourite song save pannala Ashik. **En favourite song <peru>** nu sollu, nyabagam vechukuren.");
+        return true;
+      }
+      var fm = text.match(/favou?rite\s+song\s*(?:is|dhaan|than|:|-)?\s*(.+)$/i)
+            || text.match(/favou?rite\s*(?:song\s*)?(?:save pannu|vai|set pannu)\s*[:\-]?\s*(.+)$/i)
+            || text.match(/^(.+?)\s+(?:dhaan\s+)?en\s+favou?rite(?:\s+song)?$/i);
+      if(fm && fm[1]){
+        var name = fm[1].replace(/\b(save pannu|vai|set pannu|please|da)\b/gi," ").replace(/\s+/g," ").trim();
+        if(name && !/^(play|podu|enna|delete|clear)$/i.test(name)) return setFav(name, true) || true;
+      }
+      reply("Favourite song peru sollu Ashik — **en favourite song <peru>** nu sonna save pannidren. Play panna **favourite song play pannu**.");
+      return true;
+    }
+    /* call screen */
+    if(call.open && /\b(call end|call cut|end call|cut pannu|call niruthu)\b/.test(t)) return endCall("voice");
+    if(/\b(incoming call|zoha enaku call|enaku call pannu|call varudhu|call kaattu)\b/.test(t)) return openCall("incoming");
+    if(/\b(zoha-ku call|zoha ku call|zoha call pannu|call zoha|zoha-va call|call start|voice call)\b/.test(t)) return openCall("outgoing");
+    /* lock screen */
+    if(/\b(lock screen|zoha lock|voice unlock|screen lock)\b/.test(t)) return openLock();
+    /* multi-device: vera device-la command */
+    var dev = text.match(/^(?:phone|mobile|laptop|pc|computer|vera device|innoru device)(?:-la|\s+la)?\s+(.+)$/i)
+           || text.match(/^(.+?)\s+(?:phone|mobile|laptop|pc)(?:-la|\s+la)\s+(?:pannu|play pannu|open pannu|anuppu)$/i);
+    if(/\b(multi device|multi-device|paired|pair pannu|device route|ellam device)\b/.test(t)){
+      return openDeviceRoute(dev ? dev[1] : text);
+    }
+    if(dev && dev[1] && /\b(play|open|pannu|anuppu|send|start|podu)\b/i.test(dev[1])){
+      reply("Andha device-ku live paired channel illa Ashik, so inga irundhu direct-a anuppa mudiyaadhu — poi success solla maaten. Honest route kaatren: command copy panni andha device Zoha app-la paste/sollu.");
+      return openDeviceRoute(dev[1].trim());
+    }
+    return false;
+  }
+
+  /* ----- zoha21 UI binding ----- */
+  (function bindZoha21(){
+    var on = function(id, fn){ var el = $(id); if(el) el.addEventListener("click", fn); };
+    on("callAcceptBtn", connectCall);
+    on("callDeclineBtn", function(){ endCall("declined"); });
+    on("callEndBtn", function(){ endCall("tap"); });
+    on("callMuteBtn", function(){
+      call.muted = !call.muted;
+      this.setAttribute("aria-pressed", call.muted ? "true" : "false");
+      this.textContent = call.muted ? "🔇 Muted" : "🔇 Mute";
+      if(call.muted) stopSpeaking();
+      callEls().transcript.textContent = call.muted ? "Mute panniten Ashik — Zoha pesa maata. Marupadiyum tap panna unmute." : "Unmute panniten Ashik — pesalam.";
+      logStep("info", "Call mute " + (call.muted ? "ON" : "OFF"));
+    });
+    on("callSpeakerBtn", function(){
+      call.speaker = !call.speaker;
+      this.setAttribute("aria-pressed", call.speaker ? "true" : "false");
+      callEls().transcript.textContent = call.speaker
+        ? "Speaker ON Ashik 🔊 (sound route device settings dhaan decide pannum)."
+        : "Speaker OFF Ashik — voice reply niruthiten.";
+      if(!call.speaker) stopSpeaking();
+    });
+    on("callTalkBtn", function(){
+      if(call.muted){ callEls().transcript.textContent = "Mute-la iruku Ashik — first unmute pannu, apram pesalam."; return; }
+      callEls().status.textContent = "Kekuren Ashik, pesu… 🎙";
+      logStep("run", "Call-la mic kekuren");
+      var mb = $("micBtn"); if(mb) mb.click();
+    });
+    on("lockVoiceBtn", voiceUnlock);
+    on("lockTapBtn", function(){ closeLock(false); logStep("info", "Zoha screen tap-la open panniten (phone PIN touch pannala)"); reply("Zoha screen open panniten Ashik. Phone lock apdiye dhaan irukum — adha unlock panna un PIN/fingerprint dhaan venum.", { speak:false }); });
+    on("deviceCloseBtn", function(){ $("deviceOverlay").hidden = true; });
+    on("deviceCopyBtn", function(){
+      var done = function(){ $("deviceMsg").textContent = "Copy aayiduchu Ashik ✅ Andha device-la Azii Zoha app open panni paste pannu, illa voice-la sollu."; logStep("ok", "Device command copy panniten"); };
+      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(deviceCommand).then(done).catch(function(){ $("deviceMsg").textContent = "Copy mudiyala Ashik — command-a long-press panni copy pannu: " + deviceCommand; });
+      else $("deviceMsg").textContent = "Copy mudiyala Ashik — command-a long-press panni copy pannu: " + deviceCommand;
+    });
+    on("deviceInstallBtn", function(){ var b = $("installDesktopBtn"); if(b) b.click(); });
+    on("favSaveBtn", function(){ var inp = $("favSongInput"); setFav(inp ? inp.value : "", true); });
+    on("favPlayBtn", function(){ playFav(); });
+    on("favClearBtn", function(){ try{ localStorage.removeItem(LS_FAV); }catch(e){} refreshFavUI(); reply("Favourite song delete panniten Ashik."); });
+    on("perfBtn", function(){ perfReport(true); });
+    on("deviceBtn", function(){ openDeviceRoute("Hi Zoha"); });
+    document.addEventListener("keydown", function(e){
+      if(e.key !== "Escape") return;
+      if(call.open) endCall("esc");
+      var lo = $("lockOverlay"); if(lo && !lo.hidden) lo.hidden = true;
+      var dv = $("deviceOverlay"); if(dv && !dv.hidden) dv.hidden = true;
+    });
+    refreshFavUI();
+    /* screenshot/demo route: ?demo=call-in|call-out|lock|device */
+    try{
+      var demo = new URLSearchParams(location.search).get("demo");
+      if(demo) setTimeout(function(){
+        if(demo === "call-in") openCall("incoming");
+        else if(demo === "call-out") openCall("outgoing");
+        else if(demo === "lock") openLock();
+        else if(demo === "device") openDeviceRoute("Favourite song play pannu");
+      }, 700);
+    }catch(e){}
+  })();
+
+  /* ----- zoha21 build mode: voice prompt -> AI single-file HTML preview -----
+     Lazy/low-RAM: iframe build mudinja apram mattum create, close panna remove.
+     Honest: single file mattum, backend/database/login/payment illa, clone illa. */
+  var build = { html:"", prompt:"", busy:false, blobUrl:null };
+  function buildStep(pct, text){
+    var bar = $("buildBar"), st = $("buildSteps");
+    if(bar) bar.style.transform = "scaleX(" + Math.max(0, Math.min(1, pct)) + ")";
+    if(st) st.textContent = text;
+    logStep(pct >= 1 ? "ok" : "run", "Build: " + text);
+  }
+  function openBuild(prompt, autoStart){
+    var ov = $("buildOverlay"); if(!ov) return true;
+    ov.hidden = false;
+    if(prompt){ $("buildPrompt").value = prompt; }
+    logStep("run", "Build mode open panniten (lazy — preview iframe innum create pannala)");
+    if(autoStart && prompt) setTimeout(function(){ startBuild(); }, 350);
+    return true;
+  }
+  function closeBuild(){
+    $("buildOverlay").hidden = true;
+    var wrap = $("buildPreviewWrap");
+    wrap.innerHTML = ""; wrap.hidden = true; /* iframe remove = RAM free */
+    if(build.blobUrl){ try{ URL.revokeObjectURL(build.blobUrl); }catch(e){} build.blobUrl = null; }
+    logStep("info", "Build mode close — preview iframe remove panniten (RAM free)");
+  }
+  function extractHtml(content){
+    var txt = String(content || "").trim();
+    var fence = txt.match(/```(?:html)?\s*([\s\S]*?)```/i);
+    if(fence) txt = fence[1].trim();
+    var start = txt.search(/<!doctype html|<html[\s>]/i);
+    if(start > 0) txt = txt.slice(start);
+    var end = txt.toLowerCase().lastIndexOf("</html>");
+    if(end > -1) txt = txt.slice(0, end + 7);
+    return txt.trim();
+  }
+  function showBuildPreview(html, label){
+    build.html = html;
+    var wrap = $("buildPreviewWrap");
+    wrap.innerHTML = "";
+    var frame = document.createElement("iframe");
+    frame.setAttribute("sandbox", "allow-scripts"); /* same-origin illa: Zoha data access mudiyaadhu */
+    frame.setAttribute("title", "Build preview");
+    frame.srcdoc = html;
+    wrap.appendChild(frame);
+    wrap.hidden = false;
+    $("buildDownloadBtn").disabled = false;
+    $("buildMsg").textContent = label + " · " + Math.max(1, Math.round(html.length/1024)) + " KB single file · preview sandbox-la dhaan odudhu, un Zoha data-va thoda mudiyaadhu.";
+  }
+  function sampleBuild(prompt){
+    var title = String(prompt || "En Sample App").replace(/[<>&"]/g,"").slice(0,60) || "En Sample App";
+    return "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">" +
+      "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>" + title + "</title>" +
+      "<style>body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(160deg,#2e1065,#0f172a);color:#f5f1ff;min-height:100dvh;display:grid;place-items:center;padding:20px;box-sizing:border-box}" +
+      ".card{max-width:420px;width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(196,181,253,.4);border-radius:24px;padding:28px;text-align:center}" +
+      "button{background:#7c3aed;color:#fff;border:0;border-radius:999px;padding:13px 24px;font-size:16px;font-weight:700;cursor:pointer;transition:transform .15s}button:active{transform:scale(.96)}" +
+      "#n{font-size:52px;font-weight:800;margin:14px 0}</style></head><body><main class=\"card\">" +
+      "<h1>" + title + "</h1><p>Idhu SAMPLE preview dhaan — AI build-ku Settings-la free key podu, apram un idea-va sollu.</p>" +
+      "<div id=\"n\">0</div><button onclick=\"n.textContent=+n.textContent+1\">Tap pannu +1</button>" +
+      "</main></body></html>";
+  }
+  function startBuild(){
+    if(build.busy) return;
+    var prompt = ($("buildPrompt").value || "").trim();
+    if(!prompt){ buildStep(0, "First prompt sollu Ashik — enna website/app venum?"); return; }
+    build.prompt = prompt;
+    var order = providerOrder();
+    var usable = order.filter(function(p){ return !!getKey(p); });
+    if(!usable.length){
+      buildStep(0, "AI build-ku free key venum Ashik — Settings-la paste pannu. Ippo SAMPLE preview kaatren, idhu AI build illa.");
+      showBuildPreview(sampleBuild(prompt), "SAMPLE preview (AI illa)");
+      reply("Build mode open panniten Ashik 🛠 Aana AI code ezhudha Settings-la **free key** venum. Ippo sample preview dhaan kaatren — key potta apram un idea-va voice-la sollu, real single-file website build panni preview + download tharen.", { speak:false });
+      return;
+    }
+    build.busy = true; $("buildGoBtn").disabled = true;
+    buildStep(0.15, "Prompt purinjiduchu: " + prompt.slice(0,70));
+    var messages = [
+      { role:"system", content:
+        "You are a senior front-end builder. Return ONLY one complete single-file HTML document, no explanation, no markdown fences. " +
+        "Inline CSS and JS only. No external libraries, fonts, images, CDNs or network calls. Mobile-first responsive, low-RAM: capped particles if any, " +
+        "animations transform/opacity only, pause when document.hidden. Accessible buttons/labels. " +
+        "No backend, database, login, payment or real user data — use local in-page state only and say so in the UI if relevant. " +
+        "Do not clone any existing website, brand or copyrighted design; build an original design inspired only by the user's idea. " +
+        "Keep it under 60KB. UI text in simple Tanglish/English mix." },
+      { role:"user", content:"Build this as a single-file website/app: " + prompt }
+    ];
+    var queue = [];
+    usable.forEach(function(u){ (PROVIDERS[u].models||[PROVIDERS[u].model]).forEach(function(m){ queue.push({provider:u,model:m}); }); });
+    function attempt(i){
+      if(i >= queue.length){
+        build.busy = false; $("buildGoBtn").disabled = false;
+        buildStep(0, "AI build mudiyala Ashik — key/limit/network check panni marupadiyum try pannu. Sample preview venumna Sample tap pannu.");
+        reply("AI build ippo mudiyala Ashik — free limit illa network problem-a irukalam. Konjam wait panni marupadiyum **Build pannu** tap pannu.", { speak:false });
+        return;
+      }
+      var p = PROVIDERS[queue[i].provider], model = queue[i].model, isNv = queue[i].provider === "nvidia";
+      buildStep(0.35 + 0.1*i, "AI code ezhudhudhu… (" + p.label + " free model)");
+      bumpUsage(queue[i].provider);
+      fetch(p.endpoint, {
+        method:"POST",
+        headers: isNv ? { "Content-Type":"application/json" }
+                      : { "Content-Type":"application/json", "Authorization":"Bearer " + getKey(queue[i].provider) },
+        body: JSON.stringify(isNv
+          ? { provider:"nvidia", key:getKey(queue[i].provider), model:model, messages:messages, max_tokens:3500, temperature:0.4 }
+          : { model:model, messages:messages, max_tokens:3500, temperature:0.4 })
+      }).then(function(res){
+        if(!res.ok) throw new Error("status " + res.status);
+        return res.json();
+      }).then(function(data){
+        var msg = (data.choices && data.choices[0] && data.choices[0].message) || {};
+        var html = extractHtml(msg.content || msg.reasoning_content || "");
+        if(!/^<!doctype html|^<html/i.test(html) || html.length < 200) throw new Error("html illa");
+        if(html.length > 300000) html = html.slice(0, 300000);
+        buildStep(0.85, "HTML vandhuchu — check panni preview ready panren…");
+        showBuildPreview(html, "AI build preview ready Ashik ✅");
+        buildStep(1, "Preview ready — paaru Ashik. Pidicha HTML download pannu. Backend/clone illa, single file dhaan.");
+        build.busy = false; $("buildGoBtn").disabled = false;
+        reply("Build ready Ashik 🛠 Preview paaru — pidicha **HTML download** tap pannu. Idhu single-file website dhaan; backend/login/payment illa, publish panna separate-a dhaan mudiyum.");
+      }).catch(function(err){
+        logStep("fail", "Build try fail (" + p.label + "): " + err.message);
+        attempt(i + 1);
+      });
+    }
+    attempt(0);
+  }
+  function downloadBuild(){
+    if(!build.html) return;
+    var slug = (build.prompt || "azii-zoha-build").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40) || "azii-zoha-build";
+    if(build.blobUrl){ try{ URL.revokeObjectURL(build.blobUrl); }catch(e){} }
+    build.blobUrl = URL.createObjectURL(new Blob([build.html], { type:"text/html" }));
+    var a = document.createElement("a");
+    a.href = build.blobUrl; a.download = slug + ".html";
+    document.body.appendChild(a); a.click(); a.remove();
+    logStep("ok", "Build HTML download: " + slug + ".html");
+    $("buildMsg").textContent = "Download aayiduchu Ashik: " + slug + ".html — browser-la open panna work aagum. Publish panna GitHub/Vercel free-la podalam, sollu help panren.";
+  }
+  (function bindBuild(){
+    var on = function(id, fn){ var el = $(id); if(el) el.addEventListener("click", fn); };
+    on("buildGoBtn", startBuild);
+    on("buildCloseBtn", closeBuild);
+    on("buildDownloadBtn", downloadBuild);
+    on("buildSampleBtn", function(){
+      var prompt = ($("buildPrompt").value || "").trim();
+      build.prompt = prompt || "sample-app";
+      buildStep(1, "Sample preview ready — idhu AI build illa, preview/download epdi irukum-nu kaatren.");
+      showBuildPreview(sampleBuild(prompt), "SAMPLE preview (AI illa)");
+    });
+    on("buildVoiceBtn", function(){
+      var SR2 = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if(!SR2){ buildStep(0, "Indha browser-la voice input illa Ashik — Chrome-la try pannu, illa type pannu."); return; }
+      var rec = new SR2(); rec.lang = "en-IN"; rec.interimResults = false;
+      buildStep(0.1, "Kekuren Ashik — enna build pannanum-nu sollu 🎙");
+      rec.onresult = function(ev){
+        var txt = ev.results[0][0].transcript.trim();
+        $("buildPrompt").value = txt;
+        buildStep(0.2, "Kettuchu: " + txt + " — Build tap pannu, illa marupadiyum pesu.");
+        logStep("ok", "Build voice prompt: " + txt.slice(0,70));
+      };
+      rec.onerror = function(ev){ buildStep(0, "Mic problem Ashik (" + ev.error + ") — permission kuduthu marupadiyum try pannu, illa type pannu."); };
+      try{ rec.start(); }catch(e){ buildStep(0, "Mic start mudiyala Ashik — type panni Build pannu."); }
+    });
+    try{
+      var demo = new URLSearchParams(location.search).get("demo");
+      if(demo === "build") setTimeout(function(){
+        openBuild("oru simple expense tracker app, purple theme", false);
+        $("buildSampleBtn").click();
+      }, 700);
+    }catch(e){}
+  })();
+
+  window.__zoha21Test = { route:reelDblcRoute, getFav:getFav, setFav:setFav, playFav:playFav,
+    openCall:openCall, connectCall:connectCall, endCall:endCall, openLock:openLock,
+    voiceUnlock:voiceUnlock, openDeviceRoute:openDeviceRoute, perfReport:perfReport,
+    applyQuality:applyQuality, measureFps:measureFps,
+    get call(){ return call; }, get quality(){ return window.__zohaQuality; },
+    build:{ open:openBuild, close:closeBuild, start:startBuild, extractHtml:extractHtml,
+      sample:sampleBuild, show:showBuildPreview, state:build } };
+
   // returns true if handled as a quick command
   function runCommand(raw){
     var text = String(raw || "").trim();
     var t = " " + normalizeTanglishInput(text).toLowerCase().replace(/[?!.,]+$/,"") + " ";
 
     if(checkPendingConfirm(t)) return true;
+    if(reelDblcRoute(text, t)) return true;
     if(reel34Route(text, t)) return true;
     if(reel2Route(text, t)) return true;
     if(matchSystemCheckClose(text)){
@@ -4548,8 +5272,9 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   var saveData = !!(navigator.connection && navigator.connection.saveData);
   var lowEnd = saveData || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
   function isMobile(){ return window.innerWidth < 700; }
-  function orbCount(){ return lowEnd ? (isMobile() ? 240 : 500) : (isMobile() ? 420 : 850); }
-  function starCount(){ return lowEnd ? 80 : (isMobile() ? 130 : 220); }
+  function qScale(){ var q=window.__zohaQuality; return q&&q.scale?q.scale:1; }
+  function orbCount(){ return Math.round((lowEnd ? (isMobile() ? 180 : 320) : (isMobile() ? 300 : 520)) * qScale()); }
+  function starCount(){ return Math.round((lowEnd ? 70 : (isMobile() ? 90 : 140)) * qScale()); }
 
   /* 6 Avengers theme palettes: [primary, light, deep] */
   var PALETTES = {
@@ -4605,9 +5330,9 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   var stars = [], particles = [], builtOrbCount = 0;
 
   function sizeCanvas(cv, ctx, dprCap){
-    var dpr = Math.min(window.devicePixelRatio || 1, dprCap);
     var w = cv.clientWidth || window.innerWidth;
     var h = cv.clientHeight || window.innerHeight;
+    var dpr = Math.min(window.devicePixelRatio || 1, dprCap, 900 / Math.max(w, h)); /* backing store cap: low RAM */
     cv.width = Math.round(w * dpr);
     cv.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -4650,8 +5375,8 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     }
   }
   function resize(){
-    var a = sizeCanvas(starCv, sctx, 1.25); starW = a.w; starH = a.h;
-    var b = sizeCanvas(orbCv, octx, 1.5); orbW = b.w; orbH = b.h;
+    var a = sizeCanvas(starCv, sctx, 1); starW = a.w; starH = a.h;
+    var b = sizeCanvas(orbCv, octx, (window.__zohaQuality&&window.__zohaQuality.dprCap)||1.25); orbW = b.w; orbH = b.h;
     buildStars();
     if(builtOrbCount !== orbCount() || !particles.length) buildParticles();
     if(reduced) draw(1200);
@@ -4759,7 +5484,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   function loop(ts){
     rafId = requestAnimationFrame(loop);
     var stName = state();
-    var minGap = stName === "idle" ? 40 : 20; /* ~25fps idle, ~50fps active */
+    var q=window.__zohaQuality||{}; var minGap = stName === "idle" ? (q.idleGap||50) : (q.activeGap||33); /* capped fps: zero-lag, low RAM/battery */
     if(ts - lastDraw < minGap) return;
     var dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
     lastTs = ts; lastDraw = ts;
@@ -4787,6 +5512,10 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     var reactorEl = document.getElementById("reactor");
     if(reactorEl) mo.observe(reactorEl, { attributes:true, attributeFilter:["data-state"] });
   }
+  window.__zohaPerf=function(){ return { particles:particles.length, stars:stars.length,
+    starCanvas:[starCv.width,starCv.height], orbCanvas:[orbCv.width,orbCv.height],
+    dprCap:(window.__zohaQuality&&window.__zohaQuality.dprCap)||1.25, running:rafId!==null, hidden:document.hidden }; };
+  document.addEventListener("zoha-quality", function(){ builtOrbCount=0; resize(); start(); });
   resize();
   start();
 
@@ -4903,7 +5632,7 @@ btn.addEventListener("click",function(){
 </script>
 
 <script>
-/* zoha20: rotating blue wireframe sphere (desktop reel look). State-aware speed/colour.
+/* zoha21: rotating blue wireframe sphere (desktop reel look). State-aware speed/colour.
    Mobile keeps Aurora orb; this canvas is display:none there and drawing is skipped. */
 (function(){
   var cv=document.getElementById('wireCanvas'), hero=document.getElementById('reactor');
@@ -4914,15 +5643,16 @@ btn.addEventListener("click",function(){
   function state(){ return hero.getAttribute('data-state')||'idle'; }
   function resize(){
     var r=cv.getBoundingClientRect(); if(r.width<10) return false;
-    var dpr=Math.min(window.devicePixelRatio||1,2);
+    var dpr=Math.min(window.devicePixelRatio||1,1.25);
     var w=Math.round(r.width*dpr), h=Math.round(r.height*dpr);
     if(cv.width!==w||cv.height!==h){ cv.width=w; cv.height=h; }
     return true;
   }
+  var lastDrawW=0;
   function draw(now){
-    if(!running) return;
+    if(!running||document.hidden) return; /* pause hidden: no rAF churn */
     requestAnimationFrame(draw);
-    if(document.hidden) return;
+    if(now-lastDrawW<40) return; lastDrawW=now; /* ~25fps cap */
     if(!resize()) return; /* hidden on mobile */
     var dt=Math.min(50, now-t0); t0=now;
     var st=state();
@@ -4973,13 +5703,14 @@ btn.addEventListener("click",function(){
         if(q[2]>0.25){ ctx.beginPath(); ctx.arc(q[0],q[1],Math.max(1,R*0.008),0,6.2832); ctx.fill(); } }
     }
   }
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) requestAnimationFrame(draw); });
   requestAnimationFrame(draw);
 })();
 </script>
 
 
 <script>
-/* zoha20 reel3: particle face identity — blink + speaking mouth, state colours */
+/* zoha21 reel3: particle face identity — blink + speaking mouth, state colours */
 (function(){
   var cv=document.getElementById('faceCanvas'), hero=document.getElementById('reactor');
   if(!cv||!hero) return;
@@ -4995,12 +5726,13 @@ btn.addEventListener("click",function(){
   for(i=0;i<=14;i++){ var bx=-0.36+i/14*0.24; add(bx,-0.36-Math.sin(i/14*Math.PI)*0.035,1,1); add(-bx,-0.36-Math.sin(i/14*Math.PI)*0.035,1,1); } /* brows */
   for(i=0;i<=10;i++){ add(Math.sin(i/10*Math.PI)*0.045,-0.08+i/10*0.24,0.85,1); }              /* nose */
   var mouth=[]; for(i=0;i<=34;i++){ var mx=-0.27+i/34*0.54; mouth.push({x:mx,y:0.34+Math.sin(i/34*Math.PI)*0.13}); }
+  var lastDrawF=0;
   function draw(now){
+    if(document.hidden||document.documentElement.getAttribute('data-identity')!=='face') return; /* lazy: no loop unless face mode */
     requestAnimationFrame(draw);
-    if(document.hidden) return;
-    if(document.documentElement.getAttribute('data-identity')!=='face') return;
+    if(now-lastDrawF<40) return; lastDrawF=now;
     var r=cv.getBoundingClientRect(); if(r.width<10) return;
-    var dpr=Math.min(window.devicePixelRatio||1,2);
+    var dpr=Math.min(window.devicePixelRatio||1,1.25);
     var w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);
     if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
     var st=hero.getAttribute('data-state')||'idle';
@@ -5030,15 +5762,19 @@ btn.addEventListener("click",function(){
       if(mouthOpen>0.3) dot(m.x,m.y-open*0.55,Math.max(1,R*0.010),0,0.8);
     });
   }
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) requestAnimationFrame(draw); });
+  if(window.MutationObserver) new MutationObserver(function(){ requestAnimationFrame(draw); })
+    .observe(document.documentElement,{attributes:true,attributeFilter:['data-identity']});
   requestAnimationFrame(draw);
-  /* picker thumb mini face */
-  var th=document.getElementById('faceThumb');
-  if(th){ var c2=th.getContext('2d');
+  /* picker thumb mini face: lazy, first Customize open mattum */
+  var th=document.getElementById('faceThumb'), thumbDone=false;
+  function drawThumb(){ if(thumbDone||!th) return; thumbDone=true; var c2=th.getContext('2d');
     c2.fillStyle='rgba(167,139,250,0.95)';
     pts.forEach(function(p){ c2.beginPath(); c2.arc(110+p.x*78,75+p.y*78,1.6,0,6.2832); c2.fill(); });
     c2.fillStyle='rgba(165,243,252,0.98)';
     mouth.forEach(function(m){ c2.beginPath(); c2.arc(110+m.x*78,75+m.y*78,1.9,0,6.2832); c2.fill(); });
   }
+  var tb=document.getElementById('themeBtn'); if(tb) tb.addEventListener('click',drawThumb);
 })();
 </script>
 
