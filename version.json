@@ -1,9 +1,9 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "5.3",
-  "versionCode": 41,
-  "versionName": "5.0",
-  "website_version": "zoha49",
-  "notes": "Azii Zoha zoha49: wider orb crop, particle sphere main, Z about 35 percent of sphere, owner-voice toggle, fluent Tanglish, thin steps, zero lag free."
+  "laptop_version": "5.4",
+  "versionCode": 42,
+  "versionName": "5.1",
+  "website_version": "zoha50",
+  "notes": "Azii Zoha zoha50: auto wake ON on open, continuous conversation reply->listen no mic tap, clap wake, email check/draft honest route, website ready build command, speaking wide+swirl, exact reference UI, zero lag free."
 }
