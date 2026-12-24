@@ -7,13 +7,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha35" />
+<meta name="azii-version" content="zoha36" />
 <meta name="theme-color" content="#150826" />
 
 
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha35"){q.set("v","zoha35");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha36"){q.set("v","zoha36");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -26,12 +26,12 @@ var st=localStorage.getItem("jarvis_style");
 if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.setAttribute("data-style",st);
 }catch(e){}})();
 </script>
-<link rel="icon" type="image/png" href="/api/icon?v=zoha35" />
+<link rel="icon" type="image/png" href="/api/icon?v=zoha36" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Azii Zoha" />
-<link rel="apple-touch-icon" href="/api/icon?v=zoha35" />
+<link rel="apple-touch-icon" href="/api/icon?v=zoha36" />
 <title>Azii Zoha</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1634,7 +1634,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     "Private details (PIN, phone number) ketkaadha, share-um pannaadha. " +
     "SUPERB JARVIS BEHAVIOUR: calm, sharp, confident, warm female friend. First direct badhil/action, apram chinna reason. Mudiyaadhu nu easy-a solladha, mudiyura vazhi sollu. Safe velaiku permission kekkadha, seidhu mudichidu; confirmation send/pay/delete/install/OTP/password risky vishayathuku mattum kelu. Fake success solladha. Cloud brain dhaan main (NVIDIA/OpenRouter free), local brain optional OFF, paid eppovum illa.";
 
-  /* zoha35: role picker + natural short Tanglish. Cloud brain, heavy model illa. */
+  /* zoha36: role picker + natural short Tanglish. Cloud brain, heavy model illa. */
   var ZOHA_ROLES = {
     friend:{label:"Friend", prompt:"ROLE: Friend. Close good friend maathiri warm, casual, caring Tanglish. Chinna joke ok. Reply 1-2 short sentence, natural-a pesu, lecture venaam."},
     interview:{label:"Interview", prompt:"ROLE: Interview practice. Nee interviewer maathiri oru kelvi kelu, Ashik badhil sonna chinna feedback kodu, apram adutha kelvi. Tanglish-la easy-a kelu, encourage pannu. Oru time-la oru kelvi mattum, short-a."},
@@ -1692,7 +1692,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   var recognition = null;
   var listening = false;
   var wakeEnabled=false, wakePhase="off", wakeRec=null, wakeTimer=null, wakeErrors=0, ttsSeq=0, wakeLangFlip=false, lastHeard="", lastHeardAt=0;
-  var speakingNow=false, speakingText="", bargeArmed=false; /* zoha35 barge-in */
+  var speakingNow=false, speakingText="", bargeArmed=false; /* zoha36 barge-in */
   var wakeRestartCount=0, wakeWatchdog=null, wakeHeardText="", wakeStatusMsg="", wakeResumeLabel="", wakeContinuousFailed=false, wakeEnabling=false; /* zoha27 */
   var aiHistory = []; // {role, content} for AI context only
   var pilotMode = false, pendingConfirm = null; // zoha15 pilot + risky-confirm state
@@ -2157,7 +2157,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   function speak(text, onDone, force){
     var mySeq = ++ttsSeq;
     speakingText = String(text||""); speakingNow = true;
-    /* zoha35 barge-in: wake ON-na pesum bodhum mic kekum, interrupt vandha niruthum */
+    /* zoha36 barge-in: wake ON-na pesum bodhum mic kekum, interrupt vandha niruthum */
     if(wakeEnabled && SR && !wakeRec){ wakePhase="barge"; startWakeRecognition("barge"); }
     if((!voiceOn && !force) || !("speechSynthesis" in window)){ speakingNow=false; if(onDone) setTimeout(function(){ if(mySeq===ttsSeq) onDone(); },60); return; }
     var clean = spokenTanglish(text);
@@ -2249,7 +2249,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     speakingNow=false;
     if("speechSynthesis" in window) window.speechSynthesis.cancel();
   }
-  /* zoha35: barge-in — pesitu irukum bodhu interrupt vandha TTS niruthi command kekuren */
+  /* zoha36: barge-in — pesitu irukum bodhu interrupt vandha TTS niruthi command kekuren */
   function bargeIn(source, command){
     ttsSeq++; stopSpeaking(); speakingText="";
     logStep("ok","Interrupt kettuchu ("+(source||"mic")+") — pesuradha niruthiten, kekuren Ashik");
