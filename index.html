@@ -6488,6 +6488,19 @@ body{background:radial-gradient(ellipse 62% 50% at 50% 46%,#0a2150 0%,#03102c 46
       var tv=$("ownerThresholdVal"); if(tv) tv.textContent=parseFloat(th.value).toFixed(2);
     });
     refreshOwnerUI();
+    /* zoha52 first entry voice: ulla vandha udane unga voice kudunga, 5 sample enrol, save, apram Ashik voice mattum. Settings OFF = ella voice-um. UI change illa. */
+    if(!ownerPrint()){
+      setTimeout(function(){
+        try{ setState("listening","Ashik, unga voice kudunga","5 thadava Hi Zoha sollunga — save panniduven, apram unga voice mattum kepen"); }catch(e){}
+        try{ reply("Ashik, **unga voice kudunga**. 5 thadava **Hi Zoha** sollunga, save panniduven. Apram unga voice mattum dhaan recognize pannuven. Settings-la OFF panna ella voice-um kepen.",{speak:true}); }catch(e){}
+      },3100);
+      var _firstEnroll=function(ev){
+        if(ownerPrint()||ownerEnrolling) return;
+        document.removeEventListener("pointerdown",_firstEnroll,true);
+        enrollOwnerVoice();
+      };
+      if(document.addEventListener)document.addEventListener("pointerdown",_firstEnroll,true);
+    }
   })();
   window.__zohaOwnerTest={ownerGateDecision:ownerGateDecision,cosine:cosine,bandFeature:bandFeature,avgFeature:avgFeature,denoiseFeature:denoiseFeature,verifyOwnerVoice:verifyOwnerVoice,ownerOn:ownerOn,hasPrint:function(){return !!ownerPrint();},isEnrolling:function(){return ownerEnrolling;},enrollOwnerVoice:enrollOwnerVoice,refreshOwnerUI:refreshOwnerUI,micErrorText:micErrorText};
 
