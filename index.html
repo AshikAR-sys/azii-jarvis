@@ -7,13 +7,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha28" />
+<meta name="azii-version" content="zoha29" />
 <meta name="theme-color" content="#150826" />
 
 
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha28"){q.set("v","zoha28");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha29"){q.set("v","zoha29");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -26,12 +26,12 @@ var st=localStorage.getItem("jarvis_style");
 if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.setAttribute("data-style",st);
 }catch(e){}})();
 </script>
-<link rel="icon" type="image/png" href="/api/icon?v=zoha28" />
+<link rel="icon" type="image/png" href="/api/icon?v=zoha29" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Azii Zoha" />
-<link rel="apple-touch-icon" href="/api/icon?v=zoha28" />
+<link rel="apple-touch-icon" href="/api/icon?v=zoha29" />
 <title>Azii Zoha</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -915,6 +915,21 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     body[data-quality="low"] .ambient{opacity:.55}
   }
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+  /* ===== zoha29 reel 3D visual: dark neon organic coral/jellyfish flow ===== */
+  #reelCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.92}
+  .reel-word{position:fixed;left:50%;top:31%;transform:translate(-50%,-50%);z-index:0;pointer-events:none;
+    font-family:"Syncopate","Outfit",var(--font-ui);font-weight:700;letter-spacing:.18em;text-indent:.18em;
+    font-size:clamp(72px,15vw,230px);line-height:1;color:transparent;white-space:nowrap;
+    -webkit-text-stroke:1px rgba(167,139,250,.16);text-shadow:0 0 70px rgba(124,58,237,.20);opacity:.85}
+  .reel-kicker{position:fixed;left:50%;top:calc(31% + clamp(54px,9vw,132px));transform:translateX(-50%);z-index:0;pointer-events:none;
+    font:600 clamp(9px,1.05vw,13px) var(--font-ui);letter-spacing:.52em;text-indent:.52em;color:rgba(196,181,253,.42);white-space:nowrap}
+  @media (max-width:760px){
+    #reelCanvas{opacity:.78}
+    .reel-word{top:27%;font-size:clamp(58px,19vw,96px);-webkit-text-stroke-color:rgba(167,139,250,.12);text-shadow:none}
+    .reel-kicker{top:calc(27% + 58px);letter-spacing:.34em;text-indent:.34em;color:rgba(196,181,253,.34)}
+  }
+  @media (prefers-reduced-motion:reduce){.reel-word,.reel-kicker{opacity:.45}}
 </style>
 </head>
 <body>
@@ -923,6 +938,9 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
 
 <div class="ambient" aria-hidden="true"></div>
 <canvas id="starCanvas" aria-hidden="true"></canvas>
+<canvas id="reelCanvas" aria-hidden="true"></canvas>
+<div class="reel-word" aria-hidden="true">ZOHA</div>
+<div class="reel-kicker" aria-hidden="true">CREATIVE DIGITAL EXPERIENCE</div>
 <div class="app">
 
   <div class="hero" id="reactor" data-state="idle" aria-hidden="true">
@@ -6383,5 +6401,130 @@ btn.addEventListener("click",function(){
 })();
 </script>
 
+
+<script>
+/* zoha29: reel-style organic neon flow — coral branches, jellyfish bells,
+   flowing particles around the central Z. Canvas 2D only (no libs, low RAM).
+   Laptop full density; phone same animation, light density/fps, DPR 1. */
+(function(){
+  var cv=document.getElementById('reelCanvas'); if(!cv) return;
+  var ctx=cv.getContext('2d'); if(!ctx) return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W=0,H=0,mobile=false,parts=[],jellies=[],corals=[],raf=0,last=0,slow=0,quality=1,mx=.5,my=.5;
+  var COLORS=[[45,212,191],[96,165,250],[167,139,250],[244,114,182],[251,146,60],[52,211,153]];
+  function rnd(a,b){return a+Math.random()*(b-a)}
+  function build(){
+    mobile=window.innerWidth<=760;
+    var dpr=mobile?1:Math.min(window.devicePixelRatio||1,1.5);
+    W=window.innerWidth; H=window.innerHeight;
+    cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.round((mobile?54:170)*quality);
+    parts=[];
+    for(var i=0;i<n;i++) parts.push({x:Math.random()*W,y:Math.random()*H,px:0,py:0,
+      s:rnd(.35,mobile?.8:1.25),r:rnd(.7,mobile?1.7:2.4),c:COLORS[i%COLORS.length],ph:rnd(0,6.28)});
+    parts.forEach(function(p){p.px=p.x;p.py=p.y});
+    var jn=mobile?2:5; jellies=[];
+    for(var j=0;j<jn;j++) jellies.push({x:rnd(.12,.88),y:rnd(.15,1.05),r:rnd(mobile?22:34,mobile?38:66),
+      sp:rnd(.008,.02),ph:rnd(0,6.28),c:COLORS[(j*2+1)%COLORS.length]});
+    corals=[];
+    var seeds=mobile?[[.06,1],[.94,1]]:[[.04,1],[.16,1],[.84,1],[.96,1],[.5,1.04]];
+    seeds.forEach(function(sd,si){
+      var branches=[];
+      (function grow(x,y,ang,len,w,depth){
+        var x2=x+Math.cos(ang)*len,y2=y+Math.sin(ang)*len;
+        branches.push({x:x,y:y,x2:x2,y2:y2,w:w,ph:rnd(0,6.28),c:COLORS[(si+depth)%COLORS.length]});
+        if(depth<=0||len<0.012) return;
+        grow(x2,y2,ang-rnd(.25,.62),len*rnd(.68,.84),Math.max(.6,w*.72),depth-1);
+        grow(x2,y2,ang+rnd(.25,.62),len*rnd(.68,.84),Math.max(.6,w*.72),depth-1);
+        if(!mobile&&Math.random()<.35) grow(x2,y2,ang+rnd(-.18,.18),len*.72,Math.max(.6,w*.66),depth-1);
+      })(sd[0],sd[1],-Math.PI/2+rnd(-.25,.25),mobile?.075:.11,mobile?2.2:3.4,4);
+      corals.push(branches);
+    });
+    ctx.clearRect(0,0,W,H);
+  }
+  function stateBoost(){
+    var hero=document.getElementById('reactor');
+    var st=hero?hero.getAttribute('data-state'):'idle';
+    return st==='speaking'?1.9:st==='listening'?1.55:st==='thinking'?1.3:1;
+  }
+  function draw(now){
+    raf=requestAnimationFrame(draw);
+    var gap=mobile?50:33; /* phone ~20fps, laptop ~30fps */
+    if(now-last<gap) return;
+    var dt=Math.min(64,now-last||gap); last=now;
+    if(document.hidden) return;
+    /* adaptive: sustained slow frames -> lighter, look stays */
+    if(dt>gap*2.1){ if(++slow>14&&quality>.45){quality*=.72;slow=0;build();return;} } else slow=Math.max(0,slow-1);
+    var t=now*.001, boost=stateBoost();
+    ctx.globalCompositeOperation='destination-out';
+    ctx.fillStyle='rgba(0,0,0,'+(mobile?.30:.20)+')'; ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation='lighter';
+    ctx.lineCap='round';
+    var parX=(mx-.5)*(mobile?0:18), parY=(my-.5)*(mobile?0:12);
+    /* coral branches swaying from bottom corners */
+    corals.forEach(function(branches){
+      branches.forEach(function(b){
+        var sway=Math.sin(t*.7+b.ph)*.006;
+        ctx.strokeStyle='rgba('+b.c[0]+','+b.c[1]+','+b.c[2]+',.34)';
+        ctx.lineWidth=b.w;
+        ctx.beginPath();
+        ctx.moveTo(b.x*W+parX*.4,b.y*H);
+        ctx.quadraticCurveTo(((b.x+b.x2)/2+sway)*W+parX*.4,((b.y+b.y2)/2)*H,(b.x2+sway*1.6)*W+parX*.4,b.y2*H);
+        ctx.stroke();
+        ctx.fillStyle='rgba(255,255,255,.5)';
+        ctx.beginPath();ctx.arc((b.x2+sway*1.6)*W+parX*.4,b.y2*H,Math.max(.7,b.w*.55),0,6.2832);ctx.fill();
+      });
+    });
+    /* jellyfish: glowing bell + flowing tentacles, drifting up */
+    jellies.forEach(function(j){
+      j.y-=j.sp*dt*.001*boost; if(j.y<-.18){j.y=1.12;j.x=rnd(.1,.9)}
+      var cx=j.x*W+Math.sin(t*.5+j.ph)*(mobile?8:20)+parX, cy=j.y*H+parY;
+      var pulse=1+Math.sin(t*1.7+j.ph)*.10*boost, r=j.r*pulse;
+      var g=ctx.createRadialGradient(cx,cy-r*.25,2,cx,cy,r*1.25);
+      g.addColorStop(0,'rgba(255,255,255,.55)');
+      g.addColorStop(.35,'rgba('+j.c[0]+','+j.c[1]+','+j.c[2]+',.34)');
+      g.addColorStop(1,'rgba('+j.c[0]+','+j.c[1]+','+j.c[2]+',0)');
+      ctx.fillStyle=g;
+      ctx.beginPath();ctx.arc(cx,cy,r*1.25,Math.PI,0);ctx.closePath();ctx.fill();
+      ctx.strokeStyle='rgba('+j.c[0]+','+j.c[1]+','+j.c[2]+',.55)';ctx.lineWidth=mobile?1.1:1.6;
+      var tn=mobile?5:8;
+      for(var k=0;k<tn;k++){
+        var fx=cx-r*.82+(r*1.64)*(k/(tn-1)), len=r*rnd(1.5,1.9);
+        ctx.beginPath();ctx.moveTo(fx,cy);
+        for(var seg=1;seg<=4;seg++){
+          ctx.lineTo(fx+Math.sin(t*2.1+j.ph+k+seg*.9)*(4+seg*3),cy+len*seg/4);
+        }
+        ctx.stroke();
+      }
+    });
+    /* flowing particles (flow-field trails) */
+    parts.forEach(function(p){
+      p.px=p.x;p.py=p.y;
+      var ang=Math.sin(p.x*.0022+t*.35+p.ph)+Math.cos(p.y*.0026-t*.28)*1.35;
+      var cx=W/2,cy=H*.31,dx=p.x-cx,dy=p.y-cy,d=Math.sqrt(dx*dx+dy*dy)||1;
+      var orbit=(d<Math.min(W,H)*.34)?0.55:0.12; /* swirl gently around Z */
+      var vx=(Math.cos(ang)*p.s+(-dy/d)*orbit)*boost, vy=(Math.sin(ang)*p.s+(dx/d)*orbit-.18)*boost;
+      p.x+=vx*dt*.06; p.y+=vy*dt*.06;
+      if(p.x<-8)p.x=W+8; if(p.x>W+8)p.x=-8; if(p.y<-8)p.y=H+8; if(p.y>H+8)p.y=-8;
+      ctx.strokeStyle='rgba('+p.c[0]+','+p.c[1]+','+p.c[2]+',.62)';
+      ctx.lineWidth=p.r;
+      ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke();
+    });
+    ctx.globalCompositeOperation='source-over';
+  }
+  var rsz; window.addEventListener('resize',function(){clearTimeout(rsz);rsz=setTimeout(build,160)});
+  if(!window.matchMedia||!window.matchMedia('(pointer: coarse)').matches){
+    window.addEventListener('pointermove',function(e){mx=e.clientX/Math.max(1,W);my=e.clientY/Math.max(1,H)},{passive:true});
+  }
+  document.addEventListener('visibilitychange',function(){last=0;if(!document.hidden)ctx.clearRect(0,0,W,H)});
+  build();
+  if(reduced){ /* one static frame, no motion */
+    var keep=requestAnimationFrame; draw(performance.now()+1000); cancelAnimationFrame(raf);
+  } else raf=requestAnimationFrame(draw);
+  window.__zohaReel={particles:function(){return parts.length},jellies:function(){return jellies.length},
+    corals:function(){return corals.reduce(function(a,b){return a+b.length},0)},quality:function(){return quality},mobile:function(){return mobile}};
+})();
+</script>
 </body>
 </html>
