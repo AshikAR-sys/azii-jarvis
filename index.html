@@ -7671,6 +7671,60 @@ body.zoha-idle-hide #z55ChatSlot,body.zoha-idle-hide #z55Gear,body.zoha-idle-hid
 (function(){var t;function show(){document.body.classList.remove('zoha-idle-hide');clearTimeout(t);t=setTimeout(function(){document.body.classList.add('zoha-idle-hide')},3500)}
 ['pointermove','pointerdown','touchstart','keydown','wheel'].forEach(function(ev){document.addEventListener(ev,show,{passive:true})});show();})();
 </script>
+
+<style>/* zoha63 style picker */
+#z63StyleBtn{position:fixed;right:18px;bottom:74px;z-index:120;height:40px;min-width:96px;border-radius:999px;padding:0 18px;font-size:12px;font-weight:700;letter-spacing:.22em;color:#eaf6ff;background:rgba(2,10,22,.55);border:1px solid rgba(190,225,255,.55);cursor:pointer;touch-action:manipulation}
+body.zoha-idle-hide #z63StyleBtn{opacity:0!important;pointer-events:none!important}
+#z63Picker{position:fixed;right:18px;bottom:124px;z-index:140;width:min(320px,92vw);padding:16px;border-radius:18px;background:rgba(3,10,22,.88);border:1px solid rgba(150,210,255,.35);color:#eaf4ff;backdrop-filter:blur(14px);display:none}
+#z63Picker.open{display:block}
+#z63Picker h3{margin:0 0 10px;font-size:12px;letter-spacing:.3em;font-weight:600}
+#z63Picker label{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:14px;cursor:pointer}
+#z63Picker .themes{display:flex;gap:8px;margin:10px 0}
+#z63Picker .themes button{flex:1;padding:9px 4px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);color:#eaf4ff;cursor:pointer;font-size:12px}
+#z63Picker input[type=range]{width:100%}
+body.z63-bloom .z55-bg{filter:brightness(calc(1 + var(--z63i,.6)*.35)) saturate(calc(1 + var(--z63i,.6)*.5)) drop-shadow(0 0 calc(var(--z63i,.6)*28px) rgba(125,211,252,.55))}
+body.z63-statecol[data-z55-state="speaking"] .z55-bg{filter:hue-rotate(18deg) brightness(1.15)}
+body.z63-statecol[data-z55-state="listening"] .z55-bg{filter:hue-rotate(-14deg) brightness(1.08)}
+body.z63-norings #z55Canvas{opacity:.25}
+</style>
+<button id="z63StyleBtn" type="button">STYLE</button>
+<div id="z63Picker" role="dialog" aria-label="Zoha style picker">
+<h3>STYLE PICKER</h3>
+<div class="themes"><button data-z63-theme="aurora">Electric</button><button data-z63-theme="bloom">Rose</button><button data-z63-theme="orbit">Gold</button></div>
+<label>Depth parallax <input type="checkbox" id="z63Parallax" checked></label>
+<label>Bloom glow + Z pulse <input type="checkbox" id="z63Bloom" checked></label>
+<label>State colours <input type="checkbox" id="z63State" checked></label>
+<label>Rings + satellites <input type="checkbox" id="z63Rings" checked></label>
+<label>Pointer hide glass UI <input type="checkbox" id="z63Hide" checked></label>
+<label style="display:block">Intensity <input type="range" id="z63Intensity" min="0" max="100" value="60"></label>
+</div>
+<script>/* zoha63 picker, no lag: transform/filter only */
+(function(){var $=function(id){return document.getElementById(id)};
+var cfg={};try{cfg=JSON.parse(localStorage.getItem('zoha_style_picker')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('zoha_style_picker',JSON.stringify(cfg))}catch(e){}}
+function apply(){
+ document.body.classList.toggle('z63-bloom',cfg.bloom!==false);
+ document.body.classList.toggle('z63-statecol',cfg.state!==false);
+ document.body.classList.toggle('z63-norings',cfg.rings===false);
+ document.documentElement.style.setProperty('--z63i',((cfg.intensity==null?60:cfg.intensity)/100));
+ if(cfg.hide===false)document.body.classList.remove('zoha-idle-hide');
+}
+[['z63Parallax','parallax'],['z63Bloom','bloom'],['z63State','state'],['z63Rings','rings'],['z63Hide','hide']].forEach(function(pair){
+ var el=$(pair[0]);el.checked=cfg[pair[1]]!==false;
+ el.addEventListener('change',function(){cfg[pair[1]]=el.checked;save();apply()});});
+var inten=$('z63Intensity');inten.value=cfg.intensity==null?60:cfg.intensity;
+inten.addEventListener('input',function(){cfg.intensity=+inten.value;save();apply()});
+$('z63StyleBtn').addEventListener('click',function(){$('z63Picker').classList.toggle('open')});
+document.querySelectorAll('[data-z63-theme]').forEach(function(b){b.addEventListener('click',function(){
+ var id=b.getAttribute('data-z63-theme');
+ var dot=document.querySelector('[data-z55-theme="'+id+'"]');if(dot)dot.click();
+ document.documentElement.setAttribute('data-identity',id);cfg.theme=id;save();});});
+var raf=0;document.addEventListener('pointermove',function(e){
+ if(cfg.parallax===false||raf)return;raf=requestAnimationFrame(function(){raf=0;
+  var x=(e.clientX/innerWidth-.5)*14,y=(e.clientY/innerHeight-.5)*10;
+  var bg=document.querySelector('.z55-bg');if(bg)bg.style.transform='translate('+(-x)+'px,'+(-y)+'px) scale(1.03)';});},{passive:true});
+apply();})();
+</script>
 <div id="z55" aria-label="Azii Zoha">
  <div class="z55-stage">
   <img class="z55-bg" id="z55Bg" alt="" decoding="async" fetchpriority="high">
