@@ -7,13 +7,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha26" />
+<meta name="azii-version" content="zoha27" />
 <meta name="theme-color" content="#150826" />
 
 
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha26"){q.set("v","zoha26");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha27"){q.set("v","zoha27");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -26,12 +26,12 @@ var st=localStorage.getItem("jarvis_style");
 if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.setAttribute("data-style",st);
 }catch(e){}})();
 </script>
-<link rel="icon" href="/api/icon" />
+<link rel="icon" type="image/png" href="/api/icon?v=zoha27" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Azii Zoha" />
-<link rel="apple-touch-icon" href="/api/icon" />
+<link rel="apple-touch-icon" href="/api/icon?v=zoha27" />
 <title>Azii Zoha</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -564,7 +564,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     radial-gradient(ellipse 42% 44% at 18% 78%,rgba(76,29,149,.30),transparent 68%),
     radial-gradient(ellipse 40% 42% at 84% 16%,rgba(59,90,246,.16),transparent 66%)!important}
   #starCanvas{opacity:.55}
-  .char-sub,.pilot-note{display:none!important} /* zoha26: wake-note VISIBLE always */
+  .char-sub,.pilot-note{display:none!important} /* zoha27: wake-note VISIBLE always */
   .brand h1{font-family:"Outfit",var(--font-ui);font-weight:300;letter-spacing:.52em;color:#f3efff;text-shadow:0 0 26px rgba(167,139,250,.55)}
   .brand small{letter-spacing:.3em;text-transform:uppercase;color:rgba(196,181,253,.66)}
   .icon-btn{background:rgba(46,22,84,.34)!important;border:1px solid rgba(196,181,253,.20)!important;backdrop-filter:blur(10px);color:#e9e2ff}
@@ -877,11 +877,11 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     .mic-btn{width:56px;height:56px}
   }
 
-  /* ===== zoha26 URGENT wake fix: visible status pill, resume banner, mic fallback label ===== */
+  /* ===== zoha27 URGENT wake fix: visible status pill, resume banner, mic fallback label ===== */
   .wake-row{grid-column:1/-1!important;justify-self:center;width:min(880px,96vw)!important;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;margin-top:9px;padding:9px 12px;border-radius:999px;background:rgba(38,18,72,.55);border:1.5px solid rgba(251,191,36,.55);box-shadow:0 8px 28px rgba(5,2,16,.45);box-sizing:border-box}
   .wake-row.on{border-color:rgba(52,211,153,.85);background:rgba(6,60,44,.45);box-shadow:0 0 22px rgba(52,211,153,.35)}
-  .wake-row.resume{border-color:rgba(251,191,36,.95);animation:zoha26Pulse 1.6s ease-in-out infinite}
-  @keyframes zoha26Pulse{0%,100%{box-shadow:0 0 0 rgba(251,191,36,0)}50%{box-shadow:0 0 26px rgba(251,191,36,.55)}}
+  .wake-row.resume{border-color:rgba(251,191,36,.95);animation:zoha27Pulse 1.6s ease-in-out infinite}
+  @keyframes zoha27Pulse{0%,100%{box-shadow:0 0 0 rgba(251,191,36,0)}50%{box-shadow:0 0 26px rgba(251,191,36,.55)}}
   @media (prefers-reduced-motion:reduce){.wake-row.resume{animation:none}}
   .wake-btn{font-size:14px!important;font-weight:700!important;padding:10px 16px!important;white-space:nowrap}
   .wake-btn[aria-pressed="true"]{background:rgba(52,211,153,.30)!important;border-color:rgba(52,211,153,.9)!important;color:#d1fae5!important}
@@ -892,7 +892,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   .mic-label{display:block!important;margin-top:6px;font-size:12px;font-weight:600;letter-spacing:.02em;text-indent:0;text-transform:none;color:#ddd6fe;text-align:center;white-space:nowrap}
   @media (max-width:899px){.wake-row{border-radius:22px;padding:8px 10px}.wake-btn{font-size:13.5px!important;padding:9px 13px!important}.wake-note{font-size:12.5px;flex:1 1 100%}.wake-resume{font-size:13.5px}}
 
-  /* zoha26 mobile lite: no lag main — blur/shadow/decorative animation cut on phone */
+  /* zoha27 mobile lite: no lag main — blur/shadow/decorative animation cut on phone */
   @media (max-width:760px){
     *,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:auto!important}
     .app,.sheet,.card,.panel,.hud-card,.steps,.composer,.msg,.bubble,.brief-card,.plan-card,.eye-card,.call-card,.lock-card{box-shadow:none!important}
@@ -1506,7 +1506,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   var recognition = null;
   var listening = false;
   var wakeEnabled=false, wakePhase="off", wakeRec=null, wakeTimer=null, wakeErrors=0, ttsSeq=0, wakeLangFlip=false, lastHeard="", lastHeardAt=0;
-  var wakeRestartCount=0, wakeWatchdog=null, wakeHeardText="", wakeStatusMsg="", wakeResumeLabel="", wakeContinuousFailed=false, wakeEnabling=false; /* zoha26 */
+  var wakeRestartCount=0, wakeWatchdog=null, wakeHeardText="", wakeStatusMsg="", wakeResumeLabel="", wakeContinuousFailed=false, wakeEnabling=false; /* zoha27 */
   var aiHistory = []; // {role, content} for AI context only
   var pilotMode = false, pendingConfirm = null; // zoha15 pilot + risky-confirm state
 
@@ -1680,7 +1680,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       return /^[A-Z]/.test(w) ? hit.charAt(0).toUpperCase() + hit.slice(1) : hit;
     }).replace(/\s+/g, " ").trim();
   }
-  /* zoha26 voice: azhagaana mature Indian female mattum.
+  /* zoha27 voice: azhagaana mature Indian female mattum.
      Tier order: 0 ta-IN eligible female (Pallavi / Google Tamil),
      1 en-IN eligible female (Veena / Neerja / Heera, natural first),
      2 Indian voice, gender confirm panna mudiyala (least-bad Indian),
@@ -2173,7 +2173,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   var currentFont = "syncopate";
   function applyFont(id, announce){
     if(!FONTS[id]) id = "syncopate";
-    try{ /* zoha26: extra font families lazy-load on pick only */
+    try{ /* zoha27: extra font families lazy-load on pick only */
       var extra = { michroma:"Michroma", cinzel:"Cinzel:wght@600", audiowide:"Audiowide&family=Exo+2:wght@400;600" }[id];
       if(extra && !document.querySelector('link[data-zoha-font="'+id+'"]')){
         var fl = document.createElement("link"); fl.rel = "stylesheet"; fl.setAttribute("data-zoha-font", id);
@@ -2207,7 +2207,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     }catch(e){}
     applyFont(savedFont || "syncopate", false);
     var savedStyle=null; try{savedStyle=localStorage.getItem(LS.style);}catch(e){} applyStyle(savedStyle||"cinematic",false);
-    /* zoha26: identity thumbs lazy — customize open pannum podhu mattum load */
+    /* zoha27: identity thumbs lazy — customize open pannum podhu mattum load */
     window.__zohaLoadThumbs = function(){
       document.querySelectorAll("[data-identity-thumb]").forEach(function(im){
         if(im.getAttribute("src")) return;
@@ -3962,7 +3962,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     try{ var q = localStorage.getItem(LS_QUALITY);
       if(QUALITY[q] && (!mobile || localStorage.getItem("zoha_quality_manual")==="1")) return q; }catch(e){}
     var mem = navigator.deviceMemory || 0, cores = navigator.hardwareConcurrency || 0;
-    if(mobile) return "low"; /* zoha26: phone default lite, no lag main */
+    if(mobile) return "low"; /* zoha27: phone default lite, no lag main */
     if((navigator.connection && navigator.connection.saveData) || (mem && mem <= 2) || (cores && cores <= 2)) return "low";
     if(cores && cores <= 4) return "balanced";
     return "high";
@@ -4917,7 +4917,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   function normalizeWakeText(t){
     return String(t||"").toLowerCase().replace(/[.,!?;:'"()\[\]{}_\/\\|@#$%^&*+=<>~`]/g," ").replace(/-/g," ").replace(/\s+/g," ").trim();
   }
-  /* zoha26: broad wake match. Strong names work alone; weak mis-hearings
+  /* zoha27: broad wake match. Strong names work alone; weak mis-hearings
      (zoe/joe/soya...) need a greeting, so normal speech ("soya milk") never wakes her. */
   function matchWake(raw){
     var t = normalizeWakeText(raw);
@@ -4934,7 +4934,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     var rest = (m[2] || "").replace(/^(please|da|di|appa|amma)\s+/,"").trim();
     return { wake:m[1], command:rest };
   }
-  /* zoha26 owner gate decision (pure, node-testable): insufficient data NEVER blocks Ashik.
+  /* zoha27 owner gate decision (pure, node-testable): insufficient data NEVER blocks Ashik.
      Only a confident mismatch (enough frames, score < threshold-0.25) blocks.
      Near/below threshold: retry once, then allow the second attempt. */
   function ownerGateDecision(score, threshold, frames, retryUsed, monitorOn){
@@ -4951,7 +4951,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     catch(e){ return false; }
   }
   window.__zohaWakeTest = { matchWake:matchWake, normalizeWakeText:normalizeWakeText, ownerGateDecision:ownerGateDecision, isTouchMobile:isTouchMobile };
-  var LS_WAKE="zoha_wake_pref"; /* zoha26 persisted wake preference */
+  var LS_WAKE="zoha_wake_pref"; /* zoha27 persisted wake preference */
   function wakePrefOn(){ try{ return localStorage.getItem(LS_WAKE)==="on"; }catch(e){ return false; } }
   function setWakePref(on){ try{ localStorage.setItem(LS_WAKE, on?"on":"off"); }catch(e){} }
   function setWakeUI(){
@@ -5170,7 +5170,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   var ownerMonitorSkipLogged=false;
   function startOwnerMonitor(){
     if(ownerMonitor||!ownerOn()) return;
-    /* zoha26: phone-la ownerMonitor getUserMedia + SpeechRecognition rendu mic-um
+    /* zoha27: phone-la ownerMonitor getUserMedia + SpeechRecognition rendu mic-um
        sandai podum — adhanala touch/mobile-la monitor skip, gate ALLOW pannum. */
     if(isTouchMobile()){
       if(!ownerMonitorSkipLogged){ ownerMonitorSkipLogged=true;
@@ -5202,7 +5202,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   function verifyOwnerVoice(){
     if(!ownerOn()) return {ok:true,score:null,frames:0,monitor:false};
     var recent=ownerFrames.filter(function(x){return Date.now()-x.t<1900;}).map(function(x){return x.f;});
-    /* zoha26: frames podhala / monitor illa-na score null — gate ALLOW pannum, silent block illa */
+    /* zoha27: frames podhala / monitor illa-na score null — gate ALLOW pannum, silent block illa */
     if(!ownerMonitor || recent.length<6)
       return {ok:true,score:null,frames:recent.length,monitor:!!ownerMonitor,reason:"insufficient"};
     var feat=denoiseFeature(recent), data=ownerData();
@@ -5311,14 +5311,14 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     try{ rec = new SR(); }catch(e){ logStep("fail","Wake mic start panna mudiyala — marupadiyum try panren"); scheduleWakeRestart(mode,800); return; }
     wakeRec = rec;
     wakeRestartCount++;
-    /* zoha26: en-IN primary; ta-IN ovvoru 4th restart mattum (flip confusion illa) */
+    /* zoha27: en-IN primary; ta-IN ovvoru 4th restart mattum (flip confusion illa) */
     rec.lang = (mode==="wake" && wakeRestartCount%4===0) ? "ta-IN" : "en-IN";
     wakeLangFlip = rec.lang==="ta-IN";
     rec.interimResults = true;
     try{ rec.continuous = !wakeContinuousFailed; }catch(e){ rec.continuous = false; }
     rec.maxAlternatives = 5;
     var settled = false, startedAt = Date.now(), gotStart = false, gotResult = false, lastResultAt = 0;
-    /* zoha26 watchdog: start/result varala-na stuck rec-a kill panni restart (OFF aagadhu).
+    /* zoha27 watchdog: start/result varala-na stuck rec-a kill panni restart (OFF aagadhu).
        Result vandhutu irundha re-arm — continuous session stuck aanaalum kandupudikum. */
     function armWatchdog(){
       clearWakeWatchdog();
@@ -5350,7 +5350,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       if(heard && heard!==lastHeard && Date.now()-lastHeardAt>500){
         lastHeard=heard; lastHeardAt=Date.now();
         logStep("info","Kettadhu: “" + heard.slice(0,90) + "”");
-        showHeard(heard); /* zoha26: heard text pill-laye visible */
+        showHeard(heard); /* zoha27: heard text pill-laye visible */
       }
       if(mode==="wake"){
         for(var k=0;k<transcripts.length;k++){
@@ -5396,7 +5396,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
         reply("Mic permission kudukala Ashik. Browser settings-la indha site-ku Microphone Allow pannu, apram Retry button tap pannu. Illa mic button tap panni direct-a pesalam.", {speak:false});
         return;
       }
-      /* zoha26: network/no-speech/aborted/audio-capture — ON-laye retry, eppovum auto-OFF illa */
+      /* zoha27: network/no-speech/aborted/audio-capture — ON-laye retry, eppovum auto-OFF illa */
       wakeErrors++;
       if(err!=="no-speech" && err!=="aborted" && (wakeErrors===1 || wakeErrors%6===0))
         logStep("info","Wake mic problem: " + err + " — wake ON dhaan, marupadiyum try panren");
@@ -5413,7 +5413,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       clearWakeWatchdog();
       listening = false; micBtn.classList.remove("listening");
       if(!wakeEnabled || settled) return;
-      if(wakePhase===mode) scheduleWakeRestart(mode, 120); /* zoha26: gap 250 -> 120ms */
+      if(wakePhase===mode) scheduleWakeRestart(mode, 120); /* zoha27: gap 250 -> 120ms */
     };
     try{ rec.start(); }
     catch(e){
@@ -5449,7 +5449,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       if(!opts.auto) reply("Indha browser-la wake word support illa Ashik. Chrome-la open panna Hi Zoha kekuren work aagum. Illa mic button tap panni direct-a pesalam.");
       return;
     }
-    setWakePref(true); /* zoha26: pref persist — reload apramum resume banner varum */
+    setWakePref(true); /* zoha27: pref persist — reload apramum resume banner varum */
     wakeEnabling = true;
     stopSpeaking();
     if(listening && recognition){ try{ recognition.stop(); }catch(e){} }
@@ -5472,7 +5472,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       logStep("fail","Wake mic permission illa"+((err&&err.name)?" ("+err.name+")":"")+" — retry banner kaatiten");
       if(!opts.auto) reply("Mic permission kudukala Ashik. Site settings-la Microphone Allow pannitu Retry tap pannu. Permission kudutha dhaan Hi Zoha kekka mudiyum.", {speak:false});
     }
-    /* zoha26 permission pre-check: clear Tanglish error + retry button */
+    /* zoha27 permission pre-check: clear Tanglish error + retry button */
     if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){
       navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
         stream.getTracks().forEach(function(tr){ tr.stop(); });
@@ -5497,7 +5497,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   document.addEventListener("visibilitychange", function(){
     if(!document.hidden && wakeEnabled && wakePhase==="wake" && !wakeRec) startWakeRecognition("wake");
   });
-  /* zoha26: pref ON-na load-laye auto-enable try; browser gesture/permission block panna
+  /* zoha27: pref ON-na load-laye auto-enable try; browser gesture/permission block panna
      prominent resume banner + first tap anywhere (wake/mic button thavira, double-toggle
      avoid panna) auto-enable. Honest: tap illaama mic start panna browser vidaadhu. */
   (function initWakePref(){
@@ -5539,7 +5539,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     recognition.lang = "en-IN"; // mic Tanglish, reply-um Tanglish mattum dhaan
     recognition.interimResults = true;
     recognition.continuous = false;
-    recognition.maxAlternatives = 5; /* zoha26 mic fallback */
+    recognition.maxAlternatives = 5; /* zoha27 mic fallback */
     var finalText = "";
 
     recognition.onstart = function(){
@@ -5832,7 +5832,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     var q=window.__zohaQuality||{}; var minGap = stName === "idle" ? (q.idleGap||50) : (q.activeGap||33); /* capped fps: zero-lag, low RAM/battery */
     if(ts - lastDraw < minGap) return;
     var dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
-    /* zoha26 adaptive: slow frames -> cut quality automatically */
+    /* zoha27 adaptive: slow frames -> cut quality automatically */
     if(lastDraw){ gapSum += ts - lastDraw; gapN++;
       if(gapN >= 24){ var avgGap = gapSum / gapN; gapSum = 0; gapN = 0;
         var qq = window.__zohaQuality;
