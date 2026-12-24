@@ -6667,7 +6667,7 @@ header{position:fixed!important;top:0;left:0;right:0;height:58px;min-height:58px
     var expandTarget = (reactorEl && reactorEl.getAttribute("data-system-check") === "checking") ? (reduced ? 1.07 : 1.16) : 1;
     orbExpand += (expandTarget - orbExpand) * (reduced ? 1 : 0.055);
     if(Math.abs(expandTarget - orbExpand) < 0.002) orbExpand = expandTarget;
-    var R = Math.min(orbW, orbH) * 0.355 * orbExpand;
+    var R = Math.min(orbW, orbH) * 0.40 * orbExpand; /* zoha40 sphere 60-70% visual */
     var pulse = 1 + (reduced ? 0 : motion.pulseAmp * Math.sin(t * 0.001 * motion.pulseHz));
     /* centre glow */
     var glow = octx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.45);
