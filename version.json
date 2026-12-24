@@ -1,9 +1,9 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "5.4",
-  "versionCode": 42,
-  "versionName": "5.1",
-  "website_version": "zoha50",
-  "notes": "Azii Zoha zoha50: auto wake ON on open, continuous conversation reply->listen no mic tap, clap wake, email check/draft honest route, website ready build command, speaking wide+swirl, exact reference UI, zero lag free."
+  "laptop_version": "5.5",
+  "versionCode": 43,
+  "versionName": "5.2",
+  "website_version": "zoha51",
+  "notes": "Azii Zoha zoha51: exact Aurora reference composition, steps hidden idle only real task steps auto-hide, clear 2.9s cinematic entrance gather swirl widen settle, speaking wide+swirl clearer, continuous talk, zero lag free."
 }

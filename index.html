@@ -1361,6 +1361,38 @@ body.zoha-enter .top-hud{animation:zohaHudIn .9s .55s both}
 body.zoha-enter .step-panel{animation:zohaHudIn .9s .85s both}
 body.zoha-enter .lower{animation:zohaHudIn .9s 1.1s both}
 @media(prefers-reduced-motion:reduce){body.zoha-enter .hero .core-img,body.zoha-enter header,body.zoha-enter .top-hud,body.zoha-enter .step-panel,body.zoha-enter .lower{animation:none!important}}
+</style><style>/* zoha51 exact Aurora reference composition + steps idle hidden + clear cinematic entrance/speaking, transform only zero lag */
+.hero{width:min(84dvh,54vw)!important;top:47%!important;left:50%!important}
+.hero::before{content:"";position:absolute;inset:-7%;border-radius:50%;border:1px solid rgba(147,197,253,.34);pointer-events:none}
+.hero::after{display:none!important}
+header{padding:20px 3.2vw 0!important}
+.brand h1{font-size:14px!important;letter-spacing:.52em!important;font-weight:300!important}
+.head-actions .customize-btn{min-width:0!important;padding:0 14px!important;font-weight:300!important;opacity:.82}
+.top-hud{left:3.2vw!important;top:10.5dvh!important}
+.hud-time{font-size:clamp(42px,3.4vw,58px)!important;font-weight:200!important;line-height:1!important}
+.hud-date{font-size:11px!important;letter-spacing:.32em!important;margin-top:10px!important}
+.hud-weather{margin-top:18px!important}
+.hud-weather .w-main{font-size:11.5px!important;letter-spacing:.14em!important}
+.step-panel{right:3.2vw!important;top:27dvh!important;width:min(320px,19vw)!important;max-height:44dvh!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateX(14px);transition:opacity .45s ease,transform .45s ease,visibility .45s}
+.step-panel.zoha-steps-live{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none}
+.step-head{font-size:11px!important;letter-spacing:.32em!important;padding-bottom:10px!important}
+.step-panel li{font-size:12.5px!important;font-weight:300!important;padding:11px 2px!important}
+.lower{bottom:2.4dvh!important;width:min(600px,94vw)!important;gap:5px!important}
+.mic-row{order:1!important}.mic-btn{width:68px!important;height:68px!important}
+.status{order:2!important;font-size:18px!important;letter-spacing:.18em!important;font-weight:300!important}
+.latest{order:3!important;font-size:12px!important;opacity:.82!important}
+@keyframes zoha51Enter{0%{transform:scale(.26,.26) rotate(-30deg);opacity:0}26%{transform:scale(.68,.66) rotate(-12deg);opacity:.85}50%{transform:scale(1.30,1.14) rotate(6deg);opacity:1}70%{transform:scale(.93,.95) rotate(-3deg)}86%{transform:scale(1.08,1.04) rotate(1.4deg)}100%{transform:scale(1,1) rotate(0);opacity:1}}
+@keyframes zoha51Speak{0%{transform:scale(1,1) rotate(-2.8deg)}55%{transform:scale(1.30,1.15) rotate(2.8deg)}100%{transform:scale(1.14,1.07) rotate(-1deg)}}
+@keyframes zoha51Listen{0%{transform:scale(1,1) rotate(-1.6deg)}100%{transform:scale(1.17,1.10) rotate(1.6deg)}}
+body.zoha-enter .hero .core-img{animation:zoha51Enter 2.9s cubic-bezier(.16,1,.3,1) both!important;will-change:transform,opacity}
+body.zoha-enter header{animation:zohaHudIn 1s 1.15s both}
+body.zoha-enter .top-hud{animation:zohaHudIn 1s 1.45s both}
+body.zoha-enter .lower{animation:zohaHudIn 1s 1.85s both}
+body.zoha-enter .step-panel{animation:none!important}
+.hero[data-state="speaking"] .core-img,body[data-zoha-state="speaking"] .core-img{animation:zoha51Speak .75s ease-in-out infinite alternate!important;will-change:transform!important}
+.hero[data-state="listening"] .core-img,body[data-zoha-state="listening"] .core-img{animation:zoha51Listen 1.05s ease-in-out infinite alternate!important;will-change:transform!important}
+@media(max-width:899px){.hero{width:min(118vw,66dvh)!important;top:44%!important}.top-hud{left:16px!important;top:74px!important}.hud-time{font-size:36px!important}.step-panel{right:12px!important;top:20dvh!important;width:150px!important}.mic-btn{width:62px!important;height:62px!important}.status{font-size:15px!important}}
+@media(prefers-reduced-motion:reduce){body.zoha-enter .hero .core-img,body.zoha-enter header,body.zoha-enter .top-hud,body.zoha-enter .lower,.hero .core-img{animation:none!important}}
 </style></head>
 <body>
 <button id="briefBtn" type="button" aria-expanded="false" aria-controls="briefSheet" aria-label="Morning Brief dashboard open pannu"><span class="sun" aria-hidden="true">☀</span><span>Morning Brief</span></button>
@@ -2137,8 +2169,19 @@ body.zoha-enter .lower{animation:zohaHudIn .9s 1.1s both}
 
   /* ---------- real step log (only actual events, no fake steps) ---------- */
   var stepListEl = $("stepList");
+  var zohaStepHideTimer=null;
+  function zohaStepsShow(){
+    var p=document.querySelector(".step-panel"); if(!p) return;
+    p.classList.add("zoha-steps-live");
+    if(zohaStepHideTimer) clearTimeout(zohaStepHideTimer);
+    zohaStepHideTimer=setTimeout(function(){ p.classList.remove("zoha-steps-live"); },10000);
+  }
   function logStep(kind, text){
     if(!stepListEl) return;
+    var _t=String(text||"");
+    /* zoha51: entrance/wake/clap/continuous/heard logs steps-la kaatadha — idle exact reference, clutter illa */
+    if(/^(Entrance|Wake mode|Wake word|Wake mic|Wake pref|Wake:|Wake command|Clap wake|Clap sound|Rendu clap|Continuous conversation|Continuous mic|Command kekuren|Kettadhu:|First tap|Voice-la pesuren)/i.test(_t)) return;
+    zohaStepsShow();
     var ph = stepListEl.querySelector("[data-placeholder]");
     if(ph) ph.remove();
     var li = document.createElement("li");
@@ -2162,6 +2205,7 @@ body.zoha-enter .lower{animation:zohaHudIn .9s 1.1s both}
     li.setAttribute("data-kind","info"); li.setAttribute("data-placeholder","1");
     li.innerHTML = '<span class="st-ic">•</span><span>Command kudutha, nadakkura real steps inga varum.</span>';
     stepListEl.appendChild(li);
+    var _p=document.querySelector(".step-panel"); if(_p) _p.classList.remove("zoha-steps-live");
   });
 
   /* ---------- Tanglish only + speech out (female ta-IN/en-IN, Hindi never) ---------- */
@@ -6814,7 +6858,7 @@ body.zoha-enter .lower{animation:zohaHudIn .9s 1.1s both}
   /* zoha50 entrance once, then class remove = idle static zero loop */
   try{ if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
     document.body.classList.add("zoha-enter");
-    setTimeout(function(){ document.body.classList.remove("zoha-enter"); logStep("ok","Entrance mudinjiduchu — idle static, lag illa"); }, 2350);
+    setTimeout(function(){ document.body.classList.remove("zoha-enter"); }, 3000);
   }}catch(e){}
 })();
 </script>
