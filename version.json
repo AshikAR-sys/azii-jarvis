@@ -1,9 +1,9 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "4.9",
-  "versionCode": 37,
-  "versionName": "4.6",
-  "website_version": "zoha41",
-  "notes": "Azii Zoha zoha41: particle ORB sphere hero, Z subtle inside only, no rings, readable right steps, minimal bottom no overlap, no canvas edge. Phone v4.6/code37 idle 0 loop, laptop v4.9 capped. Zero cost, low RAM, no lag."
+  "laptop_version": "5.0",
+  "versionCode": 38,
+  "versionName": "4.7",
+  "website_version": "zoha42",
+  "notes": "Azii Zoha zoha42 approved pics exact: huge dense particle sphere + elegant Z Aurora/Bloom/Orbit, black space, thin HUD, speaking/listening expand pulse wave + colour swirl capped, idle static zero lag. Phone v4.7/code38, laptop v5.0. Zero cost."
 }
