@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha16" />
+<meta name="azii-version" content="zoha17" />
 <meta name="theme-color" content="#000000" />
 <!-- System check modal: scrollable list, HUD/steps/input overlap aagadhu -->
 <section class="sheet system-sheet" id="systemSheet" role="dialog" aria-modal="true" aria-labelledby="systemTitle" hidden>
@@ -21,7 +21,7 @@
 
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha16"){q.set("v","zoha16");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha17"){q.set("v","zoha17");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -764,6 +764,17 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       <a class="open-link" href="https://build.nvidia.com" target="_blank" rel="noopener noreferrer">NVIDIA free key ↗</a>
     </div>
   </div>
+  <h3>En Voice Mattum (Owner Voice)</h3>
+  <p class="hint">Ashik, un voice-a enroll panna, wake/command un voice-ku mattum respond pannum. Vera voice-na ignore pannidum. Voiceprint indha browser-la mattum dhaan save aagum, upload aagadhu. Evlo sound irundhalum work panna max robust-a pannirukken, aana 100% guarantee kedayaadhu — extreme noise, similar voice, recording playback sila time fool pannalam, illa un voice-a reject-um pannalam. Idhu convenience lock dhaan, bank security illa.</p>
+  <div class="menu-row">
+    <button class="toggle" id="ownerVoiceToggle" type="button" role="switch" aria-checked="false" aria-label="Owner voice mattum on or off"><span class="track" aria-hidden="true"></span> En voice mattum</button>
+    <button class="toggle" id="ownerEnrollBtn" type="button">🎙 En voice enroll pannu</button>
+    <button class="toggle" id="ownerDeleteBtn" type="button">Voiceprint delete pannu</button>
+    <label class="lang-wrap">Strictness (threshold) <span id="ownerThresholdVal">0.72</span>
+      <input type="range" id="ownerThreshold" min="0.55" max="0.90" step="0.01" value="0.72" aria-label="Owner voice threshold">
+    </label>
+  </div>
+  <div class="sheet-msg" id="ownerVoiceMsg" role="status"></div>
   <div class="warn-box"><b>Mukkiyam Ashik:</b> key-a chat-layum screenshot-layum share pannaadha — inga mattum dhaan paste pannanum. Madrasa PIN, phone number maathiri private details AI-ku poda koodadhu.</div>
   <div class="sheet-actions">
     <button class="btn-primary" id="saveKeysBtn" type="button">Save pannu</button>
@@ -3027,7 +3038,179 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       if(wakeEnabled && wakePhase===mode) startWakeRecognition(mode);
     }, delay || 400);
   }
+
+  /* ---------- owner voice: local voiceprint, upload illa ----------
+     Spectral-band features (24 log bands) cosine match. Convenience lock
+     mattum dhaan, bank security illa. */
+  var LS_OWNER="zoha_owner_voiceprint", LS_OWNER_ON="zoha_owner_voice_on", LS_OWNER_TH="zoha_owner_threshold";
+  var ownerMonitor=null, ownerFrames=[], ownerEnrolling=false;
+  function ownerData(){ try{ var v=JSON.parse(localStorage.getItem(LS_OWNER)||"null");
+    if(v&&v.length===24) return {v:v,samples:[v],th:ownerThreshold()};
+    if(v&&v.v&&v.v.length===24) return v; return null; }catch(e){ return null; } }
+  function ownerPrint(){ var d=ownerData(); return d?d.v:null; }
+  function ownerOn(){ return localStorage.getItem(LS_OWNER_ON)==="1" && !!ownerPrint(); }
+  function ownerThreshold(){ var t=parseFloat(localStorage.getItem(LS_OWNER_TH)||"0.72"); return isFinite(t)?Math.min(.9,Math.max(.55,t)):.72; }
+  function ownerMsg(t){ var el=$("ownerVoiceMsg"); if(el) el.textContent=t; }
+  function refreshOwnerUI(){
+    var tg=$("ownerVoiceToggle"), th=$("ownerThreshold"), tv=$("ownerThresholdVal");
+    if(tg) tg.setAttribute("aria-checked", ownerOn()?"true":"false");
+    if(th) th.value=String(ownerThreshold());
+    if(tv) tv.textContent=ownerThreshold().toFixed(2);
+    ownerMsg(ownerPrint() ? ("Voiceprint save aayiruku Ashik. Owner voice "+(ownerOn()?"ON — un voice mattum dhaan respond pannum.":"OFF — ellar voice-kum respond pannum.")) : "Innum enroll pannala Ashik. Enroll panna 5 thadava 'Hi Zoha' sollanum — normal, saththama, medhuva, konjam dhoorathula irundhu, marupadiyum normal.");
+  }
+  function bandFeature(freq, sampleRate){
+    var bands=24, out=[], i, b;
+    for(b=0;b<bands;b++){
+      var lo=100*Math.pow(40,b/bands), hi=100*Math.pow(40,(b+1)/bands);
+      var i0=Math.max(1,Math.floor(lo/(sampleRate/2)*freq.length)), i1=Math.max(i0+1,Math.floor(hi/(sampleRate/2)*freq.length));
+      var sum=0; for(i=i0;i<i1&&i<freq.length;i++) sum+=freq[i];
+      out.push(Math.log(1+sum/Math.max(1,i1-i0)));
+    }
+    var mean=out.reduce(function(a,x){return a+x;},0)/bands;
+    out=out.map(function(x){return x-mean;});
+    var norm=Math.sqrt(out.reduce(function(a,x){return a+x*x;},0))||1;
+    return out.map(function(x){return x/norm;});
+  }
+  function avgFeature(frames){
+    if(!frames.length) return null;
+    var out=new Array(24).fill(0);
+    frames.forEach(function(f){ f.forEach(function(x,i){ out[i]+=x/frames.length; }); });
+    var norm=Math.sqrt(out.reduce(function(a,x){return a+x*x;},0))||1;
+    return out.map(function(x){return x/norm;});
+  }
+  function cosine(a,b){ if(!a||!b) return 0; var s=0; for(var i=0;i<24;i++) s+=a[i]*b[i]; return s; }
+  function captureFeature(ms){
+    return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}}).then(function(stream){
+      return new Promise(function(resolve){
+        var AC=window.AudioContext||window.webkitAudioContext;
+        if(!AC){ stream.getTracks().forEach(function(t){t.stop();}); resolve(null); return; }
+        var ctx=new AC(), src=ctx.createMediaStreamSource(stream), an=ctx.createAnalyser();
+        an.fftSize=2048; src.connect(an);
+        var freq=new Uint8Array(an.frequencyBinCount), frames=[], energy=0;
+        var iv=setInterval(function(){ an.getByteFrequencyData(freq);
+          var e=0; for(var i=2;i<120;i++) e+=freq[i]; energy=Math.max(energy,e/118);
+          frames.push(bandFeature(freq,ctx.sampleRate)); },50);
+        setTimeout(function(){ clearInterval(iv); stream.getTracks().forEach(function(t){t.stop();});
+          try{ctx.close();}catch(e){}
+          resolve(energy<10?null:denoiseFeature(frames)); },ms);
+      });
+    }).catch(function(){ return null; });
+  }
+  function denoiseFeature(frames){
+    // Spectral subtraction: ovvoru band-layum noise floor (10th percentile) kazhichu, voice frames mattum average
+    if(!frames.length) return null;
+    var floor=[];
+    for(var b=0;b<24;b++){ var col=frames.map(function(f){return f[b];}).sort(function(x,y){return x-y;});
+      floor.push(col[Math.floor(col.length*0.1)]||0); }
+    var loud=frames.filter(function(f){ var e=0; for(var i=0;i<24;i++) e+=Math.max(0,f[i]-floor[i]); return e>0.25; });
+    var use=loud.length>=3?loud:frames;
+    var cleaned=use.map(function(f){ var o=f.map(function(x,i){return x-floor[i]*0.5;}); var m=o.reduce(function(a,x){return a+x;},0)/24; o=o.map(function(x){return x-m;});
+      var n=Math.sqrt(o.reduce(function(a,x){return a+x*x;},0))||1; return o.map(function(x){return x/n;}); });
+    return avgFeature(cleaned);
+  }
+  function enrollOwnerVoice(){
+    if(ownerEnrolling) return;
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ ownerMsg("Indha browser-la mic capture support illa Ashik, Chrome-la try pannu."); return; }
+    ownerEnrolling=true;
+    var samples=[], n=0;
+    var prompts=["normal-a 'Hi Zoha' sollu","konjam saththama 'Hi Zoha' sollu","medhuva 'Hi Zoha' sollu","phone-a konjam dhooram vechu 'Hi Zoha' sollu","marupadiyum normal-a 'Hi Zoha' sollu"];
+    function next(){
+      n++;
+      ownerMsg("Sample "+n+" of 5 — "+prompts[n-1]+" Ashik…");
+      logStep("run","Owner voice enroll sample "+n+" of 5 — "+prompts[n-1]);
+      captureFeature(1700).then(function(f){
+        if(f) samples.push(f);
+        if(n<5){ setTimeout(next,700); return; }
+        ownerEnrolling=false;
+        if(samples.length<3){ ownerMsg("Voice clear-a kekala Ashik. Quiet place-la, mic kitta pesi marupadiyum enroll pannu."); logStep("fail","Owner enroll fail — voice clear-a kekala"); return; }
+        var round=function(v){return v.map(function(x){return Math.round(x*10000)/10000;});};
+        var sims=[]; for(var i=0;i<samples.length;i++) for(var j=i+1;j<samples.length;j++) sims.push(cosine(samples[i],samples[j]));
+        var minSim=sims.length?Math.min.apply(null,sims):0.8;
+        var adaptive=Math.min(0.85,Math.max(0.55,minSim-0.10));
+        var data={v:round(avgFeature(samples)),samples:samples.map(round),th:Math.round(adaptive*100)/100};
+        try{ localStorage.setItem(LS_OWNER,JSON.stringify(data)); localStorage.setItem(LS_OWNER_ON,"1");
+             localStorage.setItem(LS_OWNER_TH,String(data.th)); }catch(e){}
+        refreshOwnerUI();
+        ownerMsg("Enroll mudinjiduchu Ashik ✅ Ippo un voice mattum dhaan wake/command respond pannum. Voiceprint indha browser-la mattum, upload illa.");
+        logStep("ok","Owner voice enroll mudinjiduchu — un voice mattum respond pannum");
+        if(wakeEnabled) startOwnerMonitor();
+      });
+    }
+    next();
+  }
+  function startOwnerMonitor(){
+    if(ownerMonitor||!ownerOn()) return;
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) return;
+    navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}}).then(function(stream){
+      var AC=window.AudioContext||window.webkitAudioContext; if(!AC){stream.getTracks().forEach(function(t){t.stop();});return;}
+      var ctx=new AC(), src=ctx.createMediaStreamSource(stream), an=ctx.createAnalyser();
+      an.fftSize=2048; src.connect(an);
+      var freq=new Uint8Array(an.frequencyBinCount);
+      ownerFrames=[];
+      var iv=setInterval(function(){ an.getByteFrequencyData(freq);
+        ownerFrames.push({t:Date.now(),f:bandFeature(freq,ctx.sampleRate)});
+        var cut=Date.now()-2600; while(ownerFrames.length&&ownerFrames[0].t<cut) ownerFrames.shift();
+      },50);
+      ownerMonitor={stream:stream,ctx:ctx,iv:iv};
+    }).catch(function(){ logStep("fail","Owner voice monitor mic permission illa"); });
+  }
+  function stopOwnerMonitor(){
+    if(!ownerMonitor) return;
+    clearInterval(ownerMonitor.iv);
+    ownerMonitor.stream.getTracks().forEach(function(t){t.stop();});
+    try{ownerMonitor.ctx.close();}catch(e){}
+    ownerMonitor=null; ownerFrames=[];
+  }
+  function verifyOwnerVoice(){
+    if(!ownerOn()) return {ok:true,score:null};
+    var recent=ownerFrames.filter(function(x){return Date.now()-x.t<1900;}).map(function(x){return x.f;});
+    if(recent.length<6) return {ok:false,score:0,reason:"voice sample podhala"};
+    var feat=denoiseFeature(recent), data=ownerData();
+    var scores=(data.samples||[data.v]).map(function(t){return cosine(feat,t);}).sort(function(a,b){return b-a;});
+    var score=0.6*scores[0]+0.4*(scores[1]!==undefined?scores[1]:scores[0]); // multi-template match
+    return {ok:score>=ownerThreshold(),score:score};
+  }
+  var ownerRetryUsed=false;
+  function ownerGate(){
+    var v=verifyOwnerVoice();
+    if(v.ok){ ownerRetryUsed=false; if(v.score!==null) logStep("ok","Owner voice match aachu ("+v.score.toFixed(2)+")"); return true; }
+    if(v.score && v.score>=ownerThreshold()-0.08 && !ownerRetryUsed){
+      ownerRetryUsed=true;
+      logStep("info","Voice close-a iruku, clear-a kekala — marupadiyum Hi Zoha sollu Ashik");
+      speak("Ashik, clear-a kekala. Marupadiyum Hi Zoha sollu.",function(){ if(wakeEnabled) startWakeRecognition("wake"); });
+      return false;
+    }
+    ownerRetryUsed=false;
+    logStep("fail","Vera voice, ignore panniten (match "+(v.score?v.score.toFixed(2):"0")+", threshold "+ownerThreshold().toFixed(2)+")");
+    return false;
+  }
+  (function bindOwnerUI(){
+    var tg=$("ownerVoiceToggle"), en=$("ownerEnrollBtn"), del=$("ownerDeleteBtn"), th=$("ownerThreshold");
+    if(tg) tg.addEventListener("click",function(){
+      if(!ownerPrint()){ ownerMsg("First enroll pannu Ashik, apram ON pannalam."); return; }
+      var on=localStorage.getItem(LS_OWNER_ON)==="1";
+      try{localStorage.setItem(LS_OWNER_ON,on?"0":"1");}catch(e){}
+      refreshOwnerUI();
+      if(!on&&wakeEnabled) startOwnerMonitor(); if(on) stopOwnerMonitor();
+      logStep("info","Owner voice mattum "+(on?"OFF":"ON")+" panniten");
+    });
+    if(en) en.addEventListener("click",enrollOwnerVoice);
+    if(del) del.addEventListener("click",function(){
+      try{localStorage.removeItem(LS_OWNER);localStorage.setItem(LS_OWNER_ON,"0");}catch(e){}
+      stopOwnerMonitor(); refreshOwnerUI();
+      ownerMsg("Voiceprint delete panniten Ashik. Ippo ellar voice-kum respond pannum.");
+      logStep("info","Owner voiceprint delete panniten");
+    });
+    if(th) th.addEventListener("input",function(){
+      try{localStorage.setItem(LS_OWNER_TH,th.value);}catch(e){}
+      var tv=$("ownerThresholdVal"); if(tv) tv.textContent=parseFloat(th.value).toFixed(2);
+    });
+    refreshOwnerUI();
+  })();
+  window.__zohaOwnerTest={cosine:cosine,bandFeature:bandFeature,avgFeature:avgFeature,denoiseFeature:denoiseFeature,verifyOwnerVoice:verifyOwnerVoice,ownerOn:ownerOn};
+
   function wakeHeard(command){
+    if(!ownerGate()){ wakePhase="wake"; scheduleWakeRestart("wake",400); return; }
     stopWakeRecognition();
     wakeErrors = 0;
     logStep("ok","Wake word kettuchu: Hi Zoha");
@@ -3091,6 +3274,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
         if(event.results[a].isFinal){
           var cmd = (event.results[a][0].transcript || "").trim();
           if(cmd){
+            if(!ownerGate()){ settled=true; stopWakeRecognition(); wakePhase="wake"; scheduleWakeRestart("wake",400); return; }
             settled = true;
             stopWakeRecognition();
             var hit2 = matchWake(cmd);
@@ -3159,6 +3343,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     function go(){
       wakeEnabled = true; wakePhase="wake"; wakeErrors=0; setWakeUI();
       logStep("ok","Wake mode ON — Hi Zoha kekuren");
+      startOwnerMonitor();
       setState("listening","Hi Zoha kekuren Ashik","“Hi Zoha” sollu");
       startWakeRecognition("wake");
     }
@@ -3173,7 +3358,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     }else go();
   }
   function disableWake(reason){
-    wakeEnabled=false; wakePhase="off"; stopWakeRecognition(); setWakeUI();
+    wakeEnabled=false; wakePhase="off"; stopWakeRecognition(); stopOwnerMonitor(); setWakeUI();
     listening=false; micBtn.classList.remove("listening");
     logStep("info", reason || "Wake mode OFF panniten");
     if(!busy) idleStatus();
