@@ -7,13 +7,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha45" />
+<meta name="azii-version" content="zoha46" />
 <meta name="theme-color" content="#150826" />
 
 
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha45"){q.set("v","zoha45");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha46"){q.set("v","zoha46");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -26,12 +26,12 @@ var st=localStorage.getItem("jarvis_style");
 if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.setAttribute("data-style",st);
 }catch(e){}})();
 </script>
-<link rel="icon" type="image/png" href="/api/icon?v=zoha45" />
+<link rel="icon" type="image/png" href="/api/icon?v=zoha46" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Azii Zoha" />
-<link rel="apple-touch-icon" href="/api/icon?v=zoha45" />
+<link rel="apple-touch-icon" href="/api/icon?v=zoha46" />
 <title>Azii Zoha</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1301,6 +1301,28 @@ header{height:64px!important;padding:18px 3.2vw 0!important}
  .step-panel li,.step-panel .step-item{font-size:10px!important;padding:8px 1px!important}
  .lower{bottom:18px!important}.mic-btn{width:64px!important;height:64px!important}
 }
+</style><style>/* zoha46 approved-pic exact: smaller soft orb, thin HUD, no overlap/clip, zero-lag */
+.hero{top:44%!important;width:min(55dvh,34vw)!important}
+.hero .core-img{opacity:.97!important;mask-image:radial-gradient(circle,#000 50%,rgba(0,0,0,.72) 66%,rgba(0,0,0,.28) 80%,transparent 92%)!important;-webkit-mask-image:radial-gradient(circle,#000 50%,rgba(0,0,0,.72) 66%,rgba(0,0,0,.28) 80%,transparent 92%)!important}
+.brand h1{font-size:13px!important;font-weight:300!important}
+.head-actions{display:flex!important;gap:10px!important;align-items:center!important}
+.head-actions .icon-btn{flex:none!important}
+.head-actions .customize-btn{width:auto!important;min-width:124px!important;height:36px!important;padding:0 16px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;border-radius:999px!important;white-space:nowrap!important;overflow:visible!important}
+.customize-btn svg{display:none!important}
+.top-hud{top:12dvh!important}
+.hud-time{font-size:30px!important;font-weight:300!important;letter-spacing:.02em!important}
+.hud-date{font-size:10px!important;font-weight:300!important;margin-top:7px!important}
+.hud-weather{margin-top:14px!important;opacity:.8!important}
+.hud-weather .w-main{font-size:13px!important;font-weight:400!important;letter-spacing:.06em!important}
+.hud-weather .w-sub{font-size:9px!important;font-weight:300!important;opacity:.65!important}
+.step-panel{top:29dvh!important;width:min(300px,18vw)!important;max-height:42dvh!important}
+.step-panel li,.step-panel .step-item{font-size:12.5px!important;font-weight:300!important;padding:11px 2px!important}
+.lower{bottom:24px!important;gap:6px!important}
+.mic-btn{width:62px!important;height:62px!important}
+.status{font-size:13px!important;letter-spacing:.28em!important}
+.latest{font-size:12.5px!important;font-weight:300!important;max-height:20px!important;line-height:20px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;text-align:center!important}
+.mic-label{display:none!important}
+@media(max-width:899px){.hero{width:min(88vw,50dvh)!important;top:42%!important}.hud-time{font-size:24px!important}.top-hud{top:76px!important}.step-panel{top:20dvh!important;width:132px!important}.head-actions .customize-btn{min-width:104px!important;padding:0 12px!important}.lower{bottom:20px!important}.mic-btn{width:58px!important;height:58px!important}}
 </style></head>
 <body>
 <button id="briefBtn" type="button" aria-expanded="false" aria-controls="briefSheet" aria-label="Morning Brief dashboard open pannu"><span class="sun" aria-hidden="true">☀</span><span>Morning Brief</span></button>
@@ -6675,8 +6697,7 @@ header{height:64px!important;padding:18px 3.2vw 0!important}
   idleStatus();
   var keyReady = hasAnyKey();
   addMsg("zoha",
-    "Vanakkam Ashik, naan **Azii Zoha**. Mic tap panni pesalam, illa type pannalam. **Help** nu sonna list kaatren." +
-    (keyReady ? " AI brain connect aayiruku, kelvi kelu." : ""),
+    "Vanakkam Ashik! Sollu, enna pannanum?",
     { noScroll:true }
   );
 })();
