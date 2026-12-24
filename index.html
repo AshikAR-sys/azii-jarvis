@@ -7,11 +7,21 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha15" />
+<meta name="azii-version" content="zoha16" />
 <meta name="theme-color" content="#000000" />
+<!-- System check modal: scrollable list, HUD/steps/input overlap aagadhu -->
+<section class="sheet system-sheet" id="systemSheet" role="dialog" aria-modal="true" aria-labelledby="systemTitle" hidden>
+  <div class="grab" aria-hidden="true"></div>
+  <h2 id="systemTitle">◉ SYSTEM CHECK
+    <button class="close-x" type="button" data-close aria-label="System check close pannu">✕</button>
+  </h2>
+  <div class="sys-summary" id="sysSummary" role="status">Check start aagudhu Ashik…</div>
+  <ol class="sys-list" id="sysList" aria-live="polite" aria-label="System check results"></ol>
+</section>
+
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha15"){q.set("v","zoha15");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha16"){q.set("v","zoha16");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -506,6 +516,28 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   .brief-focus-row .brief-mini-btn{margin-top:10px}
   #briefFocusMsg{margin-top:10px;font-size:13px;color:var(--ok)}
 
+
+  /* zoha16 system check modal: clean scrollable, no overlap with HUD/steps/input */
+  .system-sheet{width:min(640px,100%);max-height:88dvh;display:flex;flex-direction:column;overflow:hidden}
+  .system-sheet h2{flex:none}
+  .sys-summary{flex:none;margin:4px 0 12px;padding:13px 15px;border:1px solid var(--line);border-radius:16px;background:rgba(0,0,0,.32);font:600 15px/1.5 var(--font-ui);color:var(--text)}
+  .sys-summary small{display:block;margin-top:3px;font-weight:500;font-size:12.5px;color:var(--muted)}
+  .sys-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;list-style:none;margin:0;padding:2px 4px 8px 0;display:flex;flex-direction:column;gap:8px;scrollbar-width:thin}
+  .sys-item{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.035);min-width:0}
+  .sys-ic{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:rgba(255,255,255,.08);color:var(--muted)}
+  .sys-item[data-status="pass"] .sys-ic{background:rgba(52,211,153,.18);color:#34d399}
+  .sys-item[data-status="fail"] .sys-ic{background:rgba(251,113,133,.18);color:#fb7185}
+  .sys-item[data-status="limited"] .sys-ic{background:rgba(251,191,36,.18);color:#fbbf24}
+  .sys-item[data-status="running"] .sys-ic{background:rgba(var(--accent2-rgb),.18);color:var(--accent2)}
+  .sys-body{flex:1;min-width:0}
+  .sys-name{font:600 14.5px/1.35 var(--font-ui);color:var(--heading);overflow-wrap:anywhere}
+  .sys-detail{margin-top:2px;font:500 13px/1.5 var(--font-ui);color:var(--muted);overflow-wrap:anywhere}
+  .sys-badge{flex:none;font:700 10.5px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+  .sys-item[data-status="pass"] .sys-badge{color:#34d399}
+  .sys-item[data-status="fail"] .sys-badge{color:#fb7185}
+  .sys-item[data-status="limited"] .sys-badge{color:#fbbf24}
+  @media(min-width:900px){.system-sheet{width:min(680px,94vw);bottom:50%;transform:translate(-50%,58%);border-radius:26px;border-bottom:1px solid var(--line2);max-height:84dvh}.system-sheet.open{transform:translate(-50%,50%)}}
+
   /* ---------- zoha15 Zoha Identity (main): Aurora Z / Bloom / Orbit ---------- */
   :root[data-identity="aurora"]{--accent:#2dd4bf;--accent2:#a5f3fc;--accent-deep:#8b7cff;--glow-rgb:45,212,191;--accent2-rgb:139,124,255;--text:#ecfeff;--muted:#a7c8d8;--faint:#6f93a8;--heading:#f0fdff;--on-accent:#04211d;--line:rgba(45,212,191,.30);--line2:rgba(139,124,255,.62);--panel:rgba(6,24,36,.62);--sheet-a:#0b1b2b;--sheet-b:#030a14;--field-bg:rgba(5,20,32,.85);--select-bg:#0b2438;--code-bg:rgba(5,20,32,.72);--user-bg:linear-gradient(135deg,#0f766e,#6d5df6);--user-text:#ecfeff;--user-who:#a5f3fc;--track:#ccfbf1;--cyan:#2dd4bf;--cyan2:#a5f3fc;--cyan-dim:#14b8a6}
   :root[data-identity="bloom"]{--accent:#e8a598;--accent2:#f5c6a5;--accent-deep:#9d4e63;--glow-rgb:232,165,152;--accent2-rgb:245,198,165;--text:#fff5ef;--muted:#d8b4ac;--faint:#a07a76;--heading:#fff8f2;--on-accent:#33121c;--line:rgba(232,165,152,.30);--line2:rgba(245,198,165,.62);--panel:rgba(36,16,26,.62);--sheet-a:#1e0f18;--sheet-b:#0d050b;--field-bg:rgba(32,14,24,.85);--select-bg:#331826;--code-bg:rgba(32,14,24,.72);--user-bg:linear-gradient(135deg,#9d4e63,#c97b5a);--user-text:#fff5ef;--user-who:#f5c6a5;--track:#ffe4d6;--cyan:#e8a598;--cyan2:#f5c6a5;--cyan-dim:#c97b5a}
@@ -960,7 +992,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       micBtn=$("micBtn"), textInput=$("textInput"), sendBtn=$("sendBtn"), composer=$("composer"),
       voiceToggle=$("voiceToggle"), langSelect=$("langSelect"), voiceSelect=$("voiceSelect"), voiceTestBtn=$("voiceTestBtn"), stopBtn=$("stopBtn"),
       scrim=$("scrim"), settingsSheet=$("settingsSheet"), notesSheet=$("notesSheet"), themeSheet=$("themeSheet"),
-      menuSheet=$("menuSheet"), historySheet=$("historySheet"), briefSheet=$("briefSheet"), latestBubble=$("latestBubble"),
+      menuSheet=$("menuSheet"), historySheet=$("historySheet"), briefSheet=$("briefSheet"), systemSheet=$("systemSheet"), latestBubble=$("latestBubble"),
       orKeyInput=$("orKey"), nvKeyInput=$("nvKey"), providerSelect=$("providerSelect"),
       settingsMsg=$("settingsMsg"), notesList=$("notesList"), keyDot=$("keyDot"),
       balanceBtn=$("balanceBtn"), balanceResult=$("balanceResult"), wakeBtn=$("wakeBtn"), wakeNote=$("wakeNote"),
@@ -1200,8 +1232,17 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     if(v.localService) score += 2;
     return score;
   }
+  function isIndianFemaleVoice(v){
+    var lang = voiceLang(v);
+    return isAllowedVoice(v) && !isMaleVoice(v) && isFemaleVoice(v) &&
+      (lang.indexOf("ta") === 0 || lang === "en-in");
+  }
   function sortedVoices(voices){
-    return (voices || []).filter(function(v){ return isAllowedVoice(v) && !isMaleVoice(v); })
+    var all = voices || [];
+    // Indian (ta/en-IN) female irundha en-US/en-GB suththama pool-la varadhu
+    var indian = all.filter(isIndianFemaleVoice);
+    var pool = indian.length ? indian : all;
+    return pool.filter(function(v){ return isAllowedVoice(v) && !isMaleVoice(v); })
       .sort(function(a, b){
         var fa = isFemaleVoice(a) ? 1 : 0, fb = isFemaleVoice(b) ? 1 : 0;
         if(fb !== fa) return fb - fa; // female first
@@ -1217,7 +1258,10 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     if(!voices || !voices.length) return null; // innum load aagala, valid choice-a delete pannaadha
     var match = null;
     voices.forEach(function(v){ if(v.name === saved) match = v; });
-    if(match && isAllowedVoice(match) && !isMaleVoice(match) && !isYoungVoice(match)) return match;
+    if(match && isAllowedVoice(match) && !isMaleVoice(match) && !isYoungVoice(match)){
+      if(!isIndianFemaleVoice(match) && voices.some(isIndianFemaleVoice)){ discardSavedVoice(); return null; }
+      return match;
+    }
     discardSavedVoice(); // saved Hindi / male / vera language / ippo illaadha voice discard
     return null;
   }
@@ -1601,7 +1645,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     if(focusable) setTimeout(function(){ try{ focusable.focus({preventScroll:true}); }catch(e){} }, 320);
   }
   function closeSheets(instant){
-    [settingsSheet, notesSheet, themeSheet, menuSheet, historySheet, briefSheet].forEach(function(s){
+    [settingsSheet, notesSheet, themeSheet, menuSheet, historySheet, briefSheet, systemSheet].forEach(function(s){
       s.classList.remove("open");
       if(instant) s.hidden = true;
       else setTimeout(function(){ if(openSheetEl !== s) s.hidden = true; }, 300);
@@ -2038,8 +2082,8 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
 
 
   /* ---------- zoha15 system check: real checks only, honest pass/fail/unknown ----------
-     Unknown ("check mudiyala") is never counted as pass and is excluded from Y.
-     Control is Limited on the website and counts on the fail side of Y.
+     Count: X of Y, Y = ella entries-um (pass+fail+limited+unknown).
+     Unknown ("check mudiyala") pass-nu count aagadhu, thaniya solluvom.
      No AI quota is used: internet/version uses same-origin version.json, and
      balance uses the existing safe OpenRouter key-info endpoint only.
      Key values are never shown, logged, or spoken - presence only. */
@@ -2071,7 +2115,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       else if(r.status === "unknown") unknown++;
       else fail++; /* fail + limited */
     });
-    return { pass:pass, fail:fail, unknown:unknown, total:pass + fail };
+    return { pass:pass, fail:fail, unknown:unknown, total:(results || []).length };
   }
   function systemCheckSummary(results){
     var c = sysCounts(results);
@@ -2081,6 +2125,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       return "Ellam clear Ashik, " + c.pass + " of " + c.total + " checks pass aayiduchu.";
     }
     var s = "Ashik, " + c.pass + " of " + c.total + " checks pass aayiduchu.";
+    if(c.fail) s += " " + c.fail + " clear aagala.";
     if(c.unknown) s += " " + c.unknown + " check mudiyala.";
     if(notClear.length) s += " Clear aagala: " + notClear.join(", ") + ". Details chat-la paaru Ashik.";
     return s;
@@ -2142,10 +2187,12 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     function evaluate(voices){
       voices = voices || [];
       if(!voices.length) return null;
-      var female = voices.filter(function(v){ return isAllowedVoice(v) && isFemaleVoice(v) && !isMaleVoice(v); })
-        .sort(function(a, b){ return voiceScore(b) - voiceScore(a); });
+      var female = sortedVoices(voices).filter(function(v){ return isFemaleVoice(v); });
+      if(female.length && isIndianFemaleVoice(female[0])){
+        return sysResult("voice", name, "pass", female[0].name + " (" + female[0].lang + ") mature Tanglish female voice select aagum");
+      }
       if(female.length){
-        return sysResult("voice", name, "pass", female[0].name + " (" + female[0].lang + ") female voice iruku");
+        return sysResult("voice", name, "limited", female[0].name + " (" + female[0].lang + ") mattum dhaan female voice iruku — Indian Tamil/en-IN female indha browser-la illa, Tanglish clear-a varaadhu");
       }
       return sysResult("voice", name, "fail", "Tamil/English female voice kedaikala — default voice dhaan varum, Hindi voice use panna maaten");
     }
@@ -2375,6 +2422,34 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       return sysResult("storage", name, "pass", detail);
     }), 2500, sysResult("storage", name, "unknown", "storage estimate reply varala, check mudiyala"));
   }
+  function renderSystemCheck(results, runningLabel, totalChecks){
+    var list = $("sysList"), sum = $("sysSummary");
+    if(!list || !sum) return;
+    var c = sysCounts(results);
+    if(runningLabel){
+      sum.innerHTML = "Check panren Ashik… <b>" + results.length + " of " + totalChecks + "</b> mudinjiduchu" +
+        "<small>Ippo: " + esc(runningLabel) + " · real checks dhaan, AI quota waste illa</small>";
+    }else{
+      sum.innerHTML = "<b>" + c.pass + " of " + c.total + " checks pass</b>" +
+        (c.fail ? " · " + c.fail + " clear aagala" : "") +
+        (c.unknown ? " · " + c.unknown + " check mudiyala" : "") +
+        "<small>Unknown-a pass-nu solla maaten. Key value kaatala, AI quota waste pannala.</small>";
+    }
+    var icons = { pass:"✓", fail:"✕", limited:"◐", unknown:"?", running:"…" };
+    var html = results.map(function(r){
+      return '<li class="sys-item" data-status="' + esc(r.status) + '"><span class="sys-ic" aria-hidden="true">' +
+        (icons[r.status] || "?") + '</span><span class="sys-body"><span class="sys-name">' + esc(r.name) +
+        '</span><span class="sys-detail" style="display:block">' + esc(r.detail) + '</span></span>' +
+        '<span class="sys-badge">' + esc(sysStatusLabel(r).replace(/^[^A-Za-z]+/, "")) + '</span></li>';
+    }).join("");
+    if(runningLabel){
+      html += '<li class="sys-item" data-status="running"><span class="sys-ic" aria-hidden="true">…</span>' +
+        '<span class="sys-body"><span class="sys-name">' + esc(runningLabel) + '</span>' +
+        '<span class="sys-detail" style="display:block">Check panren…</span></span><span class="sys-badge">Running</span></li>';
+    }
+    list.innerHTML = html;
+    list.scrollTop = list.scrollHeight;
+  }
   function runSystemCheck(){
     if(checkingSystem){
       logStep("info", "System check already nadakudhu — konjam wait pannu Ashik");
@@ -2421,13 +2496,12 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       logStep(c.fail === 0 && c.unknown === 0 ? "ok" : "info",
         "System check mudinjiduchu — " + c.pass + " of " + c.total + " pass" +
         (c.unknown ? ", " + c.unknown + " check mudiyala" : "") + "; orb settle aagudhu");
-      var lines = ["**System check mudinjiduchu Ashik** — **" + c.pass + " of " + c.total + " checks pass**" +
-        (c.unknown ? ", **" + c.unknown + " check mudiyala** (unknown-a pass-nu solla maaten)" : "") + "."];
-      results.forEach(function(r){
-        lines.push("- " + sysStatusLabel(r) + " — **" + r.name + ":** " + r.detail);
-      });
-      lines.push("AI quota waste pannala Ashik; key value-um kaatala.");
-      addMsg("zoha", lines.join("\n"));
+      renderSystemCheck(results, "", results.length);
+      if(openSheetEl !== systemSheet) openSheet(systemSheet);
+      addMsg("zoha", "**System check mudinjiduchu Ashik** — **" + c.pass + " of " + c.total + " checks pass**" +
+        (c.fail ? ", **" + c.fail + " clear aagala**" : "") +
+        (c.unknown ? ", **" + c.unknown + " check mudiyala**" : "") +
+        ". Full list System Check panel-la iruku, scroll panni paaru.");
       speak(systemCheckSummary(results), function(){
         if(wakeEnabled){
           wakePhase = "wake";
@@ -2441,6 +2515,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     function next(i){
       if(i >= checks.length){ finish(); return; }
       logStep("run", "Check panren: " + checks[i].label);
+      renderSystemCheck(results, checks[i].label, checks.length);
       var p;
       try{ p = checks[i].fn(); }
       catch(e){ p = sysResult("check" + i, checks[i].label, "unknown", "check panna mudiyala"); }
@@ -2449,10 +2524,13 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       }).then(function(r){
         results.push(r);
         logStep(r.status === "pass" ? "ok" : r.status === "fail" ? "fail" : "info",
-          sysStatusLabel(r) + " — " + r.name + ": " + r.detail);
+          sysStatusLabel(r) + " — " + r.name);
+        renderSystemCheck(results, i + 1 < checks.length ? checks[i + 1].label : "", checks.length);
         return sysDelay(70);
       }).then(function(){ next(i + 1); });
     }
+    renderSystemCheck(results, checks[0].label, checks.length);
+    openSheet(systemSheet);
     next(0);
     return true;
   }
