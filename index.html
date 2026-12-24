@@ -7662,6 +7662,15 @@ body.zoha-tools .lower{z-index:130!important;pointer-events:auto!important}
 body.zoha-tools .composer{display:flex!important;pointer-events:auto!important}
 #textInput,#sendBtn,#micBtn,#historyBtn{touch-action:manipulation}
 </style>
+<style>/* zoha63 player auto-hide: pointer nagandha controls, illana hide */
+body.zoha-idle-hide{cursor:none!important}
+body.zoha-idle-hide #z55ChatSlot,body.zoha-idle-hide #z55Gear,body.zoha-idle-hide .z55-dots,body.zoha-idle-hide .z55-controls{opacity:0!important;pointer-events:none!important;transition:opacity .35s}
+#z55ChatSlot,#z55Gear,.z55-dots,.z55-controls{transition:opacity .25s}
+</style>
+<script>/* zoha63 auto-hide */
+(function(){var t;function show(){document.body.classList.remove('zoha-idle-hide');clearTimeout(t);t=setTimeout(function(){document.body.classList.add('zoha-idle-hide')},3500)}
+['pointermove','pointerdown','touchstart','keydown','wheel'].forEach(function(ev){document.addEventListener(ev,show,{passive:true})});show();})();
+</script>
 <div id="z55" aria-label="Azii Zoha">
  <div class="z55-stage">
   <img class="z55-bg" id="z55Bg" alt="" decoding="async" fetchpriority="high">
