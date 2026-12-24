@@ -7,13 +7,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha33" />
+<meta name="azii-version" content="zoha34" />
 <meta name="theme-color" content="#150826" />
 
 
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha33"){q.set("v","zoha33");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha34"){q.set("v","zoha34");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -26,12 +26,12 @@ var st=localStorage.getItem("jarvis_style");
 if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.setAttribute("data-style",st);
 }catch(e){}})();
 </script>
-<link rel="icon" type="image/png" href="/api/icon?v=zoha33" />
+<link rel="icon" type="image/png" href="/api/icon?v=zoha34" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Azii Zoha" />
-<link rel="apple-touch-icon" href="/api/icon?v=zoha33" />
+<link rel="apple-touch-icon" href="/api/icon?v=zoha34" />
 <title>Azii Zoha</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -916,7 +916,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   }
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
-  /* ===== zoha33 reel 3D visual: dark neon organic coral/jellyfish flow ===== */
+  /* ===== zoha34 reel 3D visual: dark neon organic coral/jellyfish flow ===== */
   #reelCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.92}
   .reel-word{position:fixed;left:50%;top:31%;transform:translate(-50%,-50%);z-index:0;pointer-events:none;
     font-family:"Syncopate","Outfit",var(--font-ui);font-weight:700;letter-spacing:.18em;text-indent:.18em;
@@ -930,7 +930,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     .reel-kicker{top:calc(27% + 58px);letter-spacing:.34em;text-indent:.34em;color:rgba(196,181,253,.34)}
   }
   @media (prefers-reduced-motion:reduce){.reel-word,.reel-kicker{opacity:.45}}
-  /* ===== zoha33 phone radical no-lag: static premium visual, zero idle loops =====
+  /* ===== zoha34 phone radical no-lag: static premium visual, zero idle loops =====
      Phone-la ella infinite CSS animation-um OFF. Speaking/listening wave + mic
      pulse + typing dots mattum dhaan tiny animation. Canvas loops-um JS-la
      phone idle-la pause (static frame), speaking-la mattum chinna Z/orb. */
@@ -944,7 +944,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     .core-img{animation:none!important}
   }
 
-  /* ===== zoha33 phone-first: no overlap, same 3D visual light, fast ===== */
+  /* ===== zoha34 phone-first: no overlap, same 3D visual light, fast ===== */
   @media (max-width:760px){
     .app{max-width:none;width:100%;height:100dvh;overflow:hidden}
     header{padding:calc(8px + env(safe-area-inset-top,0px)) 10px 0;min-height:0;align-items:center;gap:6px}
@@ -1371,6 +1371,33 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       <a class="open-link" href="https://build.nvidia.com" target="_blank" rel="noopener noreferrer">NVIDIA free key ↗</a>
     </div>
   </div>
+  <h3>☁ Cloud Brain Main + Local Brain Optional</h3>
+  <p class="hint">Main brain <b style="color:var(--cyan2)">cloud dhaan Ashik: NVIDIA free, apram OpenRouter :free backup</b> — phone/laptop RAM/storage use aagadhu, full free.
+  Local brain <b>default OFF</b>. Naan Ollama/model <b>download/install panna maaten</b>. Nee already vechiruka Ollama irundha mattum ON panni detect pannu; lightest existing model offline fallback-ku try aagum. OFF-na detect check kooda odadhu, zero lag. Website https-la irundhu local Ollama browser block panna vaippu iruku — laptop app-la dhaan local route reliable.</p>
+  <div class="menu-row">
+    <button class="toggle" id="localBrainToggle" type="button" role="switch" aria-checked="false">Local brain optional: OFF</button>
+    <button class="toggle" id="localBrainDetect" type="button">Existing Ollama detect pannu</button>
+  </div>
+  <div class="field"><label for="ollamaUrl">Ollama URL (local/private mattum)</label>
+  <input type="text" id="ollamaUrl" placeholder="http://127.0.0.1:11434" autocomplete="off" spellcheck="false"></div>
+  <div class="field"><label for="ollamaModel">Ollama model (empty-na lightest existing auto)</label>
+  <input type="text" id="ollamaModel" placeholder="empty = lightest existing" autocomplete="off" spellcheck="false"></div>
+  <div class="sheet-msg show" id="localBrainMsg" role="status">Local brain OFF dhaan. Cloud brain dhaan main.</div>
+  <h3>✈ Telegram Free Bot</h3>
+  <p class="hint">Guide Ashik: 1) Telegram-la <b>@BotFather</b> open pannu. 2) <b>/newbot</b> anupu, peru + username kodu.
+  3) Token-a inga mattum paste pannu — <b>chat/screenshot-la eppovum anupaadha</b>. 4) Telegram ON pannu. 5) Bot-ku <b>/start</b> anupu.
+  Apram Telegram text-ku cloud brain badhil varum. Full free. Website-la indha tab open-la irundha mattum dhaan bot kekum; laptop app-la Zoha open-la irundha podhum. Voice note-ku laptop app route better (website-la transcribe panna heavy model download panna maaten).</p>
+  <div class="field"><label for="telegramToken">Telegram bot token (Settings mattum)</label>
+  <input type="password" id="telegramToken" placeholder="BotFather token inga paste pannu" autocomplete="off" spellcheck="false">
+  <div class="saved show missing" id="telegramTokenSaved" role="status">Token save aayiruka-nu check panren…</div></div>
+  <div class="field"><label for="telegramChatId">Telegram chat ID (optional, empty-na first /start auto-bind)</label>
+  <input type="text" id="telegramChatId" placeholder="optional" autocomplete="off" spellcheck="false"></div>
+  <div class="menu-row">
+    <button class="toggle" id="telegramToggle" type="button" role="switch" aria-checked="false">Telegram bot: OFF</button>
+    <button class="toggle" id="telegramTest" type="button">Telegram test pannu</button>
+    <button class="toggle" id="telegramClear" type="button">Token clear pannu</button>
+  </div>
+  <div class="sheet-msg show" id="telegramMsg" role="status">Telegram OFF dhaan Ashik.</div>
   <h3>En Voice Mattum (Owner Voice)</h3>
   <p class="hint">Ashik, idha ON panna wake/command un voice-ku mattum dhaan respond pannum, vera voice-na ignore pannidum. <b>Toggle-a first tap pannalum enroll dhaan start aagum</b> — voiceprint illaama ON panna mudiyaadhu. Voiceprint indha browser-la mattum dhaan save aagum, upload aagadhu. 100% guarantee kedayaadhu (extreme noise / similar voice / recording sila time fool pannalam) — idhu convenience lock dhaan, bank security illa.</p>
   <ol class="owner-steps" aria-label="En voice mattum enable panna steps">
@@ -1595,7 +1622,8 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     "Peru ketta \"En peru Azii Zoha Ashik\" nu sollu. Reply short-a, clear-a, friendly-a irukanum. " +
     "Coding / study kelvi vandha step-by-step easy Tanglish-la explain pannu, code thevai-na chinna code block kodu, explanation Tanglish-laye irukanum. " +
     "Ashik-a peru solli koopdu eppavavadhu. Theriyaadha vishayatha theriyaadhu nu honest-a sollu, invent pannaadha. " +
-    "Private details (PIN, phone number) ketkaadha, share-um pannaadha.";
+    "Private details (PIN, phone number) ketkaadha, share-um pannaadha. " +
+    "SUPERB JARVIS BEHAVIOUR: calm, sharp, confident, warm female friend. First direct badhil/action, apram chinna reason. Mudiyaadhu nu easy-a solladha, mudiyura vazhi sollu. Safe velaiku permission kekkadha, seidhu mudichidu; confirmation send/pay/delete/install/OTP/password risky vishayathuku mattum kelu. Fake success solladha. Cloud brain dhaan main (NVIDIA/OpenRouter free), local brain optional OFF, paid eppovum illa.";
 
   var LS = {
     theme:"jarvis_theme", style:"jarvis_style", identity:"zoha_identity",
@@ -4820,7 +4848,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   // returns true if handled as a quick command
 
 
-  /* ---------- zoha33 persistent local memory (about/projects/prefs/convos) ---------- */
+  /* ---------- zoha34 persistent local memory (about/projects/prefs/convos) ---------- */
   var LS_MEM="zoha_memory_v1";
   function loadMemory(){ try{ var m=JSON.parse(localStorage.getItem(LS_MEM)||"null");
     if(m&&typeof m==="object") return {about:m.about||[],projects:m.projects||[],prefs:m.prefs||[],convos:m.convos||[]};
@@ -4839,7 +4867,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     m.convos.push({q:String(q||"").slice(0,160),a:String(a||"").slice(0,200),ts:Date.now()});
     m.convos=m.convos.slice(-30); saveMemory(m); }
   window.__zohaMemTest={loadMemory:loadMemory,memAdd:memAdd,memSummary:memSummary};
-  /* ---------- zoha33 offline + online: local first, AI queue ---------- */
+  /* ---------- zoha34 offline + online: local first, AI queue ---------- */
   var LS_QUEUE="zoha_offline_queue";
   function loadQueue(){ try{ var q=JSON.parse(localStorage.getItem(LS_QUEUE)||"[]"); return Array.isArray(q)?q:[]; }catch(e){ return []; } }
   function saveQueue(q){ try{ localStorage.setItem(LS_QUEUE,JSON.stringify(q.slice(0,10))); }catch(e){} updateConnUI(); }
@@ -4925,6 +4953,19 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
         ? "Online dhaan Ashik 🌐 AI ready."+(qn?" Queue-la "+qn+" velai iruku, ippo seiren.":" Queue empty.")
         : "Offline dhaan Ashik 📴 Local commands (time, notes, calculator, dictation note) work aagum. AI kelvi queue-la vechiduven"+(qn?" — ippo queue "+qn+".":"."));
       if(isOnline()) setTimeout(flushQueue,500);
+      return true;
+    }
+    if(/\b(local brain status|ollama status|local brain iruka)\b/.test(t)){
+      if(!loadLocalBrain().enabled) reply("Local brain OFF dhaan Ashik. Cloud brain (NVIDIA/OpenRouter free) dhaan main. Model download/install illa, RAM/storage waste illa.");
+      else detectLocalBrain().then(function(m){ reply(m?("Local brain ready Ashik, model '"+m+"'. Cloud dhaan main, idhu offline fallback mattum.")
+        :"Local brain detect aagala Ashik. Cloud brain dhaan main."); });
+      return true;
+    }
+    if(/\b(telegram status|telegram iruka|telegram connect)\b/.test(t)){
+      var tg=loadTelegram();
+      reply(!tg.token?"Telegram innum set pannala Ashik. Settings-la BotFather guide iruku — token-a Settings-la mattum paste pannu, chat-la anupaadha. Full free."
+        : tg.enabled?"Telegram ON Ashik. Indha tab open-la vai, bot text-ku cloud brain badhil varum."
+        :"Telegram token save aayiruku Ashik, aana OFF-la iruku. Settings-la ON pannu.");
       return true;
     }
     var dictM=text.match(/^(?:dictation|dictate|note dictation)\s*[:\-]?\s+(.+)$/i);
@@ -5141,6 +5182,193 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     return false;
   }
 
+
+  /* ---------- zoha34 cloud main + local optional OFF + Telegram free ---------- */
+  var LS_LOCAL="zoha_local_brain", LS_TG="zoha_telegram";
+  function loadLocalBrain(){ try{ var d=JSON.parse(localStorage.getItem(LS_LOCAL)||"{}");
+    return {enabled:!!d.enabled,url:d.url||"http://127.0.0.1:11434",model:d.model||""}; }
+    catch(e){ return {enabled:false,url:"http://127.0.0.1:11434",model:""}; } }
+  function saveLocalBrain(d){ try{ localStorage.setItem(LS_LOCAL,JSON.stringify(d)); }catch(e){} refreshLocalBrainUI(); }
+  function validOllamaUrl(raw){
+    try{ var u=new URL(/^https?:\/\//i.test(raw)?raw:"http://"+raw);
+      var h=u.hostname.toLowerCase();
+      var ok=h==="localhost"||h==="127.0.0.1"||/^10\./.test(h)||/^192\.168\./.test(h)||
+        /^172\.(1[6-9]|2\d|3[01])\./.test(h)||/^100\./.test(h);
+      return ok&&u.protocol==="http:" ? "http://"+h+":"+(u.port||"11434") : "";
+    }catch(e){ return ""; }
+  }
+  function pickLightestModel(models){
+    var items=(models||[]).map(function(m){ return {name:String(m.name||m.model||""),size:Number(m.size||0)}; })
+      .filter(function(x){ return /^[A-Za-z0-9][A-Za-z0-9._:\/-]{0,80}$/.test(x.name); });
+    if(!items.length) return "";
+    var sized=items.filter(function(x){ return x.size>0; });
+    if(sized.length) return sized.sort(function(a,b){ return a.size-b.size; })[0].name;
+    var hints=["0.5b","1b","1.5b","1.7b","2b","3b","mini","tiny","small"];
+    return items.sort(function(a,b){
+      function sc(x){ var i=hints.findIndex(function(h){ return x.name.toLowerCase().indexOf(h)>-1; }); return i<0?99:i; }
+      return sc(a)-sc(b); })[0].name;
+  }
+  function refreshLocalBrainUI(){
+    var d=loadLocalBrain(), t=$("localBrainToggle"); if(!t) return;
+    t.textContent="Local brain optional: "+(d.enabled?"ON":"OFF");
+    t.setAttribute("aria-checked",d.enabled?"true":"false");
+    if($("ollamaUrl")&&document.activeElement!==$("ollamaUrl")) $("ollamaUrl").value=d.url;
+    if($("ollamaModel")&&document.activeElement!==$("ollamaModel")) $("ollamaModel").value=d.model;
+  }
+  function detectLocalBrain(){
+    var d=loadLocalBrain();
+    d.url=validOllamaUrl(($("ollamaUrl")||{}).value||d.url)||"http://127.0.0.1:11434";
+    d.model=String(($("ollamaModel")||{}).value||"").trim(); saveLocalBrain(d);
+    var msg=$("localBrainMsg");
+    if(!d.enabled){ if(msg) msg.textContent="Local brain OFF dhaan Ashik. Cloud brain dhaan main. Detect check kooda odala, RAM/storage waste illa."; return Promise.resolve(null); }
+    if(msg) msg.textContent="Existing Ollama detect panren Ashik… download edhuvum illa.";
+    var ctl=("AbortController" in window)?new AbortController():null;
+    var timer=ctl?setTimeout(function(){ ctl.abort(); },1800):null;
+    return fetch(d.url+"/api/tags",ctl?{signal:ctl.signal}:{}).then(function(r){
+      if(timer) clearTimeout(timer); if(!r.ok) throw new Error("http "+r.status); return r.json();
+    }).then(function(j){
+      var model=d.model||pickLightestModel(j.models||[]);
+      if(msg) msg.textContent=model?("Existing Ollama detect aachu Ashik. Lightest model '"+model+"' offline fallback-ku use pannuven. Pudhu download illa.")
+        :"Ollama run aagudhu aana model illa Ashik. Naan download panna maaten. Cloud brain dhaan main.";
+      return model||null;
+    }).catch(function(){
+      if(timer) clearTimeout(timer);
+      if(msg) msg.textContent="Existing Ollama detect aagala Ashik. Browser block pannirukalam, illa Ollama run aagala. Install/download naan panna maaten — cloud brain dhaan main, laptop app-la local route reliable.";
+      return null;
+    });
+  }
+  function askLocalBrain(question){
+    var d=loadLocalBrain();
+    if(!d.enabled) return Promise.reject(new Error("local off"));
+    return detectLocalBrain().then(function(model){
+      if(!model) throw new Error("local detect illa");
+      return fetch(d.url+"/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({model:model,stream:false,options:{num_predict:300,temperature:0.4},
+          messages:[{role:"system",content:SYSTEM_PROMPT},{role:"user",content:normalizeTanglishInput(question)}]})});
+    }).then(function(r){ if(!r.ok) throw new Error("local http "+r.status); return r.json(); })
+      .then(function(j){ var t=String((j.message||{}).content||"").trim();
+        if(!t) throw new Error("local empty"); return t; });
+  }
+  function cleanTelegramToken(raw){ var s=String(raw||"").replace(/\s+/g,"").replace(/^["'`]+|["'`]+$/g,"");
+    return /^\d{5,}:[A-Za-z0-9_-]{20,}$/.test(s)?s:""; }
+  function loadTelegram(){ try{ var d=JSON.parse(localStorage.getItem(LS_TG)||"{}");
+    return {enabled:!!d.enabled,token:cleanTelegramToken(d.token),chatId:String(d.chatId||""),offset:Number(d.offset||0)}; }
+    catch(e){ return {enabled:false,token:"",chatId:"",offset:0}; } }
+  function saveTelegram(d){ try{ localStorage.setItem(LS_TG,JSON.stringify(d)); }catch(e){} refreshTelegramUI(); }
+  function refreshTelegramUI(){
+    var d=loadTelegram(), t=$("telegramToggle"); if(!t) return;
+    t.textContent="Telegram bot: "+(d.enabled?"ON":"OFF");
+    t.setAttribute("aria-checked",d.enabled?"true":"false");
+    var sv=$("telegramTokenSaved");
+    if(sv){ sv.textContent=d.token?"✓ Telegram token save aayiruku — marupadiyum paste panna thevai illa."
+      :"Innum token save aagala — BotFather token-a inga paste pannu, chat-la anupaadha.";
+      sv.className="saved show "+(d.token?"ok":"missing"); }
+    if($("telegramChatId")&&document.activeElement!==$("telegramChatId")) $("telegramChatId").value=d.chatId;
+    var m=$("telegramMsg");
+    if(m&&!m.dataset.busy) m.textContent=d.enabled?(d.chatId?"Telegram ON Ashik. Indha tab open-la vai, bot text-ku cloud brain badhil varum."
+      :"Telegram ON Ashik. Bot-ku /start anupu, first chat mattum bind aagum."):"Telegram OFF dhaan Ashik.";
+  }
+  function tgApi(method,body){
+    var d=loadTelegram();
+    if(!d.token) return Promise.reject(new Error("token illa"));
+    return fetch("https://api.telegram.org/bot"+d.token+"/"+method,
+      {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body||{})})
+      .then(function(r){ return r.json(); })
+      .then(function(j){ if(!j.ok) throw new Error(String(j.description||"telegram error").slice(0,140)); return j; });
+  }
+  function tgSend(chatId,text){ return tgApi("sendMessage",{chat_id:chatId,text:String(text).slice(0,3900)}); }
+  function tgCloudReply(text){
+    var t=text.toLowerCase();
+    if(/time enna|neram enna/.test(t)) return Promise.resolve("Ippo time "+new Date().toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"})+" Ashik.");
+    var calc=localCalc(text);
+    if(calc!==null) return Promise.resolve(text+" = "+calc+" Ashik.");
+    if(/send pannu|pay pannu|delete pannu|otp/.test(t))
+      return Promise.resolve("Idhu risky vela Ashik, Telegram-la confirm illaama seiya maaten. Zoha app open panni confirm pannu.");
+    var order=providerOrder().filter(function(p){ return !!getKey(p); });
+    if(!order.length) return Promise.resolve("Cloud brain key innum podala Ashik. Zoha Settings-la NVIDIA/OpenRouter free key podu, apram Telegram-la kelu.");
+    var p=PROVIDERS[order[0]], model=(p.models||[p.model])[0], isNv=order[0]==="nvidia";
+    var messages=[{role:"system",content:SYSTEM_PROMPT},{role:"user",content:normalizeTanglishInput(text)}];
+    return fetch(p.endpoint,{method:"POST",
+      headers:isNv?{"Content-Type":"application/json"}:{"Content-Type":"application/json","Authorization":"Bearer "+getKey(order[0])},
+      body:JSON.stringify(isNv?{provider:"nvidia",key:getKey(order[0]),model:model,messages:messages,max_tokens:500,temperature:0.5}
+        :{model:model,messages:messages,max_tokens:500,temperature:0.5})})
+      .then(function(r){ if(!r.ok) throw new Error("cloud "+r.status); return r.json(); })
+      .then(function(j){ var m=((j.choices||[])[0]||{}).message||{};
+        return toTanglish(String(m.content||m.reasoning_content||"").trim())||"Marupadiyum kelu Ashik."; })
+      .catch(function(){ return "Cloud brain ippo reach aagala Ashik. Konjam wait panni marupadiyum kelu; local commands ippovum work aagum."; });
+  }
+  var tgPolling=false;
+  function tgPoll(){
+    var d=loadTelegram();
+    if(tgPolling||!d.enabled||!d.token) return;
+    tgPolling=true;
+    tgApi("getUpdates",{offset:d.offset,timeout:20,allowed_updates:["message"]})
+    .then(function(j){
+      var chain=Promise.resolve();
+      (j.result||[]).forEach(function(upd){
+        chain=chain.then(function(){
+          var cur=loadTelegram(); cur.offset=Number(upd.update_id||0)+1; saveTelegram(cur);
+          var msg=upd.message||{}, chatId=String((msg.chat||{}).id||"");
+          if(!chatId) return null;
+          var bound=cur.chatId;
+          var text=String(msg.text||"").trim();
+          if(bound&&chatId!==bound) return null;
+          if(!bound){
+            if(!/^\/start/i.test(text)) return null;
+            cur.chatId=chatId; saveTelegram(cur);
+          }
+          if(/^\/start/i.test(text))
+            return tgSend(chatId,"Vanakkam Ashik, naan Azii Zoha. Telegram-la sollu — time/calculator local-a, kelvi-na cloud brain (NVIDIA/OpenRouter free) badhil tharen.");
+          if(msg.voice||msg.audio)
+            return tgSend(chatId,"Voice note kedachudhu Ashik. Website-la transcribe panna heavy model download panna maaten (RAM/storage). Text-la type pannu, illa laptop app Telegram route use pannu.");
+          if(!text) return tgSend(chatId,"Text anupu Ashik, badhil tharen.");
+          return tgCloudReply(text).then(function(r){ return tgSend(chatId,r); });
+        }).catch(function(){});
+      });
+      return chain;
+    }).catch(function(){ return new Promise(function(res){ setTimeout(res,5000); }); })
+    .then(function(){ tgPolling=false; var n=loadTelegram();
+      if(n.enabled&&n.token) setTimeout(tgPoll,300); });
+  }
+  function initCloudLocalTelegram(){
+    refreshLocalBrainUI(); refreshTelegramUI();
+    var lt=$("localBrainToggle");
+    if(lt) lt.addEventListener("click",function(){ var d=loadLocalBrain(); d.enabled=!d.enabled;
+      d.url=validOllamaUrl(($("ollamaUrl")||{}).value||d.url)||"http://127.0.0.1:11434";
+      d.model=String(($("ollamaModel")||{}).value||"").trim(); saveLocalBrain(d);
+      var m=$("localBrainMsg"); if(m) m.textContent=d.enabled?
+        "Local brain ON Ashik. Existing Ollama mattum detect aagum, download illa. Cloud dhaan main."
+        :"Local brain OFF Ashik. Cloud brain dhaan main, RAM/storage waste illa.";
+      if(d.enabled) detectLocalBrain(); });
+    var ld=$("localBrainDetect"); if(ld) ld.addEventListener("click",detectLocalBrain);
+    var tt=$("telegramToggle");
+    if(tt) tt.addEventListener("click",function(){ var d=loadTelegram();
+      var tok=cleanTelegramToken(($("telegramToken")||{}).value);
+      if(tok) d.token=tok;
+      d.chatId=String(($("telegramChatId")||{}).value||"").trim();
+      d.enabled=!d.enabled; saveTelegram(d);
+      if($("telegramToken")) $("telegramToken").value="";
+      if(d.enabled&&!d.token){ var m=$("telegramMsg"); if(m) m.textContent="Token innum podala Ashik. BotFather token-a Settings-la mattum paste pannu."; }
+      if(d.enabled) tgPoll(); });
+    var tokEl=$("telegramToken");
+    if(tokEl) tokEl.addEventListener("input",function(){
+      var tok=cleanTelegramToken(tokEl.value); if(!tok) return;
+      var d=loadTelegram(); d.token=tok; saveTelegram(d); });
+    var test=$("telegramTest");
+    if(test) test.addEventListener("click",function(){ var d=loadTelegram();
+      var tok=cleanTelegramToken(($("telegramToken")||{}).value); if(tok){ d.token=tok; saveTelegram(d); }
+      var m=$("telegramMsg"); if(m){ m.dataset.busy="1"; m.textContent="Telegram test panren Ashik…"; }
+      tgApi("getMe",{}).then(function(j){ var name=(j.result||{}).username||"";
+        if(m){ delete m.dataset.busy; m.textContent="Telegram bot connect aachu Ashik"+(name?" (@"+name+")":"")+". ON panni bot-ku /start anupu. Token kaatala, full free."; } })
+      .catch(function(e){ if(m){ delete m.dataset.busy; m.textContent="Telegram connect aagala Ashik: "+String(e.message||e).slice(0,140); } }); });
+    var clear=$("telegramClear");
+    if(clear) clear.addEventListener("click",function(){ saveTelegram({enabled:false,token:"",chatId:"",offset:0});
+      if($("telegramToken")) $("telegramToken").value=""; });
+    var d0=loadTelegram(); if(d0.enabled&&d0.token) setTimeout(tgPoll,1500);
+  }
+  window.__zohaCloudTest={validOllamaUrl:validOllamaUrl,pickLightestModel:pickLightestModel,
+    cleanTelegramToken:cleanTelegramToken,loadLocalBrain:loadLocalBrain};
+
   /* ---------- AI brain ---------- */
   function providerOrder(){
     var mode = providerSelect.value || "auto";
@@ -5152,6 +5380,17 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     var order = providerOrder();
     var usable = order.filter(function(p){ return !!getKey(p); });
 
+    if(!usable.length && loadLocalBrain().enabled){
+      logStep("info","Cloud key illa — optional local brain try panren");
+      askLocalBrain(question).then(function(content){
+        reply(toTanglish(content)); if(onDone) onDone();
+      }).catch(function(){
+        reply("Cloud key-um illa, local brain-um detect aagala Ashik. Settings-la NVIDIA/OpenRouter free key podu — cloud dhaan main, full free.",
+          { action:{ label:"Settings open pannu", fn:function(){ refreshKeyUI(true); openSheet(settingsSheet); } } });
+        if(onDone) onDone();
+      });
+      return;
+    }
     if(!usable.length){
       logStep("fail","AI route: " + (order.length === 1 ? PROVIDERS[order[0]].label + " key" : "free key") + " illa — Settings-la podanum");
       var which = order.length === 1
@@ -5243,6 +5482,16 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
         reply(content);
         return;
       }
+      if(loadLocalBrain().enabled){
+        logStep("info","Cloud fail — optional local brain fallback try panren");
+        askLocalBrain(question).then(function(content){
+          aiHistory.push({ role:"assistant", content:content }); memSaveConvo(question,content);
+          reply(toTanglish(content));
+        }).catch(function(){ finishCloudFail(); });
+        return;
+      }
+      finishCloudFail();
+      function finishCloudFail(){
       // failed: drop the unanswered question from context
       if(aiHistory.length && aiHistory[aiHistory.length-1].role === "user") aiHistory.pop();
       var statuses = (errs || []).map(function(e){ return e.status; });
@@ -5258,6 +5507,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       }
       logStep("fail","AI reply varala — " + ((errs || []).map(function(e){ return e.provider + "/" + (e.model||"") + " " + (e.status === -1 ? "network" : e.empty ? "empty" : e.status); }).join(", ") || "theriyaadha reason"));
       reply(text, { action:{ label:"Settings open pannu", fn:function(){ refreshKeyUI(true); openSheet(settingsSheet); } } });
+      }
     }
     attempt(0);
   }
@@ -5280,6 +5530,16 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
           }
         }, 1200);
       }
+      return;
+    }
+    if(!isOnline() && loadLocalBrain().enabled){
+      logStep("info","Offline — optional local brain try panren, fail-na queue");
+      askLocalBrain(text).then(function(content){ reply(toTanglish(content)); })
+      .catch(function(){
+        if(queueOffline({kind:"ai",q:text}))
+          reply("Offline-la iruka Ashik 📴 Local brain-um detect aagala, kelvi-a queue-la vechiten — internet vandha cloud brain-la badhil varum.");
+      });
+      if(wakeEnabled && wakePhase==="busy") wakePhase="wake";
       return;
     }
     if(!isOnline()){
@@ -6257,7 +6517,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   var rafId = null, lastTs = 0, lastDraw = 0, gapSum = 0, gapN = 0;
   function loop(ts){
     var stName = state();
-    /* zoha33 phone: idle-na loop-e illa — oru static frame draw panni niruthu.
+    /* zoha34 phone: idle-na loop-e illa — oru static frame draw panni niruthu.
        Speaking/listening/thinking-la mattum ~12fps tiny animation. */
     if(phone() && stName === "idle"){ rafId = null; rotY += 0.35; draw(1200); return; }
     rafId = requestAnimationFrame(loop);
@@ -6397,6 +6657,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
 var deferred=null,btn=document.getElementById("installDesktopBtn");
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;});
 window.addEventListener("appinstalled",function(){deferred=null;if(btn)btn.querySelector("span:last-child").textContent="Installed ✓";});
+try{ initCloudLocalTelegram(); }catch(e){}
 if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(function(){});}
   try{ updateConnUI(); setTimeout(flushQueue,1800); }catch(e){}
 function downloadZip(){
@@ -6420,7 +6681,7 @@ btn.addEventListener("click",function(){
 /* zoha21: rotating blue wireframe sphere (desktop reel look). State-aware speed/colour.
    Mobile keeps Aurora orb; this canvas is display:none there and drawing is skipped. */
 (function(){
-  if(window.innerWidth<=760) return; /* zoha33 phone: wireframe loop-e illa */
+  if(window.innerWidth<=760) return; /* zoha34 phone: wireframe loop-e illa */
   var cv=document.getElementById('wireCanvas'), hero=document.getElementById('reactor');
   if(!cv||!hero) return;
   var ctx=cv.getContext('2d');
@@ -6540,7 +6801,7 @@ btn.addEventListener("click",function(){
   function draw(now){
     if(document.hidden){ rafZ=null; return; }
     var st0=hero.getAttribute('data-state')||'idle';
-    /* zoha33 phone: idle static frame, loop illa. Speaking/listening mattum ~12fps. */
+    /* zoha34 phone: idle static frame, loop illa. Speaking/listening mattum ~12fps. */
     if(phoneZ() && st0==='idle' && !draw._force){ rafZ=null; draw._force=true; drawFrame(1200); draw._force=false; return; }
     rafZ=requestAnimationFrame(draw);
     if(now-lastDraw<(phoneZ()?83:40)) return; lastDraw=now; /* phone ~12fps, desktop ~25fps */
@@ -6620,7 +6881,7 @@ btn.addEventListener("click",function(){
 
 
 <script>
-/* zoha33: reel-style organic neon flow — coral branches, jellyfish bells,
+/* zoha34: reel-style organic neon flow — coral branches, jellyfish bells,
    flowing particles around the central Z. Canvas 2D only (no libs, low RAM).
    Laptop full density; phone same animation, light density/fps, DPR 1. */
 (function(){
@@ -6739,7 +7000,7 @@ btn.addEventListener("click",function(){
   document.addEventListener('visibilitychange',function(){last=0;if(!document.hidden){ctx.clearRect(0,0,W,H);
     if(mobile){ var b=performance.now()+1000; for(var fi=0;fi<4;fi++){ last=0; draw(b+fi*90); cancelAnimationFrame(raf); raf=0; } } }});
   build();
-  if(reduced || mobile){ /* zoha33 phone: coral/jellyfish loop illa — static premium frame mattum.
+  if(reduced || mobile){ /* zoha34 phone: coral/jellyfish loop illa — static premium frame mattum.
        Trails/glow build aaga 4 frame ore thadava synchronous-a draw, apram zero rAF. */
     var base=performance.now()+1000;
     for(var fi=0;fi<4;fi++){ last=0; draw(base+fi*90); cancelAnimationFrame(raf); raf=0; }
@@ -6750,7 +7011,7 @@ btn.addEventListener("click",function(){
 </script>
 
 <script>
-/* zoha33: phone-la Brief/Install side-fixed overlap remove — in-flow tools row */
+/* zoha34: phone-la Brief/Install side-fixed overlap remove — in-flow tools row */
 (function(){
   var brief=document.getElementById('briefBtn'),inst=document.getElementById('installDesktopBtn');
   if(!brief||!inst) return;
