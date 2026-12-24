@@ -1,9 +1,9 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "6.9",
+  "laptop_version": "7.0",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha63",
-  "notes": "Azii Zoha zoha63 + Laptop v6.9: Hi Zoha once ON, apram continuous owner listening, Zoha repeat thevai illa; reply caption+spoken always; STT en-IN/ta-IN alternate, gibberish spoken retry; stop awake sleep."
+  "website_version": "zoha64",
+  "notes": "Azii Zoha zoha64 + Laptop v7.0: exact orb crop only, baked HUD duplicate illa, real overlay once; Z bold vittu vittu glow, particles/rings/satellites continuous rotate, Z stable, voice wide return; chat tappable."
 }
