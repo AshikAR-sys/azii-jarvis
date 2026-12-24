@@ -7,13 +7,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha23" />
+<meta name="azii-version" content="zoha25" />
 <meta name="theme-color" content="#150826" />
 
 
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha23"){q.set("v","zoha23");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha25"){q.set("v","zoha25");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -565,7 +565,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     radial-gradient(ellipse 42% 44% at 18% 78%,rgba(76,29,149,.30),transparent 68%),
     radial-gradient(ellipse 40% 42% at 84% 16%,rgba(59,90,246,.16),transparent 66%)!important}
   #starCanvas{opacity:.55}
-  .char-sub,.wake-note,.pilot-note{display:none!important}
+  .char-sub,.pilot-note{display:none!important} /* zoha25: wake-note VISIBLE always */
   .brand h1{font-family:"Outfit",var(--font-ui);font-weight:300;letter-spacing:.52em;color:#f3efff;text-shadow:0 0 26px rgba(167,139,250,.55)}
   .brand small{letter-spacing:.3em;text-transform:uppercase;color:rgba(196,181,253,.66)}
   .icon-btn{background:rgba(46,22,84,.34)!important;border:1px solid rgba(196,181,253,.20)!important;backdrop-filter:blur(10px);color:#e9e2ff}
@@ -877,6 +877,21 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     .latest{max-height:16dvh}
     .mic-btn{width:56px;height:56px}
   }
+
+  /* ===== zoha25 URGENT wake fix: visible status pill, resume banner, mic fallback label ===== */
+  .wake-row{grid-column:1/-1!important;justify-self:center;width:min(880px,96vw)!important;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;margin-top:9px;padding:9px 12px;border-radius:999px;background:rgba(38,18,72,.55);border:1.5px solid rgba(251,191,36,.55);box-shadow:0 8px 28px rgba(5,2,16,.45);box-sizing:border-box}
+  .wake-row.on{border-color:rgba(52,211,153,.85);background:rgba(6,60,44,.45);box-shadow:0 0 22px rgba(52,211,153,.35)}
+  .wake-row.resume{border-color:rgba(251,191,36,.95);animation:zoha25Pulse 1.6s ease-in-out infinite}
+  @keyframes zoha25Pulse{0%,100%{box-shadow:0 0 0 rgba(251,191,36,0)}50%{box-shadow:0 0 26px rgba(251,191,36,.55)}}
+  @media (prefers-reduced-motion:reduce){.wake-row.resume{animation:none}}
+  .wake-btn{font-size:14px!important;font-weight:700!important;padding:10px 16px!important;white-space:nowrap}
+  .wake-btn[aria-pressed="true"]{background:rgba(52,211,153,.30)!important;border-color:rgba(52,211,153,.9)!important;color:#d1fae5!important}
+  .wake-note{display:block!important;font:600 13px/1.4 var(--font-ui);color:#fef3c7;text-align:center;max-width:560px;overflow-wrap:anywhere}
+  .wake-row.on .wake-note{color:#d1fae5}
+  .wake-resume{flex:none;border:1.5px solid rgba(251,191,36,.9);background:rgba(251,191,36,.22);color:#fef3c7;border-radius:999px;padding:10px 16px;font:700 14px var(--font-ui);cursor:pointer;white-space:nowrap}
+  .wake-resume[hidden]{display:none!important}
+  .mic-label{display:block!important;margin-top:6px;font-size:12px;font-weight:600;letter-spacing:.02em;text-indent:0;text-transform:none;color:#ddd6fe;text-align:center;white-space:nowrap}
+  @media (max-width:899px){.wake-row{border-radius:22px;padding:8px 10px}.wake-btn{font-size:13.5px!important;padding:9px 13px!important}.wake-note{font-size:12.5px;flex:1 1 100%}.wake-resume{font-size:13.5px}}
 </style>
 </head>
 <body>
@@ -960,9 +975,10 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       </button>
     </form>
 
-    <div class="wake-row">
-      <button class="wake-btn" id="wakeBtn" type="button" aria-pressed="false">🎙 Hi Zoha kekuren</button>
-      <span class="wake-note" id="wakeNote">On panna, “Hi Zoha” sonna reply pannuven. Tab open + mic permission venum; tab close panna kekadhu.</span>
+    <div class="wake-row" id="wakeRow">
+      <button class="wake-btn" id="wakeBtn" type="button" aria-pressed="false" aria-label="Hi Zoha kekuren ON pannu">🎙 Hi Zoha kekuren ON pannu</button>
+      <span class="wake-note" id="wakeNote" role="status" aria-live="polite">Wake OFF — button tap panna ON aagum, apram “Hi Zoha” sollu Ashik.</span>
+      <button class="wake-resume" id="wakeResumeBtn" type="button" hidden>▶ Wake resume pannu (oru tap)</button>
     </div>
     <div class="pilot-row">
       <button class="pilot-btn" id="pilotBtn" type="button" aria-pressed="false">✈ Pilot mode OFF</button>
@@ -982,7 +998,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/><path d="M8.5 21h7"/></svg>
           </button>
         </div>
-        <div class="mic-label">Tap to speak</div>
+        <div class="mic-label" id="micLabel">🎙 Mic tap panni direct-a pesu</div>
       </div>
       <button class="side-btn" id="historyBtn" type="button" aria-label="Chat history open pannu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="width:15px;height:15px"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
@@ -1165,10 +1181,11 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     <button class="toggle" id="voiceToggle" type="button" role="switch" aria-checked="true" aria-label="Voice reply on or off">
       <span class="track" aria-hidden="true"></span> Voice reply
     </button>
-    <label class="lang-wrap">Voice (female, Tamil / Indian English)
-      <select id="voiceSelect" aria-label="Voice select pannu"><option value="">Mature female auto — Tamil / Indian English (recommended)</option></select>
+    <label class="lang-wrap">Voice (azhagaana mature Indian female mattum)
+      <select id="voiceSelect" aria-label="Voice select pannu"><option value="">Auto — azhagaana mature Indian female (recommended)</option></select>
     </label>
     <button class="toggle" id="voiceTestBtn" type="button" aria-label="Voice test pannu">Voice test pannu</button>
+    <p class="limits" id="voiceNote" role="status" aria-live="polite" style="flex:1 1 100%;margin-top:4px">Ashik, voice indha device/browser-la iruka voice-a poruthu dhaan irukum. Nalla mature Indian female voice irundha adha dhaan select pannuven; Hindi, male, chinna ponnu voice use panna maaten.</p>
     <label class="lang-wrap">Language (Tanglish mattum)
       <select id="langSelect" aria-label="Pesura language, Tanglish mattum">
         <option value="en-IN" selected>Tanglish</option>
@@ -1464,7 +1481,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   var chatEl=$("chat"), reactor=$("reactor"), statusText=$("statusText"), statusSub=$("statusSub"),
       stateChip=$("stateChip"), stateLabel=$("stateLabel"),
       micBtn=$("micBtn"), textInput=$("textInput"), sendBtn=$("sendBtn"), composer=$("composer"),
-      voiceToggle=$("voiceToggle"), langSelect=$("langSelect"), voiceSelect=$("voiceSelect"), voiceTestBtn=$("voiceTestBtn"), stopBtn=$("stopBtn"),
+      voiceToggle=$("voiceToggle"), langSelect=$("langSelect"), voiceSelect=$("voiceSelect"), voiceTestBtn=$("voiceTestBtn"), voiceNote=$("voiceNote"), stopBtn=$("stopBtn"),
       scrim=$("scrim"), settingsSheet=$("settingsSheet"), notesSheet=$("notesSheet"), themeSheet=$("themeSheet"),
       menuSheet=$("menuSheet"), historySheet=$("historySheet"), briefSheet=$("briefSheet"), systemSheet=$("systemSheet"), latestBubble=$("latestBubble"),
       orKeyInput=$("orKey"), nvKeyInput=$("nvKey"), providerSelect=$("providerSelect"),
@@ -1478,6 +1495,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   var recognition = null;
   var listening = false;
   var wakeEnabled=false, wakePhase="off", wakeRec=null, wakeTimer=null, wakeErrors=0, ttsSeq=0, wakeLangFlip=false, lastHeard="", lastHeardAt=0;
+  var wakeRestartCount=0, wakeWatchdog=null, wakeHeardText="", wakeStatusMsg="", wakeResumeLabel="", wakeContinuousFailed=false, wakeEnabling=false; /* zoha25 */
   var aiHistory = []; // {role, content} for AI context only
   var pilotMode = false, pendingConfirm = null; // zoha15 pilot + risky-confirm state
 
@@ -1651,92 +1669,141 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       return /^[A-Z]/.test(w) ? hit.charAt(0).toUpperCase() + hit.slice(1) : hit;
     }).replace(/\s+/g, " ").trim();
   }
+  /* zoha25 voice: azhagaana mature Indian female mattum.
+     Tier order: 0 ta-IN eligible female (Pallavi / Google Tamil),
+     1 en-IN eligible female (Veena / Neerja / Heera, natural first),
+     2 Indian voice, gender confirm panna mudiyala (least-bad Indian),
+     3 Indian female aana young/robotic (least-bad Indian female),
+     4 vera English mature female, 5 vera English young female.
+     Hindi (hi-IN / Swara / Kalpana / Lekha...), male, vera language
+     eppovum exclude. Picker-la tier 0/1 eligible mattum dhaan varum. */
   function voiceLang(v){ return String((v && v.lang) || "").toLowerCase().replace(/_/g, "-"); }
   function voiceName(v){ return String((v && v.name) || "").toLowerCase(); }
   function isHindiVoice(v){
     var lang = voiceLang(v), n = voiceName(v);
     return lang === "hi" || lang.indexOf("hi-") === 0 ||
-      /hindi|swara|kalpana|hemant|madhur/.test(n) || /[\u0900-\u097F]/.test(n);
+      /hindi|swara|kalpana|hemant|madhur|lekha/.test(n) || /[\u0900-\u097F]/.test(n);
   }
   function isMaleVoice(v){
-    return /\b(male|ravi|valluvar|david|daniel|george|mark|guy|christopher|eric|brian|matthew|justin|joey|russell|fred|alex)\b/.test(voiceName(v));
+    return /\b(male|ravi|valluvar|prabhat|rishi|arjun|rohan|kabir|vikram|aditya|karan|rahul|amit|raj|david|daniel|george|mark|guy|christopher|eric|brian|matthew|justin|joey|russell|fred|alex|aaron|arthur|gordon)\b/.test(voiceName(v));
+  }
+  function isYoungVoice(v){
+    // Chinna ponnu / young voice — eligible-la hard exclude
+    return /(young|child|kid|teen|junior|princess|aria|jenny|ana\b|ava\b|emma|mia\b|zira|ivy\b)/.test(voiceName(v));
+  }
+  function isRoboticVoice(v){
+    return /(robot|compact|eloquence|espeak|festival|zarvox|trinoids|cellos|bubbles|boing|bells|bahh|deranged|hysterical|whisper|pipe organ|bad news|good news|novelty)/.test(voiceName(v));
   }
   function isFemaleVoice(v){
+    // Known female name/language signal mattum; unknown gender-a female-nu solla maaten
     if(isHindiVoice(v) || isMaleVoice(v)) return false;
     var lang = voiceLang(v), n = voiceName(v);
-    if(lang === "en-in" && /(neerja|heera)/.test(n)) return true; // Neerja/Heera: en-IN-la mattum dhaan female-nu count
-    if(lang.indexOf("ta") === 0 && /(pallavi|tamil|female)/.test(n)) return true;
     if(lang.indexOf("ta") === 0 && /[\u0B80-\u0BFF]/.test(n)) return true; // Google Tamil voice name
-    if(/(female|zira|aria|jenny|samantha|neerja|pallavi|veena|heera|priya|kavya|ananya|lekha|karen|moira|fiona|tessa|kajal|isha|aditi|shruti|divya|meera|rani|sangeetha|vani)/.test(n)) return true;
+    if(/(female|pallavi|veena|neerja|heera|priya|kavya|ananya|kajal|isha|aditi|shruti|divya|meera|rani|sangeetha|vani|aishwarya|anjali|deepa|geeta|kavitha|lakshmi|malathi|nithya|revathi|saranya|sharmila|vidya|yamini)/.test(n)) return true;
+    if(/(aria|jenny|ana\b|ava\b|emma|mia\b|zira|samantha|karen|moira|fiona|tessa|kate|serena|allison|susan|catherine)/.test(n)) return true;
+    if(lang.indexOf("ta") === 0 && /tamil/.test(n)) return true;
     if(/google.*english.*india/.test(n)) return true;
     if(/google (uk|us) english/.test(n)) return true;
     return false;
   }
   function isMatureFemaleVoice(v){
     // Stable, mature female — chinna ponnu / young voice venaam
-    return /(neerja|pallavi|veena|heera|lekha|karen|moira|fiona|tessa|sangeetha|vani|meera)/.test(voiceName(v));
+    if(isHindiVoice(v) || isMaleVoice(v) || isYoungVoice(v) || isRoboticVoice(v)) return false;
+    return /(neerja|pallavi|veena|heera|karen|moira|fiona|tessa|sangeetha|vani|meera|kate|serena|allison|susan|catherine)/.test(voiceName(v));
   }
-  function isYoungVoice(v){
-    return /(young|child|kid|teen|junior|aria|jenny|ana\b|ava\b|emma|mia\b|zira)/.test(voiceName(v));
+  function isIndianVoiceLang(v){
+    var lang = voiceLang(v);
+    return lang.indexOf("ta") === 0 || lang === "en-in";
   }
   function isAllowedVoice(v){
-    return !isHindiVoice(v) && /^(ta|en)(-|$)/.test(voiceLang(v)); // ta/en mattum, Hindi suththama illa
+    return !isHindiVoice(v) && !isMaleVoice(v) && /^(ta|en)(-|$)/.test(voiceLang(v)); // ta/en mattum, Hindi/male suththama illa
+  }
+  function isEligibleVoice(v){
+    // Picker + saved choice + first pick: mature Indian female mattum dhaan
+    return isAllowedVoice(v) && isIndianVoiceLang(v) && isFemaleVoice(v) &&
+      !isYoungVoice(v) && !isRoboticVoice(v);
+  }
+  function isIndianFemaleVoice(v){ return isEligibleVoice(v); }
+  function voiceTier(v){
+    if(!isAllowedVoice(v)) return -1; // Hindi / male / vera language: never
+    var lang = voiceLang(v), indian = isIndianVoiceLang(v), female = isFemaleVoice(v);
+    var bad = isYoungVoice(v) || isRoboticVoice(v);
+    if(isEligibleVoice(v)) return lang.indexOf("ta") === 0 ? 0 : 1;
+    if(indian && !female && !bad) return 2; // Indian voice, gender theriyala — least-bad Indian
+    if(indian && female) return 3; // Indian female aana young/robotic — least-bad Indian female
+    if(!indian && female && !bad) return 4; // vera English mature female
+    if(!indian && female) return 5; // kadaisi fallback mattum
+    return -1; // unknown-gender vera English: use panna maaten
   }
   function voiceScore(v){
-    if(!isAllowedVoice(v)) return -999;
+    if(isHindiVoice(v) || isMaleVoice(v)) return -999;
     var lang = voiceLang(v), n = voiceName(v), score = 0;
     if(lang === "ta-in") score += 100; // first: ta-IN female
     else if(lang.indexOf("ta") === 0) score += 90;
     else if(lang === "en-in") score += 80; // next: en-IN female natural
-    else score += 30; // vera English, kadaisi fallback mattum
+    else if(lang.indexOf("en") === 0) score += 30; // vera English, kadaisi fallback mattum
     if(isFemaleVoice(v)) score += 50;
-    if(isMaleVoice(v)) score -= 90;
-    if(n.indexOf("google") !== -1) score += 20; // natural Google Tamil/English voice
-    if(/(natural|neural|online)/.test(n)) score += 15;
-    if(lang.indexOf("ta") === 0 && /(pallavi|tamil)/.test(n)) score += 25;
-    if(lang.indexOf("ta") === 0 && /[\u0B80-\u0BFF]/.test(n)) score += 25;
-    if(lang === "en-in" && /(neerja|heera)/.test(n)) score += 25;
-    if(lang === "en-in" && /(veena|priya)/.test(n)) score += 15;
-    if(/(neerja|pallavi|veena)/.test(n)) score += 60; // mature stable female first
+    if(/pallavi/.test(n)) score += 70;
+    else if(/veena/.test(n)) score += 70;
+    else if(/neerja/.test(n)) score += 60;
+    else if(/heera/.test(n)) score += 55;
     else if(isMatureFemaleVoice(v)) score += 35;
-    else if(/(priya|kavya|ananya|kajal|isha|aditi|shruti|divya|rani)/.test(n)) score += 18;
-    if(isYoungVoice(v)) score -= 55; // young/chinna ponnu voice penalize
+    else if(/(priya|kavya|ananya|kajal|isha|aditi|shruti|divya|rani|sangeetha|vani|meera)/.test(n)) score += 25;
+    if(lang.indexOf("ta") === 0 && (/tamil/.test(n) || /[\u0B80-\u0BFF]/.test(n))) score += 20;
+    if(/google.*english.*india/.test(n)) score += 15;
+    if(/(natural|neural|online|enhanced|premium)/.test(n)) score += 15; // natural voice azhaga kekum
+    if(n.indexOf("google") !== -1) score += 12;
+    if(isYoungVoice(v)) score -= 70; // young/chinna ponnu voice hard penalize
+    if(isRoboticVoice(v)) score -= 70;
     if(/samantha/.test(n)) score -= 10;
-    if(/english.*india/.test(n)) score += 15;
-    if(v.localService) score += 2;
+    if(v && v.localService) score += 2;
     return score;
   }
-  function isIndianFemaleVoice(v){
-    var lang = voiceLang(v);
-    return isAllowedVoice(v) && !isMaleVoice(v) && isFemaleVoice(v) &&
-      (lang.indexOf("ta") === 0 || lang === "en-in");
+  function compareVoices(a, b){
+    var ta = voiceTier(a), tb = voiceTier(b);
+    if(ta !== tb) return ta - tb; // tier first: ta-IN, apram en-IN, apram least-bad
+    return voiceScore(b) - voiceScore(a);
   }
   function sortedVoices(voices){
-    var all = voices || [];
-    // Indian (ta/en-IN) female irundha en-US/en-GB suththama pool-la varadhu
-    var indian = all.filter(isIndianFemaleVoice);
-    var pool = indian.length ? indian : all;
-    return pool.filter(function(v){ return isAllowedVoice(v) && !isMaleVoice(v); })
-      .sort(function(a, b){
-        var fa = isFemaleVoice(a) ? 1 : 0, fb = isFemaleVoice(b) ? 1 : 0;
-        if(fb !== fa) return fb - fa; // female first
-        return voiceScore(b) - voiceScore(a); // apram ta-IN, apram en-IN natural
-      });
+    // Picker list: eligible mature Indian female mattum, best first
+    return (voices || []).filter(isEligibleVoice).sort(compareVoices);
+  }
+  function rankedVoices(voices){
+    // Speak fallback order: eligible first, apram least-bad; Hindi/male varave varadhu
+    return (voices || []).filter(function(v){ return voiceTier(v) >= 0; }).sort(compareVoices);
+  }
+  function bestVoice(voices){
+    var pool = rankedVoices(voices);
+    return pool.length ? pool[0] : null;
+  }
+  function voiceQuality(voices){
+    // Settings-la honest Tanglish note: device voice-a poruthu dhaan quality
+    voices = voices || [];
+    if(!voices.length) return { kind:"loading", voice:null,
+      note:"Ashik, voice list load aagitu iruku. Nalla mature Indian female voice irundha adha dhaan select pannuven; Hindi, male, chinna ponnu voice use panna maaten." };
+    var eligible = sortedVoices(voices);
+    if(eligible.length) return { kind:"eligible", voice:eligible[0],
+      note:"Voice: " + eligible[0].name + " (" + eligible[0].lang + ") — azhagaana mature Indian female select aayiruku Ashik. Voice quality indha device/browser-la iruka voice-a poruthu dhaan irukum." };
+    var best = bestVoice(voices);
+    if(best && voiceTier(best) <= 3) return { kind:"fallback-indian", voice:best,
+      note:"Ashik, honest-a solren: indha device/browser-la nalla mature Indian female voice illa. Irukardhula least-bad Indian voice dhaan select panniruken: " + best.name + " (" + best.lang + ") — konjam young illa robotic-a kekalam. Chrome-la open panna, illa device settings-la Tamil female voice install panna, voice azhaga varum. Hindi/male voice use panna maaten." };
+    if(best) return { kind:"fallback-english", voice:best,
+      note:"Ashik, honest-a solren: indha device/browser-la Indian female voice-eh illa. Least-bad English female voice dhaan select panniruken: " + best.name + " (" + best.lang + ") — Tanglish konjam clear-a varaadhu. Chrome-la open panna, illa device settings-la Tamil female voice install panna, voice azhaga varum. Hindi/male voice use panna maaten." };
+    return { kind:"none", voice:null,
+      note:"Ashik, honest-a solren: indha device/browser-la use panna mudinja female voice-eh illa. Hindi/male voice use panna maaten, adhaala browser default Tanglish-la try pannuven — voice nalla varaadhu. Chrome-la open panna, illa device settings-la Tamil female voice install panna, voice azhaga varum." };
   }
   function discardSavedVoice(){ try{ localStorage.removeItem(LS.voiceName); }catch(e){} }
   function validatedSavedVoice(voices){
     var saved = ""; try{ saved = localStorage.getItem(LS.voiceName) || ""; }catch(e){}
     if(!saved) return null;
-    // Saved Hindi voice name-na, voices load aaguradhukku munnadiye discard
-    if(/hindi|swara|kalpana|hemant|madhur/.test(saved.toLowerCase()) || /[\u0900-\u097F]/.test(saved)){ discardSavedVoice(); return null; }
+    // Saved Hindi/male/young/robotic name-na, voices load aaguradhukku munnadiye discard
+    var fake = { name:saved, lang:"" };
+    if(isHindiVoice(fake) || isMaleVoice(fake) || isYoungVoice(fake) || isRoboticVoice(fake)){ discardSavedVoice(); return null; }
     if(!voices || !voices.length) return null; // innum load aagala, valid choice-a delete pannaadha
     var match = null;
     voices.forEach(function(v){ if(v.name === saved) match = v; });
-    if(match && isAllowedVoice(match) && !isMaleVoice(match) && !isYoungVoice(match)){
-      if(!isIndianFemaleVoice(match) && voices.some(isIndianFemaleVoice)){ discardSavedVoice(); return null; }
-      return match;
-    }
-    discardSavedVoice(); // saved Hindi / male / vera language / ippo illaadha voice discard
+    if(match && isEligibleVoice(match)) return match;
+    discardSavedVoice(); // saved Hindi/male/young/non-Indian/unknown/illaadha voice discard
     return null;
   }
   function pickVoice(){
@@ -1744,49 +1811,74 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     var voices = window.speechSynthesis.getVoices() || [];
     var saved = validatedSavedVoice(voices);
     if(saved) return saved;
-    var pool = sortedVoices(voices);
-    return pool.length ? pool[0] : null;
+    return bestVoice(voices); // eligible first, illana least-bad; Hindi/male never
   }
   function populateVoices(){
-    if(!voiceSelect || !("speechSynthesis" in window)) return;
+    if(!voiceSelect) return;
+    if(!("speechSynthesis" in window)){
+      if(voiceNote) voiceNote.textContent = "Ashik, indha browser-la voice pesa mudiyaadhu (speechSynthesis illa). Chrome-la open panna voice varalam.";
+      return;
+    }
     var voices = window.speechSynthesis.getVoices() || [];
-    validatedSavedVoice(voices); // saved Hindi irundha inga discard aagidum
+    validatedSavedVoice(voices); // saved Hindi/male/young irundha inga discard aagidum
     var saved = ""; try{ saved = localStorage.getItem(LS.voiceName) || ""; }catch(e){}
-    var pool = sortedVoices(voices); // picker: ta/en mattum, female first, Hindi kedayaadhu
-    voiceSelect.innerHTML = '<option value="">Mature female auto — Tamil / Indian English (recommended)</option>' +
+    var pool = sortedVoices(voices); // picker: eligible mature Indian female mattum
+    var q = voiceQuality(voices);
+    var autoLabel = pool.length
+      ? "Auto — azhagaana mature Indian female: " + pool[0].name + " · " + pool[0].lang + " (recommended)"
+      : (q.voice ? "Auto — indha device-la iruka least-bad voice: " + q.voice.name + " · " + q.voice.lang
+                 : "Auto — nalla Indian female voice indha device-la illa");
+    voiceSelect.innerHTML = '<option value="">' + esc(autoLabel) + '</option>' +
       pool.map(function(v){
         return '<option value="' + esc(v.name) + '"' + (v.name === saved ? ' selected' : '') + '>' +
-          esc(v.name) + ' · ' + esc(v.lang) + (isMatureFemaleVoice(v) ? ' · mature female' : (isFemaleVoice(v) ? ' · female' : '')) + '</option>';
+          esc(v.name) + ' · ' + esc(v.lang) + ' · mature Indian female</option>';
       }).join("");
     if(saved && voiceSelect.value !== saved) voiceSelect.value = "";
+    if(voiceNote) voiceNote.textContent = q.note;
   }
   function testVoice(){
     var v = pickVoice();
-    logStep("info", v ? ("Voice test: " + v.name + " (" + v.lang + ")") : "Voice test: Tamil/English female voice illa, Tanglish default-la pesuren");
-    speak("Vanakkam Ashik. Naan Azii Zoha. Indha voice, clear-a iruka?", null, true);
+    var voices = ("speechSynthesis" in window) ? (window.speechSynthesis.getVoices() || []) : [];
+    var q = voiceQuality(voices);
+    logStep("info", v ? ("Voice test: " + v.name + " (" + v.lang + ")" + (q.kind === "eligible" ? "" : " — least-bad voice, device-la nalla Indian female illa"))
+                      : "Voice test: nalla Indian female voice illa, Tanglish default-la pesuren");
+    speak("Vanakkam Ashik, naan Azii Zoha. Indha voice azhaga, clear-a iruka Ashik? Naan eppovum unakku Tanglish-la dhaan pesuven.", null, true);
   }
   if(voiceSelect) voiceSelect.addEventListener("change", function(){
     var voices = ("speechSynthesis" in window) ? (window.speechSynthesis.getVoices() || []) : [];
     var chosen = null;
     voices.forEach(function(v){ if(v.name === voiceSelect.value) chosen = v; });
-    if(voiceSelect.value && (!chosen || !isAllowedVoice(chosen) || isMaleVoice(chosen) || isYoungVoice(chosen))){
+    if(voiceSelect.value && (!chosen || !isEligibleVoice(chosen))){
       discardSavedVoice(); voiceSelect.value = "";
     }else{
       try{ localStorage.setItem(LS.voiceName, voiceSelect.value); }catch(e){}
     }
+    populateVoices();
     testVoice();
   });
   if(voiceTestBtn) voiceTestBtn.addEventListener("click", testVoice);
   if("speechSynthesis" in window){
     window.speechSynthesis.getVoices();
-    window.speechSynthesis.onvoiceschanged = populateVoices; populateVoices();
+    if(window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener("voiceschanged", populateVoices);
+    else window.speechSynthesis.onvoiceschanged = populateVoices;
+    populateVoices();
   }
   function spokenTanglish(text){
     // TTS-ku mattum: chat text maaradhu. Simple short sentences, phonetic spelling,
     // comma/period pauses — voice-la kettale clear-a puriyanum.
     var t = toTanglish(text)
-      .replace(/https?:\/\/\S+/g, "")
       .replace(/```[\s\S]*?```/g, " code, chat-la paaru Ashik. ")
+      .replace(/!\[([^\]]*)\]\([^)]*\)/g, " $1 ")
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, " $1 ")
+      .replace(/https?:\/\/\S+/g, " link, chat-la paaru Ashik. ")
+      .replace(/\bwww\.\S+/g, " link, chat-la paaru Ashik. ")
+      .replace(/\b[\w.+-]+@[\w-]+\.[\w.]+\b/g, " email, chat-la paaru Ashik. ")
+      .replace(/\b[\w-]+\.(com|in|io|app|dev|org|net)(\/\S*)?\b/g, " link, chat-la paaru Ashik. ")
+      .replace(/[\[\](){}<>]/g, " ")
+      .replace(/_/g, " ")
+      .replace(/\s*\/\s*/g, ", ")
+      .replace(/%/g, " percent ")
+      .replace(/₹\s*/g, " rupees ")
       .replace(/^\s*[-•*]\s+/gm, ". ")
       .replace(/[*`#_>]/g, "")
       .replace(/[\uD83C-\uD83E][\uDC00-\uDFFF]/g, " ")
@@ -1813,6 +1905,14 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       [/\bapram\b/gi, "ap-ram"], [/\binnaiki\b/gi, "in-nai-ki"], [/\bnaalaiki\b/gi, "naa-lai-ki"],
       [/\bkandippa\b/gi, "kan-dip-pa"], [/\bmarupadiyum\b/gi, "ma-ru-pa-di-yum"],
       [/\bvanakkam\b/gi, "va-nak-kam"], [/\bnalla\b/gi, "nal-la"], [/\bsemma\b/gi, "sem-ma"],
+      [/\btheriyum\b/gi, "the-ri-yum"], [/\bmudiyaadhu\b/gi, "mu-di-yaa-dhu"], [/\bmudiyadhu\b/gi, "mu-di-ya-dhu"],
+      [/\benakku\b/gi, "e-nak-ku"], [/\bunakku\b/gi, "u-nak-ku"], [/\badhukku\b/gi, "a-dhuk-ku"], [/\bidhukku\b/gi, "i-dhuk-ku"],
+      [/\bappadi\b/gi, "ap-pa-di"], [/\bippadi\b/gi, "ip-pa-di"], [/\beppovum\b/gi, "ep-po-vum"],
+      [/\bseekiram\b/gi, "see-ki-ram"], [/\bmedhuva\b/gi, "me-dhu-va"], [/\bazhaga\b/gi, "a-zha-ga"],
+      [/\bneraya\b/gi, "ne-ra-ya"], [/\bpaathu\b/gi, "paa-thu"], [/\bvaanga\b/gi, "vaa-nga"],
+      [/\bsandhosham\b/gi, "san-dho-sham"], [/\bbayapadadha\b/gi, "ba-ya-pa-da-dha"],
+      [/\bpesuven\b/gi, "pe-su-ven"], [/\bpesuren\b/gi, "pe-su-ren"], [/\bseiyya\b/gi, "sei-ya"],
+      [/\bkonja\b/gi, "kon-ja"], [/\bmarandhudadha\b/gi, "ma-ran-dhu-da-dha"],
       [/\bmaathiri\b/gi, "maa-thi-ri"], [/\bkelu\b/gi, "ke-lu"], [/\bevlo\b/gi, "ev-lo"],
       [/\bAI\b/g, "A I"], [/\bAPI\b/g, "A P I"], [/\bUI\b/g, "U I"],
       [/\bURL\b/g, "U R L"], [/\bOTP\b/g, "O T P"],
@@ -1838,25 +1938,22 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     return out.join(" ").replace(/\s+/g, " ").replace(/,\./g, ".").replace(/\.\./g, ".").replace(/\s+([,.!?])/g, "$1").trim();
   }
   window.__zohaPilotTest = { needsPcControl:needsPcControl, riskyKind:riskyKind, checkPendingConfirm:checkPendingConfirm, setPilotMode:setPilotMode, get pilotMode(){ return pilotMode; }, get pendingConfirm(){ return pendingConfirm; } };
-  window.__zohaTanglishTest = { normalizeTanglishInput:normalizeTanglishInput, spokenTanglish:spokenTanglish, voiceScore:voiceScore, isMatureFemaleVoice:isMatureFemaleVoice, isYoungVoice:isYoungVoice, sortedVoices:sortedVoices };
+  window.__zohaTanglishTest = { normalizeTanglishInput:normalizeTanglishInput, spokenTanglish:spokenTanglish, voiceScore:voiceScore, voiceTier:voiceTier, isHindiVoice:isHindiVoice, isMaleVoice:isMaleVoice, isFemaleVoice:isFemaleVoice, isMatureFemaleVoice:isMatureFemaleVoice, isYoungVoice:isYoungVoice, isRoboticVoice:isRoboticVoice, isEligibleVoice:isEligibleVoice, isIndianFemaleVoice:isIndianFemaleVoice, sortedVoices:sortedVoices, rankedVoices:rankedVoices, bestVoice:bestVoice, voiceQuality:voiceQuality, validatedSavedVoice:validatedSavedVoice };
   function splitSpeechChunks(clean){
-    // Chrome long utterance-la synthesis-failed / 15s cutoff varum; chinna chunk-a pesu.
-    var parts = clean.match(/[^.!?]+[.!?]?/g) || [clean], chunks = [], cur = "";
+    // Short chunk, oru sentence oru utterance — pause-oda clear-a kekum.
+    // Chrome long utterance-la synthesis-failed / 15s cutoff-um varadhu.
+    var parts = clean.match(/[^.!?]+[.!?]?/g) || [clean], chunks = [];
     parts.forEach(function(part){
       part = part.trim(); if(!part) return;
-      if(part.length > 150){
-        var words = part.split(" "), buf = "";
-        words.forEach(function(w){
-          if((buf + " " + w).trim().length > 140){ if(buf) chunks.push(buf.trim()); buf = w; }
-          else buf = (buf + " " + w).trim();
-        });
-        if(buf) chunks.push(buf.trim());
-        return;
-      }
-      if((cur + " " + part).trim().length > 150){ if(cur) chunks.push(cur.trim()); cur = part; }
-      else cur = (cur + " " + part).trim();
+      if(part.length <= 110){ chunks.push(part); return; }
+      var words = part.split(" "), buf = "";
+      words.forEach(function(w){
+        if((buf + " " + w).trim().length > 100){ if(buf) chunks.push(buf.trim()); buf = w; }
+        else buf = (buf + " " + w).trim();
+        if(/,$/.test(w) && buf.length >= 55){ chunks.push(buf.trim()); buf = ""; }
+      });
+      if(buf) chunks.push(buf.trim());
     });
-    if(cur) chunks.push(cur.trim());
     return chunks.length ? chunks : [clean];
   }
   function speak(text, onDone, force){
@@ -1868,7 +1965,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     if(clean.length > 420){ var cut = clean.lastIndexOf(". ", 420); clean = (cut > 120 ? clean.slice(0, cut + 1) : clean.slice(0, 420)) + " Meedhi, chat-la paaru Aashik."; }
     var chunks = splitSpeechChunks(clean);
     var voicesPool = [];
-    try{ voicesPool = sortedVoices(window.speechSynthesis.getVoices() || []); }catch(e){}
+    try{ voicesPool = rankedVoices(window.speechSynthesis.getVoices() || []); }catch(e){} // eligible first, apram least-bad; Hindi/male never
     var firstVoice = pickVoice();
     if(firstVoice && voicesPool.indexOf(firstVoice) < 0) voicesPool.unshift(firstVoice);
     // attempt 0: chosen voice, 1: next fallback voice, 2: browser default en-IN (voice illaama)
@@ -1902,7 +1999,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       };
       u.onend = function(){
         if(settled || mySeq !== ttsSeq) return; settled = true;
-        speakChunk(idx + 1, attempt);
+        setTimeout(function(){ speakChunk(idx + 1, attempt); }, 150); // chunk naduvula chinna pause, clear-a kekum
       };
       u.onerror = function(ev){
         if(settled || mySeq !== ttsSeq) return; settled = true;
@@ -1945,7 +2042,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     try{ window.speechSynthesis.cancel(); }catch(e){}
     setTimeout(function(){ speakChunk(0, 0); }, wasSpeaking ? 180 : 30);
   }
-  window.__zohaVoiceTest = { speak:speak, splitSpeechChunks:splitSpeechChunks };
+  window.__zohaVoiceTest = { speak:speak, splitSpeechChunks:splitSpeechChunks, spokenTanglish:spokenTanglish, sortedVoices:sortedVoices, rankedVoices:rankedVoices, bestVoice:bestVoice, voiceQuality:voiceQuality, testVoice:testVoice };
   function stopSpeaking(){
     if("speechSynthesis" in window) window.speechSynthesis.cancel();
   }
@@ -2762,14 +2859,14 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     function evaluate(voices){
       voices = voices || [];
       if(!voices.length) return null;
-      var female = sortedVoices(voices).filter(function(v){ return isFemaleVoice(v); });
-      if(female.length && isIndianFemaleVoice(female[0])){
-        return sysResult("voice", name, "pass", female[0].name + " (" + female[0].lang + ") mature Tanglish female voice select aagum");
+      var q = voiceQuality(voices);
+      if(q.kind === "eligible"){
+        return sysResult("voice", name, "pass", q.voice.name + " (" + q.voice.lang + ") azhagaana mature Indian female voice select aagum");
       }
-      if(female.length){
-        return sysResult("voice", name, "limited", female[0].name + " (" + female[0].lang + ") mattum dhaan female voice iruku — Indian Tamil/en-IN female indha browser-la illa, Tanglish clear-a varaadhu");
+      if(q.voice){
+        return sysResult("voice", name, "limited", q.note);
       }
-      return sysResult("voice", name, "fail", "Tamil/English female voice kedaikala — default voice dhaan varum, Hindi voice use panna maaten");
+      return sysResult("voice", name, "fail", q.note);
     }
     var first = null;
     try{ first = evaluate(window.speechSynthesis.getVoices() || []); }catch(e){}
@@ -4792,31 +4889,75 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   /* ---------- Alexa-style wake word: "Hi Zoha" ---------- */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   function normalizeWakeText(t){
-    return String(t||"").toLowerCase().replace(/[.,!?;:'"()\[\]{}]/g," ").replace(/\s+/g," ").trim();
+    return String(t||"").toLowerCase().replace(/[.,!?;:'"()\[\]{}_\/\\|@#$%^&*+=<>~`]/g," ").replace(/-/g," ").replace(/\s+/g," ").trim();
   }
+  /* zoha25: broad wake match. Strong names work alone; weak mis-hearings
+     (zoe/joe/soya...) need a greeting, so normal speech ("soya milk") never wakes her. */
   function matchWake(raw){
     var t = normalizeWakeText(raw);
     if(!t) return null;
-    var name = "(zoha+|zona|zoya|soha|joha|zora|zola|zohra|\u0BB8\u0BCB\u0BB9\u0BBE|\u0B9C\u0BCB\u0BB9\u0BBE|\u0B9A\u0BCB\u0BB9\u0BBE|\u0BB8\u0BCB\u0BA9\u0BBE)";
-    var m = t.match(new RegExp("(?:^|\\s)(?:hi|hey|hello|hai|hei|azii|aazi|azi|\u0BB9\u0BBE\u0BAF\u0BCD|\u0BB9\u0BC7\u0BAF\u0BCD|\u0BB9\u0BB2\u0BCB)\\s+" + name + "(?:\\s+(.*))?$"));
-    if(!m) m = t.match(new RegExp("(?:^|\\s)" + name + "(?:\\s+(.*))?$"));
+    var greet = "(?:hi+|hey+|hello+|hai+|hei+|azii|aazi|azi|azhi|ஹாய்|ஹேய்|ஹலோ|ஹாயி)";
+    var strong = "(zoha+|zohha|soha|joha|zohra|sohra|johra|zona|sona|jona|zoya|zora|sora|jora|zola|sola|ஸோஹா|ஜோஹா|சோஹா|ஸோனா|ஜோனா|ஸோயா|ஜோயா|ஸோரா)";
+    var weak = "(zoe|joe|joya|soya|zoh|soh|joh|zo|jo|so|ஜோ|ஸோ|சோ)";
+    var m = t.match(new RegExp("(?:^|\\s)" + greet + "\\s*(?:zo\\s+ha|so\\s+ha|jo\\s+ha)(?:\\s+(.*))?$"));
+    if(m) return { wake:"zoha", command:(m[1]||"").replace(/^(please|da|di|appa|amma)\s+/,"").trim() };
+    m = t.match(new RegExp("(?:^|\\s)" + greet + "\\s*" + strong + "(?:\\s+(.*))?$"));
+    if(!m) m = t.match(new RegExp("(?:^|\\s)" + greet + "\\s+" + weak + "(?:\\s+(.*))?$"));
+    if(!m) m = t.match(new RegExp("(?:^|\\s)" + strong + "(?:\\s+(.*))?$"));
     if(!m) return null;
     var rest = (m[2] || "").replace(/^(please|da|di|appa|amma)\s+/,"").trim();
     return { wake:m[1], command:rest };
   }
-  window.__zohaWakeTest = { matchWake:matchWake, normalizeWakeText:normalizeWakeText };
+  /* zoha25 owner gate decision (pure, node-testable): insufficient data NEVER blocks Ashik.
+     Only a confident mismatch (enough frames, score < threshold-0.25) blocks.
+     Near/below threshold: retry once, then allow the second attempt. */
+  function ownerGateDecision(score, threshold, frames, retryUsed, monitorOn){
+    if(score===null || score===undefined || !monitorOn || !frames || frames<6)
+      return { action:"allow", reason:"insufficient" };
+    if(score>=threshold) return { action:"allow", reason:"match" };
+    if(score < threshold-0.25) return { action:"block", reason:"confident-mismatch" };
+    if(!retryUsed) return { action:"retry", reason:"near-threshold" };
+    return { action:"allow", reason:"second-attempt" };
+  }
+  function isTouchMobile(){
+    try{ return !!((window.matchMedia && window.matchMedia("(pointer:coarse)").matches) ||
+      "ontouchstart" in window || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||"")); }
+    catch(e){ return false; }
+  }
+  window.__zohaWakeTest = { matchWake:matchWake, normalizeWakeText:normalizeWakeText, ownerGateDecision:ownerGateDecision, isTouchMobile:isTouchMobile };
+  var LS_WAKE="zoha_wake_pref"; /* zoha25 persisted wake preference */
+  function wakePrefOn(){ try{ return localStorage.getItem(LS_WAKE)==="on"; }catch(e){ return false; } }
+  function setWakePref(on){ try{ localStorage.setItem(LS_WAKE, on?"on":"off"); }catch(e){} }
   function setWakeUI(){
     if(!wakeBtn) return;
+    var row=$("wakeRow"), resumeBtn=$("wakeResumeBtn");
+    var resume = !wakeEnabled && (wakePrefOn() || !!wakeResumeLabel);
     wakeBtn.setAttribute("aria-pressed", wakeEnabled ? "true" : "false");
-    wakeBtn.textContent = wakeEnabled ? "● Hi Zoha kekuren — Stop" : "🎙 Hi Zoha kekuren";
-    if(wakeNote) wakeNote.textContent = wakeEnabled
-      ? "Wake ON: “Hi Zoha” sollu. Tab open + mic permission venum; tab close panna kekadhu."
-      : "On panna, “Hi Zoha” sonna reply pannuven. Tab open + mic permission venum; tab close panna kekadhu.";
+    wakeBtn.setAttribute("aria-label", wakeEnabled ? "Kekuren, Hi Zoha sollu. Wake OFF panna tap pannu" : "Hi Zoha kekuren ON pannu");
+    wakeBtn.textContent = wakeEnabled ? "● Kekuren… Hi Zoha sollu" : "🎙 Hi Zoha kekuren ON pannu";
+    if(row){ row.classList.toggle("on", !!wakeEnabled); row.classList.toggle("resume", !!resume); }
+    if(resumeBtn){
+      resumeBtn.hidden = !resume;
+      resumeBtn.textContent = wakeResumeLabel || "▶ Wake resume pannu (oru tap)";
+    }
+    if(wakeNote){
+      var heard = wakeHeardText ? "  Kettadhu: “" + wakeHeardText.slice(0,70) + "”" : "";
+      wakeNote.textContent = wakeStatusMsg ||
+        (wakeEnabled ? "● Kekuren… “Hi Zoha” sollu Ashik (OFF panna button tap pannu)." + heard
+        : resume ? "Wake ON save aayiruku Ashik — browser rule: oru tap venum. Engayavadhu tap pannu illa Resume tap pannu, apram “Hi Zoha” sollu." + heard
+        : "Wake OFF — button tap panna ON aagum, apram “Hi Zoha” sollu Ashik." + heard);
+    }
+  }
+  function showHeard(heard){
+    wakeHeardText = heard;
+    if(statusSub) statusSub.textContent = "Kettadhu: “" + heard.slice(0,70) + "”";
+    setWakeUI();
   }
   function clearWakeTimer(){ if(wakeTimer){ clearTimeout(wakeTimer); wakeTimer=null; } }
+  function clearWakeWatchdog(){ if(wakeWatchdog){ clearTimeout(wakeWatchdog); wakeWatchdog=null; } }
   function stopWakeRecognition(){
-    clearWakeTimer();
-    if(wakeRec){ var r=wakeRec; wakeRec=null; try{ r.onend=null; r.onerror=null; r.onresult=null; r.stop(); }catch(e){} }
+    clearWakeTimer(); clearWakeWatchdog();
+    if(wakeRec){ var r=wakeRec; wakeRec=null; try{ r.onend=null; r.onerror=null; r.onresult=null; r.onstart=null; r.stop(); }catch(e){} }
   }
   function scheduleWakeRestart(mode, delay){
     clearWakeTimer();
@@ -5000,8 +5141,16 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       logStep("fail","Owner enroll mic error: "+((err&&err.name)||"unknown"));
     });
   }
+  var ownerMonitorSkipLogged=false;
   function startOwnerMonitor(){
     if(ownerMonitor||!ownerOn()) return;
+    /* zoha25: phone-la ownerMonitor getUserMedia + SpeechRecognition rendu mic-um
+       sandai podum — adhanala touch/mobile-la monitor skip, gate ALLOW pannum. */
+    if(isTouchMobile()){
+      if(!ownerMonitorSkipLogged){ ownerMonitorSkipLogged=true;
+        logStep("info","Owner monitor phone-la skip (mic conflict) — Hi Zoha block aagadhu"); }
+      return;
+    }
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) return;
     navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}}).then(function(stream){
       var AC=window.AudioContext||window.webkitAudioContext; if(!AC){stream.getTracks().forEach(function(t){t.stop();});return;}
@@ -5025,26 +5174,41 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     ownerMonitor=null; ownerFrames=[];
   }
   function verifyOwnerVoice(){
-    if(!ownerOn()) return {ok:true,score:null};
+    if(!ownerOn()) return {ok:true,score:null,frames:0,monitor:false};
     var recent=ownerFrames.filter(function(x){return Date.now()-x.t<1900;}).map(function(x){return x.f;});
-    if(recent.length<6) return {ok:false,score:0,reason:"voice sample podhala"};
+    /* zoha25: frames podhala / monitor illa-na score null — gate ALLOW pannum, silent block illa */
+    if(!ownerMonitor || recent.length<6)
+      return {ok:true,score:null,frames:recent.length,monitor:!!ownerMonitor,reason:"insufficient"};
     var feat=denoiseFeature(recent), data=ownerData();
     var scores=(data.samples||[data.v]).map(function(t){return cosine(feat,t);}).sort(function(a,b){return b-a;});
     var score=0.6*scores[0]+0.4*(scores[1]!==undefined?scores[1]:scores[0]); // multi-template match
-    return {ok:score>=ownerThreshold(),score:score};
+    return {ok:score>=ownerThreshold(),score:score,frames:recent.length,monitor:true};
   }
   var ownerRetryUsed=false;
   function ownerGate(){
     var v=verifyOwnerVoice();
-    if(v.ok){ ownerRetryUsed=false; if(v.score!==null) logStep("ok","Owner voice match aachu ("+v.score.toFixed(2)+")"); return true; }
-    if(v.score && v.score>=ownerThreshold()-0.08 && !ownerRetryUsed){
+    var d=ownerGateDecision(v.score, ownerThreshold(), v.frames, ownerRetryUsed, v.monitor);
+    if(d.action==="allow"){
+      ownerRetryUsed=false;
+      if(d.reason==="insufficient") logStep("info","Owner check data podhala (frames "+(v.frames||0)+") — Ashik-a block pannaama allow panren");
+      else if(d.reason==="second-attempt") logStep("ok","Owner voice second attempt allow panniten (match "+v.score.toFixed(2)+")");
+      else if(v.score!==null && v.score!==undefined) logStep("ok","Owner voice match aachu ("+v.score.toFixed(2)+")");
+      return true;
+    }
+    if(d.action==="retry"){
       ownerRetryUsed=true;
       logStep("info","Voice close-a iruku, clear-a kekala — marupadiyum Hi Zoha sollu Ashik");
-      speak("Ashik, clear-a kekala. Marupadiyum Hi Zoha sollu.",function(){ if(wakeEnabled) startWakeRecognition("wake"); });
+      wakeStatusMsg="Clear-a kekala Ashik — marupadiyum “Hi Zoha” sollu, indha thadava allow pannuven.";
+      setWakeUI();
+      speak("Ashik, clear-a kekala. Marupadiyum Hi Zoha sollu.",function(){ wakeStatusMsg=""; setWakeUI(); if(wakeEnabled) startWakeRecognition("wake"); });
       return false;
     }
+    /* confident mismatch mattum dhaan block — adhayum visible-a sollu, silent illa */
     ownerRetryUsed=false;
-    logStep("fail","Vera voice, ignore panniten (match "+(v.score?v.score.toFixed(2):"0")+", threshold "+ownerThreshold().toFixed(2)+")");
+    logStep("fail","Vera voice-nu confident-a theriyudhu, ignore panniten (match "+v.score.toFixed(2)+", threshold "+ownerThreshold().toFixed(2)+")");
+    wakeStatusMsg="Vera voice-nu nenachen Ashik, ignore panniten. Nee dhaan-na marupadiyum “Hi Zoha” sollu illa mic tap panni pesu.";
+    setWakeUI();
+    setTimeout(function(){ if(wakeStatusMsg.indexOf("Vera voice")===0){ wakeStatusMsg=""; setWakeUI(); } },6000);
     return false;
   }
   (function bindOwnerUI(){
@@ -5082,10 +5246,11 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     });
     refreshOwnerUI();
   })();
-  window.__zohaOwnerTest={cosine:cosine,bandFeature:bandFeature,avgFeature:avgFeature,denoiseFeature:denoiseFeature,verifyOwnerVoice:verifyOwnerVoice,ownerOn:ownerOn,hasPrint:function(){return !!ownerPrint();},isEnrolling:function(){return ownerEnrolling;},enrollOwnerVoice:enrollOwnerVoice,refreshOwnerUI:refreshOwnerUI,micErrorText:micErrorText};
+  window.__zohaOwnerTest={ownerGateDecision:ownerGateDecision,cosine:cosine,bandFeature:bandFeature,avgFeature:avgFeature,denoiseFeature:denoiseFeature,verifyOwnerVoice:verifyOwnerVoice,ownerOn:ownerOn,hasPrint:function(){return !!ownerPrint();},isEnrolling:function(){return ownerEnrolling;},enrollOwnerVoice:enrollOwnerVoice,refreshOwnerUI:refreshOwnerUI,micErrorText:micErrorText};
 
   function wakeHeard(command){
     if(!ownerGate()){ wakePhase="wake"; scheduleWakeRestart("wake",400); return; }
+    wakeStatusMsg=""; setWakeUI();
     stopWakeRecognition();
     wakeErrors = 0;
     logStep("ok","Wake word kettuchu: Hi Zoha");
@@ -5111,36 +5276,60 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   function startWakeRecognition(mode){
     if(!wakeEnabled || !SR) return;
     if(wakeRec) return;
-    if("speechSynthesis" in window && window.speechSynthesis.speaking) return;
+    if("speechSynthesis" in window && window.speechSynthesis.speaking){
+      /* pesitu irukum bodhu mic start panna mudiyadhu — konjam wait panni retry, OFF aagadhu */
+      scheduleWakeRestart(mode, 600); return;
+    }
     wakePhase = mode;
     var rec;
-    try{ rec = new SR(); }catch(e){ logStep("fail","Wake mic start panna mudiyala"); return; }
+    try{ rec = new SR(); }catch(e){ logStep("fail","Wake mic start panna mudiyala — marupadiyum try panren"); scheduleWakeRestart(mode,800); return; }
     wakeRec = rec;
-    wakeLangFlip = !wakeLangFlip;
-    rec.lang = wakeLangFlip ? "en-IN" : "ta-IN";
+    wakeRestartCount++;
+    /* zoha25: en-IN primary; ta-IN ovvoru 4th restart mattum (flip confusion illa) */
+    rec.lang = (mode==="wake" && wakeRestartCount%4===0) ? "ta-IN" : "en-IN";
+    wakeLangFlip = rec.lang==="ta-IN";
     rec.interimResults = true;
-    rec.continuous = false;
+    try{ rec.continuous = !wakeContinuousFailed; }catch(e){ rec.continuous = false; }
     rec.maxAlternatives = 5;
-    logStep("info","Mic kekudhu (" + rec.lang + ") — " + (mode==="wake" ? "Hi Zoha sollu" : "command sollu"));
-    var settled = false;
+    var settled = false, startedAt = Date.now(), gotStart = false, gotResult = false, lastResultAt = 0;
+    /* zoha25 watchdog: start/result varala-na stuck rec-a kill panni restart (OFF aagadhu).
+       Result vandhutu irundha re-arm — continuous session stuck aanaalum kandupudikum. */
+    function armWatchdog(){
+      clearWakeWatchdog();
+      wakeWatchdog = setTimeout(function(){
+        if(!wakeEnabled || settled || wakeRec!==rec) return;
+        if(gotStart && Date.now()-Math.max(startedAt,lastResultAt) < 14000){ armWatchdog(); return; }
+        logStep("info","Wake mic stuck pola ("+(gotStart?"result varala":"start aagala")+") — restart panren, wake ON dhaan");
+        stopWakeRecognition();
+        if(wakePhase===mode) startWakeRecognition(mode);
+      }, mode==="command" ? 11000 : 15000);
+    }
+    armWatchdog();
     rec.onstart = function(){
+      gotStart = true; wakeErrors = 0;
       listening = true;
       micBtn.classList.add("listening");
       if(mode==="wake") setState("listening","Hi Zoha kekuren Ashik","“Hi Zoha” sollu");
       else setState("listening","Kekuren Ashik, pesu…","Command sollu");
+      setWakeUI();
     };
     rec.onresult = function(event){
       if(settled) return;
+      gotResult = true; lastResultAt = Date.now(); wakeErrors = 0;
       var transcripts = [];
       for(var i=event.resultIndex;i<event.results.length;i++){
         for(var j=0;j<event.results[i].length;j++) transcripts.push(event.results[i][j].transcript || "");
       }
       var heard = transcripts.filter(Boolean).join(" | ").trim();
-      if(heard && heard!==lastHeard && Date.now()-lastHeardAt>700){ lastHeard=heard; lastHeardAt=Date.now(); logStep("info","Kettadhu: “" + heard.slice(0,90) + "”"); statusSub.textContent="Kettadhu: “"+heard.slice(0,70)+"”"; }
+      if(heard && heard!==lastHeard && Date.now()-lastHeardAt>500){
+        lastHeard=heard; lastHeardAt=Date.now();
+        logStep("info","Kettadhu: “" + heard.slice(0,90) + "”");
+        showHeard(heard); /* zoha25: heard text pill-laye visible */
+      }
       if(mode==="wake"){
         for(var k=0;k<transcripts.length;k++){
           var hit = matchWake(transcripts[k]);
-          if(hit){ settled=true; wakeHeard(hit.command); return; }
+          if(hit){ settled=true; clearWakeWatchdog(); wakeHeard(hit.command); return; }
         }
         return;
       }
@@ -5168,32 +5357,48 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     rec.onerror = function(event){
       var err = event && event.error ? String(event.error) : "unknown";
       if(wakeRec===rec) wakeRec = null;
+      clearWakeWatchdog();
       listening = false; micBtn.classList.remove("listening");
       if(!wakeEnabled || settled) return;
       if(err==="not-allowed" || err==="service-not-allowed"){
-        wakeEnabled=false; wakePhase="off"; setWakeUI();
-        logStep("fail","Wake mic permission illa — wake mode off");
-        reply("Mic permission kudukala Ashik. Browser settings-la indha site-ku mic permission kuduthu, marupadiyum Hi Zoha kekuren button tap pannu.", {speak:false});
+        /* permission mattum dhaan OFF — pref save-la irukum, retry banner visible */
+        wakeEnabled=false; wakePhase="off";
+        wakeResumeLabel="🔁 Mic permission kuduthutu retry pannu";
+        wakeStatusMsg="Mic permission illa Ashik ❌ Address bar pakkathula lock / site-settings tap panni Microphone → Allow pannu, apram Retry tap pannu. Illa mic button tap panni direct-a pesu.";
+        setWakeUI();
+        logStep("fail","Wake mic permission illa — instructions + retry kaatiten (pref save-la iruku)");
+        reply("Mic permission kudukala Ashik. Browser settings-la indha site-ku Microphone Allow pannu, apram Retry button tap pannu. Illa mic button tap panni direct-a pesalam.", {speak:false});
         return;
       }
-      if(err!=="no-speech" && err!=="aborted"){ wakeErrors++; logStep("fail","Wake mic problem: " + err + " — marupadiyum try panren"); }
-      if(wakeErrors > 12){
-        wakeEnabled=false; wakePhase="off"; setWakeUI();
-        logStep("fail","Wake mic pala thadava fail — wake mode off panniten");
-        idleStatus(); return;
+      /* zoha25: network/no-speech/aborted/audio-capture — ON-laye retry, eppovum auto-OFF illa */
+      wakeErrors++;
+      if(err!=="no-speech" && err!=="aborted" && (wakeErrors===1 || wakeErrors%6===0))
+        logStep("info","Wake mic problem: " + err + " — wake ON dhaan, marupadiyum try panren");
+      if(rec.continuous && Date.now()-startedAt<700 && err!=="no-speech" && !wakeContinuousFailed){
+        wakeContinuousFailed=true; /* continuous indha device-la sari varala — fallback */
+        logStep("info","Continuous mic fallback: normal mode-la restart panren");
       }
-      scheduleWakeRestart(mode, Math.min(5000, 350 * Math.pow(2, Math.min(wakeErrors,4))));
+      var delay = (err==="no-speech" || err==="aborted") ? 120
+        : Math.min(2500, 400 * Math.pow(2, Math.min(wakeErrors,3)));
+      scheduleWakeRestart(mode, delay);
     };
     rec.onend = function(){
       if(wakeRec===rec) wakeRec = null;
+      clearWakeWatchdog();
       listening = false; micBtn.classList.remove("listening");
       if(!wakeEnabled || settled) return;
-      if(wakePhase===mode) scheduleWakeRestart(mode, 250);
+      if(wakePhase===mode) scheduleWakeRestart(mode, 120); /* zoha25: gap 250 -> 120ms */
     };
     try{ rec.start(); }
     catch(e){
       if(wakeRec===rec) wakeRec=null;
-      scheduleWakeRestart(mode, 800);
+      clearWakeWatchdog();
+      if(rec.continuous && !wakeContinuousFailed){
+        wakeContinuousFailed=true;
+        logStep("info","Continuous mic start fail — normal mode-la marupadiyum try panren");
+        scheduleWakeRestart(mode, 200);
+      } else scheduleWakeRestart(mode, 800);
+      return;
     }
     if(mode==="command"){
       clearWakeTimer();
@@ -5207,33 +5412,52 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       }, 9000);
     }
   }
-  function enableWake(){
+  function enableWake(opts){
+    opts = opts || {};
+    if(wakeEnabled || wakeEnabling) return;
     if(!SR){
+      wakeResumeLabel="";
+      wakeStatusMsg="Indha browser-la wake support illa Ashik ❌ Chrome-la open pannu. Illa mic button tap panni direct-a pesu.";
+      setWakeUI();
       logStep("fail","Wake: indha browser-la voice input support illa");
-      reply("Indha browser-la wake word support illa Ashik. Chrome-la open panna Hi Zoha kekuren work aagum.");
+      if(!opts.auto) reply("Indha browser-la wake word support illa Ashik. Chrome-la open panna Hi Zoha kekuren work aagum. Illa mic button tap panni direct-a pesalam.");
       return;
     }
+    setWakePref(true); /* zoha25: pref persist — reload apramum resume banner varum */
+    wakeEnabling = true;
     stopSpeaking();
     if(listening && recognition){ try{ recognition.stop(); }catch(e){} }
     function go(){
-      wakeEnabled = true; wakePhase="wake"; wakeErrors=0; setWakeUI();
+      wakeEnabling = false;
+      wakeEnabled = true; wakePhase="wake"; wakeErrors=0; wakeRestartCount=0;
+      wakeResumeLabel=""; wakeStatusMsg="";
+      setWakeUI();
       logStep("ok","Wake mode ON — Hi Zoha kekuren");
-      startOwnerMonitor();
+      startOwnerMonitor(); /* phone-la ulla skip aagum (mic conflict) */
       setState("listening","Hi Zoha kekuren Ashik","“Hi Zoha” sollu");
       startWakeRecognition("wake");
     }
+    function denied(err){
+      wakeEnabling = false;
+      wakeEnabled=false; wakePhase="off";
+      wakeResumeLabel="🔁 Mic permission kuduthutu retry pannu";
+      wakeStatusMsg="Mic permission kedakala Ashik ❌ Lock / site-settings icon tap panni Microphone → Allow pannu, apram Retry tap pannu. Illa mic button tap panni direct-a pesu.";
+      setWakeUI();
+      logStep("fail","Wake mic permission illa"+((err&&err.name)?" ("+err.name+")":"")+" — retry banner kaatiten");
+      if(!opts.auto) reply("Mic permission kudukala Ashik. Site settings-la Microphone Allow pannitu Retry tap pannu. Permission kudutha dhaan Hi Zoha kekka mudiyum.", {speak:false});
+    }
+    /* zoha25 permission pre-check: clear Tanglish error + retry button */
     if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){
       navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
-        stream.getTracks().forEach(function(t){ t.stop(); });
+        stream.getTracks().forEach(function(tr){ tr.stop(); });
         go();
-      }).catch(function(){
-        logStep("fail","Wake mic permission illa");
-        reply("Mic permission kudukala Ashik. Permission kudutha dhaan Hi Zoha kekka mudiyum.", {speak:false});
-      });
+      }).catch(denied);
     }else go();
   }
   function disableWake(reason){
-    wakeEnabled=false; wakePhase="off"; stopWakeRecognition(); stopOwnerMonitor(); setWakeUI();
+    setWakePref(false); /* user OFF pannita pref-um OFF */
+    wakeEnabled=false; wakePhase="off"; wakeResumeLabel=""; wakeStatusMsg="";
+    stopWakeRecognition(); stopOwnerMonitor(); setWakeUI();
     listening=false; micBtn.classList.remove("listening");
     logStep("info", reason || "Wake mode OFF panniten");
     if(!busy) idleStatus();
@@ -5242,10 +5466,31 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     if(wakeEnabled) disableWake();
     else enableWake();
   });
+  var wakeResumeBtn=$("wakeResumeBtn");
+  if(wakeResumeBtn) wakeResumeBtn.addEventListener("click", function(){ enableWake(); });
   document.addEventListener("visibilitychange", function(){
     if(!document.hidden && wakeEnabled && wakePhase==="wake" && !wakeRec) startWakeRecognition("wake");
   });
-  setWakeUI();
+  /* zoha25: pref ON-na load-laye auto-enable try; browser gesture/permission block panna
+     prominent resume banner + first tap anywhere (wake/mic button thavira, double-toggle
+     avoid panna) auto-enable. Honest: tap illaama mic start panna browser vidaadhu. */
+  (function initWakePref(){
+    setWakeUI();
+    if(!wakePrefOn()) return;
+    logStep("info","Wake pref ON save aayiruku — auto-enable try panren, block aana oru tap-la resume aagum");
+    setWakeUI();
+    var resumed=false;
+    document.addEventListener("pointerdown", function(ev){
+      if(resumed || wakeEnabled || !wakePrefOn()) return;
+      var id = ev.target && ev.target.id;
+      if(id==="wakeBtn" || id==="wakeResumeBtn" || id==="micBtn") return;
+      if(ev.target && ev.target.closest && ev.target.closest("#wakeBtn,#wakeResumeBtn,#micBtn")) return;
+      resumed=true;
+      logStep("info","First tap — wake resume panren Ashik");
+      enableWake();
+    }, true);
+    setTimeout(function(){ if(!wakeEnabled && wakePrefOn()) enableWake({auto:true}); }, 600);
+  })();
 
   /* ---------- speech in ---------- */
   micBtn.addEventListener("click", function(){
@@ -5268,7 +5513,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     recognition.lang = "en-IN"; // mic Tanglish, reply-um Tanglish mattum dhaan
     recognition.interimResults = true;
     recognition.continuous = false;
-    recognition.maxAlternatives = 1;
+    recognition.maxAlternatives = 5; /* zoha25 mic fallback */
     var finalText = "";
 
     recognition.onstart = function(){
@@ -5289,14 +5534,15 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       if(shown){
         textInput.value = shown;
         autoGrow();
-        statusSub.textContent = "“" + shown + "”";
+        statusSub.textContent = "Kettadhu: “" + shown.slice(0,70) + "”";
+        wakeHeardText = shown; setWakeUI();
       }
     };
     recognition.onerror = function(event){
       logStep("fail","Mic problem: " + event.error);
       listening = false;
       micBtn.classList.remove("listening");
-      micBtn.setAttribute("aria-label", "Mic tap panni pesu");
+      micBtn.setAttribute("aria-label", "Mic tap panni direct-a pesu");
       if(event.error === "not-allowed" || event.error === "service-not-allowed"){
         reply("Mic permission kudukala Ashik. Browser settings-la indha site-ku mic permission kuduthu marupadiyum try pannu — illa type panni sollu, ellame seiven.");
       }else if(event.error === "no-speech"){
@@ -5311,7 +5557,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       var wasListening = listening;
       listening = false;
       micBtn.classList.remove("listening");
-      micBtn.setAttribute("aria-label", "Mic tap panni pesu");
+      micBtn.setAttribute("aria-label", "Mic tap panni direct-a pesu");
       var text = finalText.trim();
       if(text) logStep("ok","Voice command kettuchu");
       if(text){
