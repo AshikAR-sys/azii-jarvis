@@ -7,13 +7,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha37" />
+<meta name="azii-version" content="zoha38" />
 <meta name="theme-color" content="#150826" />
 
 
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha37"){q.set("v","zoha37");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha38"){q.set("v","zoha38");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -26,12 +26,12 @@ var st=localStorage.getItem("jarvis_style");
 if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.setAttribute("data-style",st);
 }catch(e){}})();
 </script>
-<link rel="icon" type="image/png" href="/api/icon?v=zoha37" />
+<link rel="icon" type="image/png" href="/api/icon?v=zoha38" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Azii Zoha" />
-<link rel="apple-touch-icon" href="/api/icon?v=zoha37" />
+<link rel="apple-touch-icon" href="/api/icon?v=zoha38" />
 <title>Azii Zoha</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1021,6 +1021,36 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     body[data-zoha-state="speaking"] .hud-wave i{animation:waveAlive .62s ease-in-out infinite alternate!important}
     body[data-zoha-state="listening"] .hud-wave i{animation:waveAlive 1.05s ease-in-out infinite alternate!important}
     .mic-btn.listening{animation:pulse-fast .9s ease-in-out infinite!important}
+  }
+
+  /* ===== zoha38 top-center overlap fix ONLY: subtitle / status / IDLE clear stacked spacing, clean Aurora 3 themes kept ===== */
+  .brand h1{line-height:1.15}
+  .brand small{line-height:1.35}
+  .state-chip .state-word{flex:none}
+  @media (min-width:900px){
+    header{min-height:96px}
+    .brand{top:16px}
+    .brand small{margin-top:7px}
+    .hero{width:min(410px,29dvh,30vw)!important;margin:14px auto 0!important}
+    .state-chip{margin-top:12px;flex-wrap:nowrap;gap:10px}
+    .state-chip #charStatus{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .status{margin-top:9px}
+  }
+  @media (min-width:900px) and (max-height:760px){
+    header{min-height:84px}
+    .hero{width:min(380px,26dvh,30vw)!important;margin-top:10px!important}
+    .state-chip{margin-top:9px}
+  }
+  @media (max-width:899px){
+    header{min-height:66px}
+    .brand{top:10px;left:50%}
+    .brand small{margin-top:5px}
+    .state-chip{margin-top:9px;flex-wrap:nowrap;gap:8px}
+    .status{margin-top:7px}
+  }
+  @media (max-width:760px){
+    header{min-height:62px}
+    .hero{width:min(42%,150px,14.5dvh)!important;margin:10px auto 0!important}
   }
 </style>
 </head>

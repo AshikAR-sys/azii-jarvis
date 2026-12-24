@@ -4,6 +4,6 @@
   "laptop_version": "4.7",
   "versionCode": 35,
   "versionName": "4.4",
-  "website_version": "zoha37",
-  "notes": "Azii Zoha clean Aurora Z revert: Aurora Z/Bloom/Orbit 3 identities only, coral/jellyfish/wireframe/particle-face clutter removed, panels no overlap, phone idle zero loop. All features kept. Website zoha37, phone v4.4/code35, laptop v4.7. Zero cost, low RAM, no lag."
+  "website_version": "zoha38",
+  "notes": "Azii Zoha zoha38: top-center subtitle/status/IDLE overlap fix only, clean Aurora Z/Bloom/Orbit 3 identities kept, phone idle zero loop. Website zoha38, phone v4.4/code35, laptop v4.7. Zero cost, low RAM, no lag."
 }
