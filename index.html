@@ -7,13 +7,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha18" />
+<meta name="azii-version" content="zoha19" />
 <meta name="theme-color" content="#000000" />
 
 
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha18"){q.set("v","zoha18");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha19"){q.set("v","zoha19");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -173,8 +173,9 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   .field label .tag.backup{background:rgba(var(--accent2-rgb),.2);color:var(--accent2)}
   .field input[type="password"],.field select{width:100%;min-height:50px;border-radius:14px;padding:11px 14px;background:var(--field-bg);border:1px solid var(--line);color:var(--text);font-size:16px}
   .field input:focus,.field select:focus{border-color:var(--line2);outline:none;box-shadow:0 0 0 3px rgba(var(--glow-rgb),.16)}
-  .field .saved{font-size:13px;color:var(--ok);font-weight:500;margin-top:6px;display:none}
+  .field .saved{font-size:13px;color:var(--ok);font-weight:500;margin-top:6px;display:block;line-height:1.5}
   .field .saved.show{display:block}
+  .field .saved.missing{color:var(--warn)}
   .warn-box{margin-top:18px;border:1px solid rgba(251,191,36,.45);background:rgba(251,191,36,.08);border-radius:15px;padding:13px 15px;font-size:14.5px;font-weight:400;line-height:1.65;color:var(--warn-text)}
   .warn-box b{color:var(--heading)}
   .balance-box{margin-top:14px;border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:15px}
@@ -727,16 +728,16 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   <h2 id="settingsTitle">SETTINGS
     <button class="close-x" type="button" data-close aria-label="Settings close pannu">✕</button>
   </h2>
-  <p class="hint">Free AI brain connect panna, un free key-a inga paste pannu. Key indha browser-la mattum dhaan save aagum — code-layum server-layum poda maaten. Free model mattum dhaan lock panni irukken, paid model select aagave mudiyaadhu, so charge varadhu.</p>
+  <p class="hint">Free AI brain connect panna, un free key-a inga paste pannu — <b style="color:var(--cyan2)">paste panna udane auto-save aagum</b>, Save amukka thevai illa. Box empty-a vitta pazhaya key delete aagadhu; delete panna keezha "Keys clear pannu" mattum dhaan. Key indha browser-la mattum dhaan save aagum — code-layum server-layum poda maaten. Free model mattum dhaan lock panni irukken, paid model select aagave mudiyaadhu, so charge varadhu.</p>
   <div class="field">
     <label for="orKey">OpenRouter free key <span class="tag">Phone-ku reliable</span></label>
     <input type="password" id="orKey" placeholder="sk-or-…" autocomplete="off" spellcheck="false" aria-describedby="orSaved">
-    <div class="saved" id="orSaved">Save aayiduchu — indha browser-la mattum iruku.</div>
+    <div class="saved show missing" id="orSaved" role="status">Key save aayiruka-nu check panren…</div>
   </div>
   <div class="field">
     <label for="nvKey">NVIDIA free key <span class="tag backup">Backup</span></label>
     <input type="password" id="nvKey" placeholder="nvapi-…" autocomplete="off" spellcheck="false" aria-describedby="nvSaved">
-    <div class="saved" id="nvSaved">Save aayiduchu — indha browser-la mattum iruku.</div>
+    <div class="saved show missing" id="nvSaved" role="status">Key save aayiruka-nu check panren…</div>
   </div>
   <div class="field">
     <label for="providerSelect">Provider</label>
@@ -1660,6 +1661,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     if(focusable) setTimeout(function(){ try{ focusable.focus({preventScroll:true}); }catch(e){} }, 320);
   }
   function closeSheets(instant){
+    if(openSheetEl === settingsSheet && typeof autoSaveKeys === "function") autoSaveKeys("close"); /* zoha19: close pannum bodhu auto-save */
     [settingsSheet, notesSheet, themeSheet, menuSheet, historySheet, briefSheet, systemSheet].forEach(function(s){
       s.classList.remove("open");
       if(instant) s.hidden = true;
@@ -1680,52 +1682,129 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     if(!openSheetEl) return;
     if(e.target === scrim) closeSheets();
   });
-  closeSheets(true); /* zoha18: modal command-la mattum open aagum, load-la illa */
+  closeSheets(true); /* zoha19: modal command-la mattum open aagum, load-la illa */
   $("themeBtn").addEventListener("click", function(){ openSheet(themeSheet); });
   $("menuBtn").addEventListener("click", function(){ openSheet(menuSheet); });
   $("historyBtn").addEventListener("click", function(){ openSheet(historySheet); scrollChat(); });
-  $("settingsBtn").addEventListener("click", function(){ refreshKeyUI(); openSheet(settingsSheet); });
+  $("settingsBtn").addEventListener("click", function(){
+    var now = refreshKeyUI(true); openSheet(settingsSheet);
+    if(now.openrouter || now.nvidia)
+      showSettingsMsg("\u2713 Key save aayiruku Ashik \u2014 marupadiyum paste panna thevai illa. Pudhu key-na mattum box-la paste pannu, auto-save aagum.", true);
+    else
+      showSettingsMsg("Innum key save aagala Ashik. " + KEY_GUIDE, false);
+  });
   $("notesBtn").addEventListener("click", function(){ renderNotes(); openSheet(notesSheet); });
 
-  /* ---------- settings / keys ---------- */
-  function getKey(provider){
-    try{ return (localStorage.getItem(PROVIDERS[provider].storeKey) || "").trim(); }
-    catch(e){ return ""; }
+  /* ---------- settings / keys (zoha19 key-save fix) ----------
+     Paste clean (quotes/Bearer/space/newline), input/close auto-save,
+     empty box pazhaya key-a delete pannaadhu — explicit Clear mattum delete.
+     Save pannina readback verify panni dhaan "save aachu" sollum. */
+  function cleanKey(raw){
+    var s = String(raw == null ? "" : raw).trim();
+    for(var i = 0; i < 4; i++){
+      var before = s;
+      s = s.replace(/^["'`\u201c\u201d\u2018\u2019]+/, "").replace(/["'`\u201c\u201d\u2018\u2019,;]+$/, "").trim();
+      s = s.replace(/^(?:authorization\s*:\s*)?bearer[\s:]+/i, "").trim();
+      s = s.replace(/\s+/g, "");
+      s = s.replace(/^["'`\u201c\u201d\u2018\u2019]+/, "").replace(/["'`\u201c\u201d\u2018\u2019,;]+$/, "");
+      if(/^(bearer|authorization:)$/i.test(s)) s = "";
+      if(s === before) break;
+    }
+    return s;
   }
-  function refreshKeyUI(){
+  function getKey(provider){
+    try{
+      var raw = localStorage.getItem(PROVIDERS[provider].storeKey) || "";
+      var cleaned = cleanKey(raw);
+      if(cleaned && cleaned !== raw) localStorage.setItem(PROVIDERS[provider].storeKey, cleaned); /* pazhaya dirty key migrate */
+      return cleaned;
+    }catch(e){ return ""; }
+  }
+  function hasKey(provider){ return !!getKey(provider); }
+  function hasAnyKey(){ return hasKey("openrouter") || hasKey("nvidia"); }
+  var keyDirty = { openrouter:false, nvidia:false }, keySaveTimer = null;
+  function keyStatusText(provider, saved){
+    if(saved) return "\u2713 Save aayiruku \u2014 indha browser-la mattum iruku. Marupadiyum paste panna thevai illa.";
+    return provider === "openrouter"
+      ? "Innum save aagala \u2014 openrouter.ai/keys-la free key eduthu inga paste pannu, udane auto-save aagum."
+      : "Innum save aagala \u2014 build.nvidia.com-la free key eduthu inga paste pannu, udane auto-save aagum.";
+  }
+  function refreshKeyUI(refill){
     var orK = getKey("openrouter"), nvK = getKey("nvidia");
-    if(document.activeElement !== orKeyInput) orKeyInput.value = orK;
-    if(document.activeElement !== nvKeyInput) nvKeyInput.value = nvK;
-    $("orSaved").className = "saved" + (orK ? " show" : "");
-    $("nvSaved").className = "saved" + (nvK ? " show" : "");
+    if(refill){ orKeyInput.value = orK; nvKeyInput.value = nvK; keyDirty.openrouter = keyDirty.nvidia = false; }
+    var orS = $("orSaved"), nvS = $("nvSaved");
+    orS.textContent = keyStatusText("openrouter", !!orK);
+    orS.className = "saved show" + (orK ? "" : " missing");
+    nvS.textContent = keyStatusText("nvidia", !!nvK);
+    nvS.className = "saved show" + (nvK ? "" : " missing");
     keyDot.className = "dot" + ((orK || nvK) ? " on" : "");
+    return { openrouter:orK, nvidia:nvK };
   }
   function showSettingsMsg(text, ok){
     settingsMsg.textContent = text;
     settingsMsg.className = "sheet-msg show " + (ok ? "ok" : "err");
   }
+  var KEY_GUIDE = "Guide Ashik: keezha iruka link-la free key edu (NVIDIA build.nvidia.com / OpenRouter openrouter.ai/keys), full key-a mela box-la paste pannu \u2014 udane auto-save aagum, Save amukka kooda thevai illa. Key-a chat-la anupaadha.";
+  function saveKeys(source){
+    var inputs = { openrouter:orKeyInput, nvidia:nvKeyInput };
+    var fields = source === "save" ? ["openrouter", "nvidia"]
+      : ["openrouter", "nvidia"].filter(function(p){ return keyDirty[p]; });
+    if(!fields.length) return null;
+    var saved = [], kept = [], failed = [];
+    fields.forEach(function(p){
+      var cleaned = cleanKey(inputs[p].value);
+      if(cleaned){
+        try{
+          localStorage.setItem(PROVIDERS[p].storeKey, cleaned);
+          if(getKey(p) === cleaned) saved.push(p); else failed.push(p); /* readback verify */
+        }catch(e){ failed.push(p); }
+      }else if(hasKey(p)){
+        kept.push(p); /* empty = pazhaya key safe, delete illa */
+      }
+      if(failed.indexOf(p) === -1) keyDirty[p] = false;
+    });
+    try{ localStorage.setItem(LS.provider, providerSelect.value); }catch(e){}
+    var now = refreshKeyUI(source === "save" || source === "close");
+    var any = !!(now.openrouter || now.nvidia);
+    var label = function(p){ return PROVIDERS[p].label; };
+    if(failed.length){
+      showSettingsMsg("Save verify panna mudiyala Ashik \u2014 browser storage block aayirukalam. Private/incognito mode-la irundha normal mode-la try pannu. Key box-laye iruku, delete aagala.", false);
+    }else if(saved.length){
+      var warn = "";
+      if(saved.indexOf("openrouter") > -1 && now.openrouter.indexOf("sk-or-") !== 0) warn += " OpenRouter key `sk-or-` la start aaganum, oru vaati check pannu.";
+      if(saved.indexOf("nvidia") > -1 && now.nvidia.indexOf("nvapi-") !== 0) warn += " NVIDIA key `nvapi-` la start aaganum, oru vaati check pannu.";
+      showSettingsMsg("\u2713 Save aayiduchu + verify aachu Ashik (" + saved.map(label).join(" + ") + "). Key indha browser-la mattum dhaan iruku, marupadiyum paste panna thevai illa." +
+        (kept.length ? " Pazhaya " + kept.map(label).join(" + ") + " key-um safe-a iruku." : "") + warn, !warn);
+    }else if(kept.length){
+      showSettingsMsg("\u2713 Pazhaya key safe-a save aayiruku Ashik (" + kept.map(label).join(" + ") + "). Box empty-a vitta delete aagadhu \u2014 delete panna 'Keys clear pannu' mattum dhaan.", true);
+    }else{
+      showSettingsMsg("Innum key save aagala Ashik. " + KEY_GUIDE, false);
+    }
+    return { ok:!failed.length && any, saved:saved, kept:kept, any:any };
+  }
+  function autoSaveKeys(source){ return saveKeys(source || "auto"); }
+  [ ["openrouter", orKeyInput], ["nvidia", nvKeyInput] ].forEach(function(pair){
+    var p = pair[0], input = pair[1];
+    input.addEventListener("input", function(){
+      keyDirty[p] = true;
+      clearTimeout(keySaveTimer);
+      keySaveTimer = setTimeout(function(){ autoSaveKeys("auto"); }, 500);
+    });
+    input.addEventListener("paste", function(){
+      keyDirty[p] = true;
+      clearTimeout(keySaveTimer);
+      keySaveTimer = setTimeout(function(){ autoSaveKeys("auto"); }, 60);
+    });
+    input.addEventListener("blur", function(){ if(keyDirty[p]) autoSaveKeys("auto"); });
+  });
+  window.addEventListener("pagehide", function(){ autoSaveKeys("close"); });
+  document.addEventListener("visibilitychange", function(){
+    if(document.visibilityState === "hidden") autoSaveKeys("close");
+  });
   $("saveKeysBtn").addEventListener("click", function(){
-    var orK = orKeyInput.value.trim(), nvK = nvKeyInput.value.trim();
-    try{
-      if(orK) localStorage.setItem(PROVIDERS.openrouter.storeKey, orK);
-      else localStorage.removeItem(PROVIDERS.openrouter.storeKey);
-      if(nvK) localStorage.setItem(PROVIDERS.nvidia.storeKey, nvK);
-      else localStorage.removeItem(PROVIDERS.nvidia.storeKey);
-      localStorage.setItem(LS.provider, providerSelect.value);
-    }catch(e){
-      showSettingsMsg("Save panna mudiyala Ashik — browser storage block aayirukalam. Private/incognito mode-la irundha normal mode-la try pannu.", false);
-      return;
-    }
-    refreshKeyUI();
-    if(!orK && !nvK){
-      showSettingsMsg("Key edhuvum podala Ashik. Quick commands work aagum, aana AI kelvi-ku free key venum.", false);
-      return;
-    }
-    var warn = "";
-    if(orK && orK.indexOf("sk-or-") !== 0) warn += " OpenRouter key `sk-or-` la start aaganum, oru vaati check pannu.";
-    if(nvK && nvK.indexOf("nvapi-") !== 0) warn += " NVIDIA key `nvapi-` la start aaganum, oru vaati check pannu.";
-    showSettingsMsg("Save aayiduchu Ashik. Key indha browser-la mattum dhaan iruku." + warn, !warn);
-    addMsg("zoha", "Settings save panniten Ashik. Ippo coding/study kelvi kelu, naan answer panren.");
+    var r = saveKeys("save");
+    if(r && r.ok && r.saved.length)
+      addMsg("zoha", "Settings save panniten Ashik. Ippo coding/study kelvi kelu, naan answer panren.");
   });
   $("clearKeysBtn").addEventListener("click", function(){
     try{
@@ -1733,8 +1812,9 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       localStorage.removeItem(PROVIDERS.nvidia.storeKey);
     }catch(e){}
     orKeyInput.value = ""; nvKeyInput.value = "";
-    refreshKeyUI();
-    showSettingsMsg("Keys rendu-me clear panniten Ashik. Quick commands ippovum work aagum.", true);
+    keyDirty.openrouter = keyDirty.nvidia = false;
+    refreshKeyUI(false);
+    showSettingsMsg("Keys rendu-me clear panniten Ashik. Quick commands ippovum work aagum. Pudhu key venumna " + KEY_GUIDE, true);
   });
   providerSelect.addEventListener("change", function(){
     try{ localStorage.setItem(LS.provider, providerSelect.value); }catch(e){}
@@ -1798,7 +1878,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       if(target === "settings"){
         balanceResult.innerHTML = fmt(text);
       }else{
-        addMsg("zoha", text, (!orK && !nvK) ? { action:{ label:"Settings open pannu", fn:function(){ refreshKeyUI(); openSheet(settingsSheet); } } } : null);
+        addMsg("zoha", text, (!orK && !nvK) ? { action:{ label:"Settings open pannu", fn:function(){ refreshKeyUI(true); openSheet(settingsSheet); } } } : null);
         if(shortSpeak) speak(shortSpeak);
         if(!busy && !listening) idleStatus();
       }
@@ -2241,8 +2321,8 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     var saved = [], storageOk = true;
     ["nvidia", "openrouter"].forEach(function(pid){
       try{
-        var v = localStorage.getItem(PROVIDERS[pid].storeKey);
-        if(v && String(v).trim()) saved.push(pid);
+        localStorage.getItem(PROVIDERS[pid].storeKey); /* storage access check */
+        if(hasKey(pid)) saved.push(pid); /* unified trimmed/cleaned hasKey */
       }catch(e){ storageOk = false; }
     });
     return { saved:saved, storageOk:storageOk };
@@ -2852,7 +2932,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
         "Indha kelvi-ku AI brain venum Ashik, aana Settings-la " + which + " innum podala.\n" +
         "Quick commands (music/site open, time, notes) key illamaave work aagum. " +
         "Coding/study kelvi-ku free key-a Settings-la paste pannu — key un browser-la mattum dhaan save aagum.",
-        { action:{ label:"Settings open pannu", fn:function(){ refreshKeyUI(); openSheet(settingsSheet); } } }
+        { action:{ label:"Settings open pannu", fn:function(){ refreshKeyUI(true); openSheet(settingsSheet); } } }
       );
       return;
     }
@@ -2947,7 +3027,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
         text = "AI reply varala Ashik, edho problem. Konjam wait panni marupadiyum kelu. Quick commands ippovum work aagum.";
       }
       logStep("fail","AI reply varala — " + ((errs || []).map(function(e){ return e.provider + "/" + (e.model||"") + " " + (e.status === -1 ? "network" : e.empty ? "empty" : e.status); }).join(", ") || "theriyaadha reason"));
-      reply(text, { action:{ label:"Settings open pannu", fn:function(){ refreshKeyUI(); openSheet(settingsSheet); } } });
+      reply(text, { action:{ label:"Settings open pannu", fn:function(){ refreshKeyUI(true); openSheet(settingsSheet); } } });
     }
     attempt(0);
   }
@@ -3478,12 +3558,12 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   });
 
   /* ---------- init ---------- */
-  refreshKeyUI();
+  refreshKeyUI(true);
   idleStatus();
-  var hasKey = !!(getKey("openrouter") || getKey("nvidia"));
+  var keyReady = hasAnyKey();
   addMsg("zoha",
     "Vanakkam Ashik, naan **Azii Zoha**. Mic tap panni pesalam, illa type pannalam. “Hi Zoha kekuren” on panna, Hi Zoha sonna reply pannuven. **Help** nu sonna list kaatren." +
-    (hasKey ? " AI brain connect aayiruku, kelvi kelu." : ""),
+    (keyReady ? " AI brain connect aayiruku, kelvi kelu." : ""),
     { noScroll:true }
   );
 })();
