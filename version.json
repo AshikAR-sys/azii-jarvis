@@ -1,9 +1,9 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "5.2",
-  "versionCode": 40,
-  "versionName": "4.9",
-  "website_version": "zoha47",
-  "notes": "Azii Zoha zoha47: orb melt fade no hard edge (edge-cropped art + baked alpha + stronger mask), truly thin Outfit 300 time, caption visible above mic, steps hidden until real steps, zero-lag static idle, speaking widen. Zero cost."
+  "laptop_version": "5.3",
+  "versionCode": 41,
+  "versionName": "5.0",
+  "website_version": "zoha48",
+  "notes": "Azii Zoha zoha48: owner-voice toggle clear ON=Ashik voice mattum OFF=ella voice-um, voice command, fluent Tanglish-mixed Tamil voice, Z subtle particle sphere, thin steps no timestamps, one-line weather, short caption, zero lag free."
 }
