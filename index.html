@@ -7,13 +7,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha56" />
+<meta name="azii-version" content="zoha57" />
 <meta name="theme-color" content="#150826" />
 
 
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha56"){q.set("v","zoha56");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha57"){q.set("v","zoha57");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -26,12 +26,12 @@ var st=localStorage.getItem("jarvis_style");
 if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.setAttribute("data-style",st);
 }catch(e){}})();
 </script>
-<link rel="icon" type="image/png" href="/api/icon?v=zoha56" />
+<link rel="icon" type="image/png" href="/api/icon?v=zoha57" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Azii Zoha" />
-<link rel="apple-touch-icon" href="/api/icon?v=zoha56" />
+<link rel="apple-touch-icon" href="/api/icon?v=zoha57" />
 <title>Azii Zoha</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1420,7 +1420,7 @@ header:hover .head-actions,header:hover #menuBtn,header:focus-within .head-actio
 .hero[data-state="speaking"] .core-img,body[data-zoha-state="speaking"] .core-img{animation:zoha53Speak .75s ease-in-out infinite alternate!important}
 @media(max-width:899px){.hero{width:min(94vw,56dvh)!important;top:42%!important}.top-hud{left:16px!important;top:72px!important}.hud-time{font-size:30px!important}.lower{bottom:16px!important}.mic-row{gap:22px!important}}
 @media(prefers-reduced-motion:reduce){header .head-actions,header #menuBtn{transition:none!important}}
-</style><style>/* zoha56 idle ONLY reference: strip all chrome, Ashik real laptop video fix */
+</style><style>/* zoha57 idle ONLY reference: strip all chrome, Ashik real laptop video fix */
 #briefBtn,#installDesktopBtn,.composer,.wake-row,.conn-row,.pilot-row,.away-row,.state-chip,.hud-wave,.char-sub,.latest,.mic-label,.mobile-tools{display:none!important}
 body.zoha-tools .composer{display:flex!important}
 body.zoha-tools .wake-row{display:flex!important}
@@ -2059,7 +2059,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
     "Coding / study kelvi vandha step-by-step easy Tanglish-la explain pannu, code thevai-na chinna code block kodu, explanation Tanglish-laye irukanum. " +
     "Ashik-a peru solli koopdu eppavavadhu. Theriyaadha vishayatha theriyaadhu nu honest-a sollu, invent pannaadha. " +
     "Private details (PIN, phone number) ketkaadha, share-um pannaadha. " +
-    "SUPERB JARVIS BEHAVIOUR: calm, sharp, confident, warm female friend. First direct badhil/action, apram chinna reason. Mudiyaadhu nu easy-a solladha, mudiyura vazhi sollu. Safe velaiku permission kekkadha, seidhu mudichidu; confirmation send/pay/delete/install/OTP/password risky vishayathuku mattum kelu. Fake success solladha. Cloud brain dhaan main (NVIDIA/OpenRouter free), local brain optional OFF, paid eppovum illa.";
+    "SUPERB JARVIS BEHAVIOUR: calm, sharp, confident, warm female friend. First direct badhil/action, apram chinna reason. Mudiyaadhu nu easy-a solladha, mudiyura vazhi sollu. Safe velaiku permission kekkadha, seidhu mudichidu; confirmation send/pay/delete/install/OTP/password risky vishayathuku mattum kelu. Fake success solladha. Cloud brain dhaan main (NVIDIA/OpenRouter free), local brain optional OFF, paid eppovum illa. FINAL ANSWER ONLY: thinking process, analysis, reasoning, draft, step-by-step internal plan edhuvum output-la kaatadha. Direct final badhil mattum kodu, usually 1-3 short Tanglish sentence.";
 
   /* zoha37: role picker + natural short Tanglish. Cloud brain, heavy model illa. */
   var ZOHA_ROLES = {
@@ -2279,6 +2279,21 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
       return idx % 2 === 1 ? part : tanglishCleanPart(part);
     }).join("").replace(/\n{3,}/g, "\n\n").trim();
   }
+  /* zoha57: reasoning/thinking leak display/speech-la varakoodadhu.
+     Think blocks strip; leak-only reply empty -> backup model try aagum. */
+  function cleanAIReply(text){
+    var t=String(text||"").trim();
+    t=t.replace(/<(think|thinking|reasoning|analysis)>[\s\S]*?<\/\1>/gi," ").trim();
+    t=t.replace(/<(think|thinking|reasoning|analysis)>[\s\S]*$/gi," ").trim();
+    t=t.replace(/^\[(thinking|reasoning|analysis)\][\s\S]*?\[\/(thinking|reasoning|analysis)\]/gi," ").trim();
+    var fin=t.match(/(?:^|\n)\s*(?:final answer|final reply|answer|badhil|reply)\s*:\s*([\s\S]+)$/i);
+    if(fin && /thinking process|analyze|analysis|reasoning/i.test(t.slice(0,fin.index+20))) t=fin[1].trim();
+    if(/^(here'?s (a |the )?thinking process|thinking process|chain of thought|reasoning process|let me think|analyze user input|analysis\s*:)/i.test(t)) return "";
+    if(/thinking process\s*:/i.test(t.slice(0,300))) return "";
+    t=t.replace(/^\s*(final answer|final reply)\s*:\s*/i,"").trim();
+    return t;
+  }
+  window.__zohaCleanTest={cleanAIReply:cleanAIReply};
   // Ashik fast-a type panna variants-a AI/local command puriyura canonical Tanglish-a maathu.
   // Chat-la Ashik type pannadhu appadiye dhaan theriyum; indha normalized text AI-ku mattum pogum.
   var TANGLISH_VARIANTS = {
@@ -5260,14 +5275,14 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
         headers: isNv ? { "Content-Type":"application/json" }
                       : { "Content-Type":"application/json", "Authorization":"Bearer " + getKey(queue[i].provider) },
         body: JSON.stringify(isNv
-          ? { provider:"nvidia", key:getKey(queue[i].provider), model:model, messages:messages, max_tokens:3500, temperature:0.4 }
-          : { model:model, messages:messages, max_tokens:3500, temperature:0.4 })
+          ? { provider:"nvidia", key:getKey(queue[i].provider), model:model, messages:messages, max_tokens:3500, temperature:0.4, chat_template_kwargs:{enable_thinking:false} }
+          : { model:model, messages:messages, max_tokens:3500, temperature:0.4, reasoning:{exclude:true} })
       }).then(function(res){
         if(!res.ok) throw new Error("status " + res.status);
         return res.json();
       }).then(function(data){
         var msg = (data.choices && data.choices[0] && data.choices[0].message) || {};
-        var html = extractHtml(msg.content || msg.reasoning_content || "");
+        var html = extractHtml(cleanAIReply(msg.content || ""));
         if(!/^<!doctype html|^<html/i.test(html) || html.length < 200) throw new Error("html illa");
         if(html.length > 300000) html = html.slice(0, 300000);
         buildStep(0.85, "HTML vandhuchu — check panni preview ready panren…");
@@ -5783,10 +5798,10 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
     return detectLocalBrain().then(function(model){
       if(!model) throw new Error("local detect illa");
       return fetch(d.url+"/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({model:model,stream:false,options:{num_predict:300,temperature:0.4},
+        body:JSON.stringify({model:model,stream:false,options:{num_predict:800,temperature:0.4},
           messages:[{role:"system",content:SYSTEM_PROMPT+rolePrompt()},{role:"user",content:normalizeTanglishInput(question)}]})});
     }).then(function(r){ if(!r.ok) throw new Error("local http "+r.status); return r.json(); })
-      .then(function(j){ var t=String((j.message||{}).content||"").trim();
+      .then(function(j){ var t=cleanAIReply(String((j.message||{}).content||"").trim());
         if(!t) throw new Error("local empty"); return t; });
   }
   function cleanTelegramToken(raw){ var s=String(raw||"").replace(/\s+/g,"").replace(/^["'`]+|["'`]+$/g,"");
@@ -5830,11 +5845,11 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
     var messages=[{role:"system",content:SYSTEM_PROMPT+rolePrompt()},{role:"user",content:normalizeTanglishInput(text)}];
     return fetch(p.endpoint,{method:"POST",
       headers:isNv?{"Content-Type":"application/json"}:{"Content-Type":"application/json","Authorization":"Bearer "+getKey(order[0])},
-      body:JSON.stringify(isNv?{provider:"nvidia",key:getKey(order[0]),model:model,messages:messages,max_tokens:500,temperature:0.5}
-        :{model:model,messages:messages,max_tokens:500,temperature:0.5})})
+      body:JSON.stringify(isNv?{provider:"nvidia",key:getKey(order[0]),model:model,messages:messages,max_tokens:1200,temperature:0.5,chat_template_kwargs:{enable_thinking:false}}
+        :{model:model,messages:messages,max_tokens:1200,temperature:0.5,reasoning:{exclude:true}})})
       .then(function(r){ if(!r.ok) throw new Error("cloud "+r.status); return r.json(); })
       .then(function(j){ var m=((j.choices||[])[0]||{}).message||{};
-        return toTanglish(String(m.content||m.reasoning_content||"").trim())||"Marupadiyum kelu Ashik."; })
+        return toTanglish(cleanAIReply(String(m.content||"").trim()))||"Seri Ashik, badhil clear-a varala. Marupadiyum kelu, simple-a Tanglish-la sollren."; })
       .catch(function(){ return "Cloud brain ippo reach aagala Ashik. Konjam wait panni marupadiyum kelu; local commands ippovum work aagum."; });
   }
   var tgPolling=false;
@@ -5977,8 +5992,8 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
           ? { "Content-Type":"application/json" }
           : { "Content-Type":"application/json", "Authorization":"Bearer " + getKey(queue[i].provider) },
         body: JSON.stringify(isNv
-          ? { provider:"nvidia", key:getKey(queue[i].provider), model:model, messages:messages, max_tokens:500, temperature:0.5 }
-          : { model:model, messages:messages, max_tokens:500, temperature:0.5 })
+          ? { provider:"nvidia", key:getKey(queue[i].provider), model:model, messages:messages, max_tokens:1200, temperature:0.5, chat_template_kwargs:{enable_thinking:false} }
+          : { model:model, messages:messages, max_tokens:1200, temperature:0.5, reasoning:{exclude:true} })
       }).then(function(res){
         if(!res.ok){
           return res.text().then(function(body){
@@ -5996,7 +6011,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
         if(!data) return;
         var choice = data.choices && data.choices[0];
         var msg = choice && choice.message ? choice.message : {};
-        var content = (msg.content || "").trim() || (msg.reasoning_content || "").trim();
+        var content = cleanAIReply((msg.content || "").trim()); /* reasoning_content eppovum display/speech illa */
         if(!content){
           logStep("fail",p.label + " empty reply kuduthuchu" + (i + 1 < queue.length ? " — backup model/provider try panren" : ""));
           errors.push({ provider:p.label, model:model, status:0, empty:true });
@@ -7477,7 +7492,7 @@ kick();setTimeout(kick,3200);
 document.addEventListener("pointerdown",function(e){if(e.clientY<76&&(e.clientX<84||e.clientX>innerWidth-220))show();},{passive:true});
 document.addEventListener("mousemove",function(e){if(e.clientY<64)show();},{passive:true});})();
 </script>
-<script>/* zoha56: idle clean, chrome only CHAT/menu/corner, steps brief */
+<script>/* zoha57: idle clean, chrome only CHAT/menu/corner, steps brief */
 (function(){document.body.classList.remove("zoha-tools","zoha-chrome");
 var p=document.querySelector(".step-panel");if(p)p.classList.remove("zoha-steps-live");
 /* corner hover only, not whole header/top */
@@ -7489,7 +7504,7 @@ document.addEventListener("mousemove",function(e){if(e.clientY<56&&(e.clientX<70
 mic:"micBtn",stop:"stopBtn",chat:"historyBtn",weather:"weatherMain",
 settings:function(){var b=document.getElementById("settingsBtn");if(b)b.click();},
 theme:function(id){var b=document.querySelector('[data-identity-option="'+id+'"]');if(b)b.click();}};</script>
-<!-- zoha56 REFERENCE STAGE: full 16:9 approved art base, baked text cleaned,
+<!-- zoha57 REFERENCE STAGE: full 16:9 approved art base, baked text cleaned,
      real thin HUD overlay in reference positions, animated particle/ring/wave.
      Root cause fix: orb-crop + recreated HUD never matched reference. -->
 <style>

@@ -32,7 +32,7 @@ module.exports = async (req, res) => {
     res.status(400).json({ error: "messages sari illa" });
     return;
   }
-  const maxTokens = Math.min(Math.max(parseInt(body.max_tokens, 10) || 800, 1), 2000);
+  const maxTokens = Math.min(Math.max(parseInt(body.max_tokens, 10) || 800, 1), 4000);
   const temperature = typeof body.temperature === "number" ? body.temperature : 0.5;
   try {
     const upstream = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
@@ -41,7 +41,7 @@ module.exports = async (req, res) => {
         "Content-Type": "application/json",
         "Authorization": "Bearer " + key
       },
-      body: JSON.stringify({ model, messages, max_tokens: maxTokens, temperature })
+      body: JSON.stringify({ model, messages, max_tokens: maxTokens, temperature, chat_template_kwargs: { enable_thinking: false } })
     });
     const text = await upstream.text();
     res.status(upstream.status);
