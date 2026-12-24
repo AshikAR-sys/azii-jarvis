@@ -1,9 +1,9 @@
 /* Azii Zoha offline cache: page network-first, offline-na cached page.
    API/AI calls cache illa. Update block aagadhu. */
-var CACHE="zoha44-offline";
+var CACHE="zoha45-offline";
 self.addEventListener("install",function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){
-    return c.addAll(["/?v=zoha44","/manifest.webmanifest","/api/icon"]).catch(function(){});
+    return c.addAll(["/?v=zoha45","/manifest.webmanifest","/api/icon"]).catch(function(){});
   }).then(function(){ return self.skipWaiting(); }));
 });
 self.addEventListener("activate",function(e){
@@ -17,9 +17,9 @@ self.addEventListener("fetch",function(e){
   if(e.request.mode==="navigate"){
     e.respondWith(fetch(e.request).then(function(r){
       var copy=r.clone();
-      caches.open(CACHE).then(function(c){ c.put("/?v=zoha44",copy); });
+      caches.open(CACHE).then(function(c){ c.put("/?v=zoha45",copy); });
       return r;
-    }).catch(function(){ return caches.match("/?v=zoha44"); }));
+    }).catch(function(){ return caches.match("/?v=zoha45"); }));
     return;
   }
   if(url.origin===location.origin){
