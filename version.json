@@ -1,9 +1,9 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "4.7",
-  "versionCode": 35,
-  "versionName": "4.4",
-  "website_version": "zoha39",
-  "notes": "Azii Zoha zoha39: compact-height mic button fully in viewport at 1920x864, clean Aurora Z/Bloom/Orbit kept, phone idle zero loop. Website zoha39, phone v4.4/code35, laptop v4.7. Zero cost, low RAM, no lag."
+  "laptop_version": "4.8",
+  "versionCode": 36,
+  "versionName": "4.5",
+  "website_version": "zoha40",
+  "notes": "Azii Zoha zoha40 reel look: dim navy starfield, center large blue particle sphere 60-70%, thin HUD right steps, minimal bottom, only Aurora Z/Bloom/Orbit orb themes, no purple tile/clutter. Phone idle 0 loop static, speaking capped; laptop capped fps/particles pause hidden. Website zoha40, phone v4.5/code36, laptop v4.8. Zero cost, low RAM, no lag."
 }
