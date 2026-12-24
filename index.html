@@ -7727,6 +7727,23 @@ apply();})();
 </script>
 <div id="z55" aria-label="Azii Zoha">
  <div class="z55-stage">
+
+<style>/* zoha63 Z bold pulse, round movement, speaking wide */
+#z63Z{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:4;pointer-events:none;
+ font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;font-size:clamp(90px,17dvh,190px);line-height:1;
+ color:rgba(255,244,214,.92);text-shadow:0 0 18px rgba(245,197,107,.75),0 0 46px rgba(245,197,107,.45);
+ animation:z63Zpulse 3.2s ease-in-out infinite}
+html[data-identity="aurora"] #z63Z{color:rgba(224,242,254,.95);text-shadow:0 0 18px rgba(56,189,248,.85),0 0 46px rgba(56,189,248,.5)}
+html[data-identity="bloom"] #z63Z{color:rgba(255,241,242,.95);text-shadow:0 0 18px rgba(253,164,175,.85),0 0 46px rgba(253,164,175,.5)}
+@keyframes z63Zpulse{0%,100%{opacity:.82}18%{opacity:1}36%{opacity:.86}54%{opacity:1}72%{opacity:.88}}
+body[data-z55-state="speaking"] #z63Z{animation:none;opacity:1} /* pesurapo Z stable */
+#z55Canvas{transition:transform .45s ease;transform-origin:50% 45%}
+body[data-z55-state="speaking"] #z55Canvas{transform:scaleX(1.38) scaleY(1.06)} /* total round wide, Z stretch illa */
+body[data-z55-state="listening"] #z55Canvas{transform:scaleX(1.2) scaleY(1.03)}
+body[data-z55-state="thinking"] #z55Canvas{transform:scaleX(1.28) scaleY(1.04)}
+</style>
+<div id="z63Z" aria-hidden="true">Z</div>
+
   <img class="z55-bg" id="z55Bg" alt="" decoding="async" fetchpriority="high">
   <canvas id="z55Canvas" aria-hidden="true"></canvas>
   <div class="z55-fade"></div>
