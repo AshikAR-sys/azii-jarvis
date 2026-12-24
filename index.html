@@ -7,13 +7,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha29" />
+<meta name="azii-version" content="zoha30" />
 <meta name="theme-color" content="#150826" />
 
 
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha29"){q.set("v","zoha29");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha30"){q.set("v","zoha30");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -26,12 +26,12 @@ var st=localStorage.getItem("jarvis_style");
 if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.setAttribute("data-style",st);
 }catch(e){}})();
 </script>
-<link rel="icon" type="image/png" href="/api/icon?v=zoha29" />
+<link rel="icon" type="image/png" href="/api/icon?v=zoha30" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Azii Zoha" />
-<link rel="apple-touch-icon" href="/api/icon?v=zoha29" />
+<link rel="apple-touch-icon" href="/api/icon?v=zoha30" />
 <title>Azii Zoha</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -916,7 +916,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   }
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
-  /* ===== zoha29 reel 3D visual: dark neon organic coral/jellyfish flow ===== */
+  /* ===== zoha30 reel 3D visual: dark neon organic coral/jellyfish flow ===== */
   #reelCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.92}
   .reel-word{position:fixed;left:50%;top:31%;transform:translate(-50%,-50%);z-index:0;pointer-events:none;
     font-family:"Syncopate","Outfit",var(--font-ui);font-weight:700;letter-spacing:.18em;text-indent:.18em;
@@ -930,6 +930,58 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     .reel-kicker{top:calc(27% + 58px);letter-spacing:.34em;text-indent:.34em;color:rgba(196,181,253,.34)}
   }
   @media (prefers-reduced-motion:reduce){.reel-word,.reel-kicker{opacity:.45}}
+
+  /* ===== zoha30 phone-first: no overlap, same 3D visual light, fast ===== */
+  @media (max-width:760px){
+    .app{max-width:none;width:100%;height:100dvh;overflow:hidden}
+    header{padding:calc(8px + env(safe-area-inset-top,0px)) 10px 0;min-height:0;align-items:center;gap:6px}
+    .brand h1{font-size:15px;letter-spacing:.30em}
+    .brand small{font-size:7.5px;letter-spacing:.20em}
+    .icon-btn{width:38px;height:38px;flex:none}
+    .customize-btn{width:auto!important;padding:0 10px;border-radius:999px}
+    #notesBtn{display:none}
+    .top-hud{margin:6px 10px 0;padding:6px 12px;border-radius:14px}
+    .hud-time{font-size:20px;line-height:1.05}
+    .hud-date{font-size:9px;letter-spacing:.14em}
+    .hud-weather .w-main{font-size:13px}
+    .hud-weather .w-sub{font-size:8.5px}
+    .mobile-tools{order:3;display:flex;gap:8px;justify-content:center;margin:7px 10px 0;z-index:4}
+    .mobile-tools #briefBtn,.mobile-tools #installDesktopBtn{position:static!important;transform:none!important;flex-direction:row!important;align-items:center;gap:5px;padding:7px 12px!important;font-size:11.5px!important;max-width:none!important;border-radius:999px!important;white-space:nowrap}
+    .hero{width:min(46%,168px,17dvh)!important;margin:2px auto 0!important}
+    .reel-word{top:30%;font-size:clamp(52px,17vw,84px)}
+    .reel-kicker{display:none}
+    .lower{display:flex!important;flex-direction:column;align-items:center;padding:0 12px calc(8px + env(safe-area-inset-bottom,0px));margin-top:0;width:100%}
+    .state-chip{margin-top:0;font-size:11px;padding:4px 12px;max-width:94vw}
+    #charStatus{display:none}
+    .hud-wave{height:14px;margin-top:2px}
+    .char-sub{display:none}
+    .status{font-size:clamp(24px,7.4vw,32px)!important;line-height:1.12;margin-top:2px;max-width:94vw;text-align:center}
+    .status .sub{display:none}
+    .step-panel{width:100%;margin-top:6px;padding:5px 11px 4px;border-radius:14px}
+    .step-head{font-size:9px}
+    .step-list{max-height:34px;overflow:hidden;font-size:11px;line-height:1.35}
+    .latest{width:100%;margin-top:6px;max-height:11dvh;overflow-y:auto;font-size:17px!important;line-height:1.35;text-align:center}
+    .composer{width:100%;margin-top:7px;min-height:48px}
+    .wake-row{width:100%;margin-top:7px;padding:7px 10px!important;border-radius:18px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px}
+    .wake-btn{font-size:14px!important;padding:10px 18px!important;min-height:44px}
+    .wake-note{font-size:11.5px;flex:1 1 100%}
+    .pilot-row,.away-row{margin-top:6px;display:inline-flex}
+    .lower{flex-wrap:wrap;flex-direction:row;justify-content:center}
+    .state-chip,.hud-wave,.status,.step-panel,.latest,.composer,.wake-row,.mic-row{flex:1 1 100%}
+    .pilot-btn,.away-btn{padding:7px 12px!important;font-size:11.5px!important;min-height:36px}
+    .pilot-note{display:none}
+    .mic-row{margin-top:6px;width:100%}
+    .mic-btn{width:70px!important;height:70px!important}
+    .mic-label{font-size:11px;margin-top:3px}
+    .side-btn{min-height:44px;padding:9px 16px}
+  }
+  @media (max-width:760px) and (max-height:720px){
+    .hero{width:min(40%,138px,15dvh)!important}
+    .status{font-size:23px!important}
+    .latest{max-height:9dvh;font-size:15.5px!important}
+    .mic-btn{width:62px!important;height:62px!important}
+    .wake-note{display:none}
+  }
 </style>
 </head>
 <body>
@@ -6403,7 +6455,7 @@ btn.addEventListener("click",function(){
 
 
 <script>
-/* zoha29: reel-style organic neon flow — coral branches, jellyfish bells,
+/* zoha30: reel-style organic neon flow — coral branches, jellyfish bells,
    flowing particles around the central Z. Canvas 2D only (no libs, low RAM).
    Laptop full density; phone same animation, light density/fps, DPR 1. */
 (function(){
@@ -6524,6 +6576,28 @@ btn.addEventListener("click",function(){
   } else raf=requestAnimationFrame(draw);
   window.__zohaReel={particles:function(){return parts.length},jellies:function(){return jellies.length},
     corals:function(){return corals.reduce(function(a,b){return a+b.length},0)},quality:function(){return quality},mobile:function(){return mobile}};
+})();
+</script>
+
+<script>
+/* zoha30: phone-la Brief/Install side-fixed overlap remove — in-flow tools row */
+(function(){
+  var brief=document.getElementById('briefBtn'),inst=document.getElementById('installDesktopBtn');
+  if(!brief||!inst) return;
+  var row=document.createElement('div'); row.className='mobile-tools'; row.id='mobileTools';
+  function place(){
+    if(window.innerWidth<=760){
+      if(!row.parentNode){var hud=document.querySelector('.top-hud'); if(hud&&hud.parentNode) hud.parentNode.insertBefore(row,hud.nextSibling);}
+      if(brief.parentNode!==row) row.appendChild(brief);
+      if(inst.parentNode!==row) row.appendChild(inst);
+    }else{
+      if(brief.parentNode===row) document.body.insertBefore(brief,document.body.firstChild);
+      if(inst.parentNode===row) document.body.insertBefore(inst,brief.nextSibling);
+      if(row.parentNode) row.parentNode.removeChild(row);
+    }
+  }
+  place();
+  var t; window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(place,150)});
 })();
 </script>
 </body>
