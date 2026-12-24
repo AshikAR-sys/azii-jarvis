@@ -2,14 +2,14 @@
   "name": "Azii Zoha",
   "short_name": "Azii Zoha",
   "description": "Azii Zoha \u2014 fully free Tanglish AI assistant",
-  "start_url": "/?v=zoha27",
+  "start_url": "/?v=zoha33",
   "scope": "/",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#000000",
   "icons": [
     {
-      "src": "/api/icon?v=zoha27",
+      "src": "/api/icon?v=zoha33",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
