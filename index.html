@@ -7,13 +7,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha42" />
+<meta name="azii-version" content="zoha43" />
 <meta name="theme-color" content="#150826" />
 
 
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha42"){q.set("v","zoha42");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha43"){q.set("v","zoha43");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -26,12 +26,12 @@ var st=localStorage.getItem("jarvis_style");
 if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.setAttribute("data-style",st);
 }catch(e){}})();
 </script>
-<link rel="icon" type="image/png" href="/api/icon?v=zoha42" />
+<link rel="icon" type="image/png" href="/api/icon?v=zoha43" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Azii Zoha" />
-<link rel="apple-touch-icon" href="/api/icon?v=zoha42" />
+<link rel="apple-touch-icon" href="/api/icon?v=zoha43" />
 <title>Azii Zoha</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1209,6 +1209,41 @@ body{background:#000!important}.ambient{opacity:.06!important}
 .hero[data-state="speaking"] #orbCanvas{animation:zohaSpeak .85s ease-in-out infinite!important}
 .hero[data-state="listening"] #orbCanvas{animation:zohaListen 1.35s ease-in-out infinite!important}
 @media(prefers-reduced-motion:reduce){.hero .core-img,.hero #orbCanvas{animation:none!important}}
+
+/* ===== zoha43 bottom clean: no clutter/overlap, ONE mic, no red/amber flash ===== */
+.ambient{opacity:.04!important}
+.hero{top:41%!important;width:min(80dvh,780px,92vw)!important}
+.step-panel{max-height:calc(100dvh - 400px)!important}
+.lower{bottom:12px!important;width:min(540px,94vw)!important;max-width:min(540px,94vw)!important;gap:6px!important}
+.state-chip,.mic-label,.conn-row,.pilot-row,.away-row,.wake-note{display:none!important}
+.status{order:1;font-size:clamp(18px,2vw,23px)!important;line-height:1.15!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.latest{order:2;max-height:38px!important}
+.latest:empty{display:none!important}
+.composer{order:3;min-height:46px!important;padding:3px 3px 3px 16px!important}
+.composer textarea{font-size:14px!important}
+.send-btn{width:40px!important;height:40px!important;flex:none}
+.wake-row{order:4;display:flex!important;justify-content:center;margin:0!important;padding:0!important;background:transparent!important;border:0!important;animation:none!important}
+.wake-row.resume{border:0!important;animation:none!important;box-shadow:none!important}
+.wake-btn{font-size:11px!important;padding:5px 14px!important;color:rgba(191,219,254,.92)!important}
+.wake-resume{border:1px solid rgba(125,211,252,.55)!important;background:rgba(8,25,48,.72)!important;color:#dbeafe!important;padding:6px 14px!important;font-size:12px!important;animation:none!important}
+.mic-row{order:5;margin:0!important;gap:22px!important;align-items:center!important}
+.mic-btn{width:54px!important;height:54px!important}
+.mic-btn.listening{animation:pulse-fast .9s ease-in-out infinite!important;box-shadow:0 0 0 6px rgba(56,189,248,.16),0 0 40px rgba(56,189,248,.75)!important}
+.side-btn{min-height:38px!important;padding:8px 16px!important;font-size:12.5px!important;color:rgba(219,234,254,.92)!important}
+.stop-btn{color:rgba(219,234,254,.92)!important;border-color:rgba(125,180,255,.28)!important;background:rgba(8,16,34,.45)!important}
+#briefBtn,#installDesktopBtn{bottom:14px!important;opacity:.75}
+@keyframes zohaSpeak{0%,100%{transform:scale(1);filter:saturate(1.05)}50%{transform:scale(1.065);filter:saturate(1.3)}}
+@keyframes zohaListen{0%,100%{transform:scale(1.01);filter:saturate(1.08)}50%{transform:scale(1.045);filter:saturate(1.25)}}
+@keyframes zohaSwirl{0%,100%{transform:scale(1.03) rotate(-1.2deg);filter:saturate(1.05)}50%{transform:scale(1.055) rotate(1.2deg);filter:saturate(1.28)}}
+@media(max-width:899px){
+ .hero{width:min(104vw,52dvh)!important;top:37%!important}
+ .step-panel{max-height:26dvh!important}
+ .lower{bottom:10px!important;gap:5px!important}
+ .status{font-size:18px!important}.latest{font-size:12.5px!important;max-height:34px!important}
+ .mic-btn{width:52px!important;height:52px!important}
+ #briefBtn,#installDesktopBtn{display:none!important}
+}
+@media(min-width:900px) and (max-height:920px){.hero{width:min(74dvh,700px,86vw)!important;top:40%!important}}
 </style>
 </head>
 <body>
@@ -1292,7 +1327,7 @@ body{background:#000!important}.ambient{opacity:.06!important}
     </form>
 
     <div class="wake-row" id="wakeRow">
-      <button class="wake-btn" id="wakeBtn" type="button" aria-pressed="false" aria-label="Hi Zoha kekuren ON pannu">🎙 Hi Zoha kekuren ON pannu</button>
+      <button class="wake-btn" id="wakeBtn" type="button" aria-pressed="false" aria-label="Hi Zoha kekuren ON pannu">Hi Zoha kekuren ON pannu</button>
       <span class="wake-note" id="wakeNote" role="status" aria-live="polite">Wake OFF — button tap panna ON aagum, apram “Hi Zoha” sollu Ashik.</span>
       <button class="wake-resume" id="wakeResumeBtn" type="button" hidden>▶ Wake resume pannu (oru tap)</button>
     </div>
@@ -1315,7 +1350,7 @@ body{background:#000!important}.ambient{opacity:.06!important}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/><path d="M8.5 21h7"/></svg>
           </button>
         </div>
-        <div class="mic-label" id="micLabel">🎙 Mic tap panni direct-a pesu</div>
+        <div class="mic-label" id="micLabel">Mic tap panni direct-a pesu</div>
       </div>
       <button class="side-btn" id="historyBtn" type="button" aria-label="Chat history open pannu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="width:15px;height:15px"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
@@ -5922,7 +5957,7 @@ body{background:#000!important}.ambient{opacity:.06!important}
     var resume = !wakeEnabled && (wakePrefOn() || !!wakeResumeLabel);
     wakeBtn.setAttribute("aria-pressed", wakeEnabled ? "true" : "false");
     wakeBtn.setAttribute("aria-label", wakeEnabled ? "Kekuren, Hi Zoha sollu. Wake OFF panna tap pannu" : "Hi Zoha kekuren ON pannu");
-    wakeBtn.textContent = wakeEnabled ? "● Kekuren… Hi Zoha sollu" : "🎙 Hi Zoha kekuren ON pannu";
+    wakeBtn.textContent = wakeEnabled ? "● Kekuren… Hi Zoha sollu" : "Hi Zoha kekuren ON pannu";
     if(row){ row.classList.toggle("on", !!wakeEnabled); row.classList.toggle("resume", !!resume); }
     if(resumeBtn){
       resumeBtn.hidden = !resume;
