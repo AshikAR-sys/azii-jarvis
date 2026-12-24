@@ -7,13 +7,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha22" />
+<meta name="azii-version" content="zoha23" />
 <meta name="theme-color" content="#150826" />
 
 
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha22"){q.set("v","zoha22");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha23"){q.set("v","zoha23");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -203,6 +203,15 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   .toggle[aria-checked="true"]{color:var(--text)}
   .toggle[aria-checked="true"] .track{background:var(--cyan-dim)}
   .toggle[aria-checked="true"] .track::after{transform:translateX(17px)}
+  .toggle:disabled{opacity:.45;cursor:not-allowed}
+  .toggle .owner-state{font-weight:700;color:var(--cyan2)}
+  .owner-steps{margin:14px 0 4px;padding:0;list-style:none;display:grid;gap:8px}
+  .owner-steps li{display:flex;gap:10px;align-items:flex-start;background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:14px;padding:11px 13px;font-size:14.5px;line-height:1.5;color:var(--muted)}
+  .owner-steps li .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(var(--accent2-rgb),.2);color:var(--accent2);font-weight:700;font-size:13px}
+  .owner-steps li.active{border-color:var(--cyan2);color:var(--text)}
+  .owner-steps li.done{color:var(--text)}
+  .owner-steps li.done .n{background:var(--cyan-dim);color:#fff}
+  #ownerVoiceMsg.show{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(0,0,0,.35)}
   .lang-wrap{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:5px 6px 5px 15px;border-radius:999px;background:rgba(0,0,0,.4);border:1px solid var(--line);font-family:var(--font-ui);font-size:14.5px;font-weight:500;color:var(--muted)}
   .lang-wrap select{min-height:36px;border-radius:999px;border:1px solid var(--line);background:var(--select-bg);color:var(--text);font-weight:500;font-size:14.5px;padding:4px 10px}
   .limits{margin:16px 2px 0;font-size:12.5px;font-weight:400;line-height:1.6;color:var(--faint)}
@@ -1215,16 +1224,21 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     </div>
   </div>
   <h3>En Voice Mattum (Owner Voice)</h3>
-  <p class="hint">Ashik, un voice-a enroll panna, wake/command un voice-ku mattum respond pannum. Vera voice-na ignore pannidum. Voiceprint indha browser-la mattum dhaan save aagum, upload aagadhu. Evlo sound irundhalum work panna max robust-a pannirukken, aana 100% guarantee kedayaadhu — extreme noise, similar voice, recording playback sila time fool pannalam, illa un voice-a reject-um pannalam. Idhu convenience lock dhaan, bank security illa.</p>
+  <p class="hint">Ashik, idha ON panna wake/command un voice-ku mattum dhaan respond pannum, vera voice-na ignore pannidum. <b>Toggle-a first tap pannalum enroll dhaan start aagum</b> — voiceprint illaama ON panna mudiyaadhu. Voiceprint indha browser-la mattum dhaan save aagum, upload aagadhu. 100% guarantee kedayaadhu (extreme noise / similar voice / recording sila time fool pannalam) — idhu convenience lock dhaan, bank security illa.</p>
+  <ol class="owner-steps" aria-label="En voice mattum enable panna steps">
+    <li id="ownerStep1"><span class="n">1</span><span><b>Enroll start pannu</b> — keezha iruka “En voice enroll pannu” illa toggle tap pannu. Mic permission ketta <b>Allow</b> tap pannu.</span></li>
+    <li id="ownerStep2"><span class="n">2</span><span><b>5 thadava “Hi Zoha” sollu</b> — screen-la varra ovvoru sample prompt-ayum follow pannu.</span></li>
+    <li id="ownerStep3"><span class="n">3</span><span><b>Auto ON aayidum</b> — enroll mudinjadhum “En voice mattum” thanaave ON aagum. Apram toggle vechu eppo venumnaalum OFF/ON pannalam.</span></li>
+  </ol>
   <div class="menu-row">
-    <button class="toggle" id="ownerVoiceToggle" type="button" role="switch" aria-checked="false" aria-label="Owner voice mattum on or off"><span class="track" aria-hidden="true"></span> En voice mattum</button>
-    <button class="toggle" id="ownerEnrollBtn" type="button">🎙 En voice enroll pannu</button>
-    <button class="toggle" id="ownerDeleteBtn" type="button">Voiceprint delete pannu</button>
+    <button class="toggle" id="ownerVoiceToggle" type="button" role="switch" aria-checked="false" aria-label="Owner voice mattum on or off"><span class="track" aria-hidden="true"></span> En voice mattum <span class="owner-state" id="ownerVoiceState">OFF — enroll pannanum</span></button>
+    <button class="toggle" id="ownerEnrollBtn" type="button">🎙 Step 1: En voice enroll pannu</button>
+    <button class="toggle" id="ownerDeleteBtn" type="button" disabled>Voiceprint delete pannu</button>
     <label class="lang-wrap">Strictness (threshold) <span id="ownerThresholdVal">0.72</span>
       <input type="range" id="ownerThreshold" min="0.55" max="0.90" step="0.01" value="0.72" aria-label="Owner voice threshold">
     </label>
   </div>
-  <div class="sheet-msg" id="ownerVoiceMsg" role="status"></div>
+  <div class="sheet-msg show" id="ownerVoiceMsg" role="status" aria-live="polite">Step 1: “En voice enroll pannu” tap pannu Ashik.</div>
 
   <h3>♥ Favourite Song Memory</h3>
   <p class="hint">Un favourite song-a inga save pannu Ashik — indha browser-la mattum dhaan save aagum. Apram <b>“favourite song play pannu”</b> nu sonna adhe song YouTube search open pannuven (first video nee tap pannanum, browser security).</p>
@@ -4820,15 +4834,37 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     if(v&&v.length===24) return {v:v,samples:[v],th:ownerThreshold()};
     if(v&&v.v&&v.v.length===24) return v; return null; }catch(e){ return null; } }
   function ownerPrint(){ var d=ownerData(); return d?d.v:null; }
-  function ownerOn(){ return localStorage.getItem(LS_OWNER_ON)==="1" && !!ownerPrint(); }
+  function ownerOn(){ try{ return localStorage.getItem(LS_OWNER_ON)==="1" && !!ownerPrint(); }catch(e){ return false; } }
   function ownerThreshold(){ var t=parseFloat(localStorage.getItem(LS_OWNER_TH)||"0.72"); return isFinite(t)?Math.min(.9,Math.max(.55,t)):.72; }
-  function ownerMsg(t){ var el=$("ownerVoiceMsg"); if(el) el.textContent=t; }
-  function refreshOwnerUI(){
-    var tg=$("ownerVoiceToggle"), th=$("ownerThreshold"), tv=$("ownerThresholdVal");
-    if(tg) tg.setAttribute("aria-checked", ownerOn()?"true":"false");
+  function ownerMsg(t,kind,scroll){
+    var el=$("ownerVoiceMsg"); if(!el) return;
+    el.textContent=t;
+    el.classList.add("show");
+    el.classList.toggle("ok",kind==="ok");
+    el.classList.toggle("err",kind==="err");
+    if(scroll&&el.scrollIntoView) try{ el.scrollIntoView({block:"nearest",behavior:"smooth"}); }catch(e){}
+  }
+  function refreshOwnerUI(keepMsg){
+    var tg=$("ownerVoiceToggle"), en=$("ownerEnrollBtn"), del=$("ownerDeleteBtn"),
+        th=$("ownerThreshold"), tv=$("ownerThresholdVal"), st=$("ownerVoiceState");
+    var has=!!ownerPrint(), on=ownerOn();
+    if(tg){ tg.setAttribute("aria-checked",on?"true":"false"); tg.disabled=ownerEnrolling; }
+    if(st) st.textContent=ownerEnrolling?"Enroll nadakudhu…":(on?"ON":(has?"OFF":"OFF — enroll pannanum"));
+    if(en){ en.disabled=ownerEnrolling;
+      en.textContent=ownerEnrolling?"🎙 Enroll nadakudhu…":(has?"🎙 Marupadiyum enroll pannu":"🎙 Step 1: En voice enroll pannu"); }
+    if(del) del.disabled=ownerEnrolling||!has;
     if(th) th.value=String(ownerThreshold());
     if(tv) tv.textContent=ownerThreshold().toFixed(2);
-    ownerMsg(ownerPrint() ? ("Voiceprint save aayiruku Ashik. Owner voice "+(ownerOn()?"ON — un voice mattum dhaan respond pannum.":"OFF — ellar voice-kum respond pannum.")) : "Innum enroll pannala Ashik. Enroll panna 5 thadava 'Hi Zoha' sollanum — normal, saththama, medhuva, konjam dhoorathula irundhu, marupadiyum normal.");
+    var s1=$("ownerStep1"), s2=$("ownerStep2"), s3=$("ownerStep3");
+    if(s1){ s1.classList.toggle("done",has); s1.classList.toggle("active",!has&&!ownerEnrolling); }
+    if(s2){ s2.classList.toggle("done",has); s2.classList.toggle("active",ownerEnrolling); }
+    if(s3){ s3.classList.toggle("done",on); s3.classList.toggle("active",has&&!on&&!ownerEnrolling); }
+    if(keepMsg||ownerEnrolling) return;
+    ownerMsg(has
+      ? (on?"✅ En voice mattum ON Ashik — un voice-ku mattum dhaan respond pannum. OFF panna toggle tap pannu."
+           :"Voiceprint save aayiruku Ashik, aana En voice mattum OFF. ON panna toggle tap pannu — marupadiyum enroll panna thevai illa.")
+      : "Step 1: “En voice enroll pannu” illa toggle tap pannu Ashik. Mic permission ketta Allow pannu, apram 5 thadava 'Hi Zoha' sollu. Mudinjadhum auto ON aayidum.",
+      on?"ok":"");
   }
   function bandFeature(freq, sampleRate){
     var bands=24, out=[], i, b;
@@ -4851,12 +4887,33 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     return out.map(function(x){return x/norm;});
   }
   function cosine(a,b){ if(!a||!b) return 0; var s=0; for(var i=0;i<24;i++) s+=a[i]*b[i]; return s; }
+  function micErrorText(err){
+    var name=(err&&err.name)||"";
+    if(name==="NotAllowedError"||name==="SecurityError")
+      return "Mic permission kedakala Ashik ❌ Address bar pakkathula iruka lock / site-settings icon tap panni Microphone → Allow pannu, apram marupadiyum enroll pannu. Permission illaama En voice mattum ON panna mudiyaadhu.";
+    if(name==="NotFoundError"||name==="OverconstrainedError")
+      return "Mic kandupudika mudiyala Ashik ❌ Mic connect aayiruka nu check pannu, apram marupadiyum enroll pannu.";
+    if(name==="NotReadableError"||name==="AbortError")
+      return "Mic ippo vera app use panudhu pola Ashik ❌ Andha app-a close pannitu marupadiyum enroll pannu.";
+    if(name==="InsecureContext")
+      return "Indha page secure (HTTPS) link-la open pannu Ashik ❌ Appo dhaan browser mic permission kudukum.";
+    if(name==="Unsupported"||name==="AudioContextUnsupported")
+      return "Indha browser-la mic capture support illa Ashik ❌ Chrome-la open panni enroll pannu.";
+    return "Mic open panna mudiyala Ashik ❌"+(name?" ("+name+")":"")+" Mic permission Allow aayiruka nu check pannitu marupadiyum enroll pannu.";
+  }
+  function ownerMicStream(){
+    if(window.isSecureContext===false){ var e1=new Error("insecure"); e1.name="InsecureContext"; return Promise.reject(e1); }
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+      var e2=new Error("unsupported"); e2.name="Unsupported"; return Promise.reject(e2); }
+    return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});
+  }
   function captureFeature(ms){
-    return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}}).then(function(stream){
+    return ownerMicStream().then(function(stream){
       return new Promise(function(resolve){
         var AC=window.AudioContext||window.webkitAudioContext;
         if(!AC){ stream.getTracks().forEach(function(t){t.stop();}); resolve(null); return; }
-        var ctx=new AC(), src=ctx.createMediaStreamSource(stream), an=ctx.createAnalyser();
+        var ctx=new AC(); if(ctx.resume) try{ ctx.resume(); }catch(e){}
+        var src=ctx.createMediaStreamSource(stream), an=ctx.createAnalyser();
         an.fftSize=2048; src.connect(an);
         var freq=new Uint8Array(an.frequencyBinCount), frames=[], energy=0;
         var iv=setInterval(function(){ an.getByteFrequencyData(freq);
@@ -4881,41 +4938,75 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     return avgFeature(cleaned);
   }
   function enrollOwnerVoice(){
-    if(ownerEnrolling) return;
-    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ ownerMsg("Indha browser-la mic capture support illa Ashik, Chrome-la try pannu."); return; }
-    ownerEnrolling=true;
-    var samples=[], n=0;
-    var prompts=["normal-a 'Hi Zoha' sollu","konjam saththama 'Hi Zoha' sollu","medhuva 'Hi Zoha' sollu","phone-a konjam dhooram vechu 'Hi Zoha' sollu","marupadiyum normal-a 'Hi Zoha' sollu"];
-    function next(){
-      n++;
-      ownerMsg("Sample "+n+" of 5 — "+prompts[n-1]+" Ashik…");
-      logStep("run","Owner voice enroll sample "+n+" of 5 — "+prompts[n-1]);
-      captureFeature(1700).then(function(f){
-        if(f) samples.push(f);
-        if(n<5){ setTimeout(next,700); return; }
-        ownerEnrolling=false;
-        if(samples.length<3){ ownerMsg("Voice clear-a kekala Ashik. Quiet place-la, mic kitta pesi marupadiyum enroll pannu."); logStep("fail","Owner enroll fail — voice clear-a kekala"); return; }
-        var round=function(v){return v.map(function(x){return Math.round(x*10000)/10000;});};
-        var sims=[]; for(var i=0;i<samples.length;i++) for(var j=i+1;j<samples.length;j++) sims.push(cosine(samples[i],samples[j]));
-        var minSim=sims.length?Math.min.apply(null,sims):0.8;
-        var adaptive=Math.min(0.85,Math.max(0.55,minSim-0.10));
-        var data={v:round(avgFeature(samples)),samples:samples.map(round),th:Math.round(adaptive*100)/100};
-        try{ localStorage.setItem(LS_OWNER,JSON.stringify(data)); localStorage.setItem(LS_OWNER_ON,"1");
-             localStorage.setItem(LS_OWNER_TH,String(data.th)); }catch(e){}
-        refreshOwnerUI();
-        ownerMsg("Enroll mudinjiduchu Ashik ✅ Ippo un voice mattum dhaan wake/command respond pannum. Voiceprint indha browser-la mattum, upload illa.");
-        logStep("ok","Owner voice enroll mudinjiduchu — un voice mattum respond pannum");
-        if(wakeEnabled) startOwnerMonitor();
-      });
-    }
-    next();
+    if(ownerEnrolling){ ownerMsg("Enroll already nadakudhu Ashik — screen prompt paathu 'Hi Zoha' sollu.","",true); return; }
+    ownerEnrolling=true; refreshOwnerUI(true);
+    ownerMsg("Step 1 Ashik: mic permission ketta Allow tap pannu…","",true);
+    logStep("run","Owner voice enroll start — mic permission kekuren");
+    ownerMicStream().then(function(stream){
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC){ stream.getTracks().forEach(function(t){t.stop();});
+        var e=new Error("no audiocontext"); e.name="AudioContextUnsupported"; throw e; }
+      var ctx=new AC(); if(ctx.resume) try{ ctx.resume(); }catch(e2){}
+      var src=ctx.createMediaStreamSource(stream), an=ctx.createAnalyser();
+      an.fftSize=2048; src.connect(an);
+      var samples=[], n=0;
+      var prompts=["normal-a 'Hi Zoha' sollu","konjam saththama 'Hi Zoha' sollu","medhuva 'Hi Zoha' sollu","phone-a konjam dhooram vechu 'Hi Zoha' sollu","marupadiyum normal-a 'Hi Zoha' sollu"];
+      function cleanup(){ stream.getTracks().forEach(function(t){t.stop();}); try{ctx.close();}catch(e3){} }
+      function fail(msg){
+        cleanup(); ownerEnrolling=false; refreshOwnerUI(true);
+        ownerMsg(msg,"err",true); logStep("fail","Owner enroll fail");
+      }
+      function next(){
+        n++;
+        ownerMsg("Step 2 — Sample "+n+" of 5: "+prompts[n-1]+" Ashik…");
+        logStep("run","Owner voice enroll sample "+n+" of 5 — "+prompts[n-1]);
+        var freq=new Uint8Array(an.frequencyBinCount), frames=[], energy=0;
+        var iv=setInterval(function(){ an.getByteFrequencyData(freq);
+          var e=0; for(var i=2;i<120;i++) e+=freq[i]; energy=Math.max(energy,e/118);
+          frames.push(bandFeature(freq,ctx.sampleRate)); },50);
+        setTimeout(function(){
+          clearInterval(iv);
+          var f=energy<10?null:denoiseFeature(frames);
+          if(f) samples.push(f);
+          if(n<5){ setTimeout(next,700); return; }
+          if(samples.length<3){
+            fail("Voice clear-a kekala Ashik ❌ "+samples.length+" of 5 sample dhaan clear-a kedachudhu. Quiet place-la mic kitta pesi, Step 1-la irundhu marupadiyum enroll pannu.");
+            return;
+          }
+          var round=function(v){return v.map(function(x){return Math.round(x*10000)/10000;});};
+          var sims=[]; for(var i=0;i<samples.length;i++) for(var j=i+1;j<samples.length;j++) sims.push(cosine(samples[i],samples[j]));
+          var minSim=sims.length?Math.min.apply(null,sims):0.8;
+          var adaptive=Math.min(0.85,Math.max(0.55,minSim-0.10));
+          var data={v:round(avgFeature(samples)),samples:samples.map(round),th:Math.round(adaptive*100)/100};
+          var saved=false;
+          try{ localStorage.setItem(LS_OWNER,JSON.stringify(data));
+               localStorage.setItem(LS_OWNER_ON,"1");
+               localStorage.setItem(LS_OWNER_TH,String(data.th));
+               saved=!!ownerPrint()&&localStorage.getItem(LS_OWNER_ON)==="1"; }catch(e4){}
+          cleanup(); ownerEnrolling=false;
+          if(!saved){ refreshOwnerUI(true);
+            ownerMsg("Voiceprint save panna mudiyala Ashik ❌ Browser storage full / blocked pola. Konjam space free pannitu marupadiyum enroll pannu.","err",true);
+            logStep("fail","Owner voiceprint save fail"); return; }
+          refreshOwnerUI(true);
+          ownerMsg("Step 3 mudinjiduchu Ashik ✅ Enroll success — En voice mattum AUTO ON aayiduchu. Ippo un voice-ku mattum dhaan wake/command respond pannum. OFF panna toggle tap pannu.","ok",true);
+          logStep("ok","Owner voice enroll mudinjiduchu — auto ON, un voice mattum respond pannum");
+          if(wakeEnabled) startOwnerMonitor();
+        },1700);
+      }
+      next();
+    }).catch(function(err){
+      ownerEnrolling=false; refreshOwnerUI(true);
+      ownerMsg(micErrorText(err),"err",true);
+      logStep("fail","Owner enroll mic error: "+((err&&err.name)||"unknown"));
+    });
   }
   function startOwnerMonitor(){
     if(ownerMonitor||!ownerOn()) return;
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) return;
     navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}}).then(function(stream){
       var AC=window.AudioContext||window.webkitAudioContext; if(!AC){stream.getTracks().forEach(function(t){t.stop();});return;}
-      var ctx=new AC(), src=ctx.createMediaStreamSource(stream), an=ctx.createAnalyser();
+      var ctx=new AC(); if(ctx.resume) try{ ctx.resume(); }catch(e){}
+      var src=ctx.createMediaStreamSource(stream), an=ctx.createAnalyser();
       an.fftSize=2048; src.connect(an);
       var freq=new Uint8Array(an.frequencyBinCount);
       ownerFrames=[];
@@ -4924,7 +5015,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
         var cut=Date.now()-2600; while(ownerFrames.length&&ownerFrames[0].t<cut) ownerFrames.shift();
       },50);
       ownerMonitor={stream:stream,ctx:ctx,iv:iv};
-    }).catch(function(){ logStep("fail","Owner voice monitor mic permission illa"); });
+    }).catch(function(err){ ownerMsg(micErrorText(err),"err"); logStep("fail","Owner voice monitor mic permission illa"); });
   }
   function stopOwnerMonitor(){
     if(!ownerMonitor) return;
@@ -4959,18 +5050,30 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   (function bindOwnerUI(){
     var tg=$("ownerVoiceToggle"), en=$("ownerEnrollBtn"), del=$("ownerDeleteBtn"), th=$("ownerThreshold");
     if(tg) tg.addEventListener("click",function(){
-      if(!ownerPrint()){ ownerMsg("First enroll pannu Ashik, apram ON pannalam."); return; }
-      var on=localStorage.getItem(LS_OWNER_ON)==="1";
-      try{localStorage.setItem(LS_OWNER_ON,on?"0":"1");}catch(e){}
-      refreshOwnerUI();
-      if(!on&&wakeEnabled) startOwnerMonitor(); if(on) stopOwnerMonitor();
-      logStep("info","Owner voice mattum "+(on?"OFF":"ON")+" panniten");
+      if(ownerEnrolling){ ownerMsg("Enroll nadakudhu Ashik — mudiyura varaikum wait pannu, apram auto ON aayidum.","",true); return; }
+      if(!ownerPrint()){
+        ownerMsg("Innum voiceprint illa Ashik — adhaan toggle ON aagala. Ippo Step 1 enroll start panren: mic permission ketta Allow tap pannu.","",true);
+        logStep("info","Owner voice toggle: voiceprint illa, enroll start panren");
+        enrollOwnerVoice();
+        return;
+      }
+      var on=ownerOn(), next=on?"0":"1", saved=false;
+      try{ localStorage.setItem(LS_OWNER_ON,next); saved=localStorage.getItem(LS_OWNER_ON)===next; }catch(e){}
+      refreshOwnerUI(true);
+      if(!saved){ ownerMsg("Setting save panna mudiyala Ashik ❌ Browser storage blocked pola — marupadiyum try pannu.","err",true); return; }
+      if(next==="1"&&wakeEnabled) startOwnerMonitor(); if(next==="0") stopOwnerMonitor();
+      ownerMsg(next==="1"
+        ? "✅ En voice mattum ON Ashik — un voice-ku mattum dhaan respond pannum."
+        : "En voice mattum OFF Ashik — ippo ellar voice-kum respond pannum. Marupadiyum ON panna toggle tap pannu, enroll thevai illa.",
+        next==="1"?"ok":"",true);
+      logStep("info","Owner voice mattum "+(next==="1"?"ON":"OFF")+" panniten");
     });
-    if(en) en.addEventListener("click",enrollOwnerVoice);
+    if(en) en.addEventListener("click",function(){ enrollOwnerVoice(); });
     if(del) del.addEventListener("click",function(){
+      if(ownerEnrolling) return;
       try{localStorage.removeItem(LS_OWNER);localStorage.setItem(LS_OWNER_ON,"0");}catch(e){}
-      stopOwnerMonitor(); refreshOwnerUI();
-      ownerMsg("Voiceprint delete panniten Ashik. Ippo ellar voice-kum respond pannum.");
+      stopOwnerMonitor(); refreshOwnerUI(true);
+      ownerMsg("Voiceprint delete panniten Ashik. En voice mattum OFF — ippo ellar voice-kum respond pannum. Marupadiyum venumna Step 1-la irundhu enroll pannu.","",true);
       logStep("info","Owner voiceprint delete panniten");
     });
     if(th) th.addEventListener("input",function(){
@@ -4979,7 +5082,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     });
     refreshOwnerUI();
   })();
-  window.__zohaOwnerTest={cosine:cosine,bandFeature:bandFeature,avgFeature:avgFeature,denoiseFeature:denoiseFeature,verifyOwnerVoice:verifyOwnerVoice,ownerOn:ownerOn};
+  window.__zohaOwnerTest={cosine:cosine,bandFeature:bandFeature,avgFeature:avgFeature,denoiseFeature:denoiseFeature,verifyOwnerVoice:verifyOwnerVoice,ownerOn:ownerOn,hasPrint:function(){return !!ownerPrint();},isEnrolling:function(){return ownerEnrolling;},enrollOwnerVoice:enrollOwnerVoice,refreshOwnerUI:refreshOwnerUI,micErrorText:micErrorText};
 
   function wakeHeard(command){
     if(!ownerGate()){ wakePhase="wake"; scheduleWakeRestart("wake",400); return; }
