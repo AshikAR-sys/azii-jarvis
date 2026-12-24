@@ -7,13 +7,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha27" />
+<meta name="azii-version" content="zoha28" />
 <meta name="theme-color" content="#150826" />
 
 
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha27"){q.set("v","zoha27");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha28"){q.set("v","zoha28");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -26,12 +26,12 @@ var st=localStorage.getItem("jarvis_style");
 if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.setAttribute("data-style",st);
 }catch(e){}})();
 </script>
-<link rel="icon" type="image/png" href="/api/icon?v=zoha27" />
+<link rel="icon" type="image/png" href="/api/icon?v=zoha28" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Azii Zoha" />
-<link rel="apple-touch-icon" href="/api/icon?v=zoha27" />
+<link rel="apple-touch-icon" href="/api/icon?v=zoha28" />
 <title>Azii Zoha</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -832,6 +832,18 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   #buildPreviewWrap{margin-top:12px;border-radius:18px;overflow:hidden;border:1px solid rgba(196,181,253,.35);background:#fff}
   #buildPreviewWrap iframe{display:block;width:100%;height:min(52dvh,520px);border:0;background:#fff}
   @media (prefers-reduced-motion:reduce){.z21-orb::before,.z21-orb::after,.z21-wave i,.z21-accept{animation:none}}
+  /* zoha28 business build: light, phone-safe */
+  .biz-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+  .biz-grid label{font-size:12px;color:#ddd6fe;display:grid;gap:5px}
+  .biz-grid input,.biz-grid select{width:100%;box-sizing:border-box;border-radius:12px;border:1px solid rgba(196,181,253,.4);background:rgba(255,255,255,.08);color:#f5f1ff;padding:11px 12px;font:400 15px var(--font-ui)}
+  .biz-grid select option{color:#111}
+  .biz-wide{grid-column:1/-1}
+  .biz-confirm{display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.5;color:#fde68a;margin:12px 0}
+  .biz-confirm input{width:20px;height:20px;flex:0 0 auto}
+  #bizDraft{width:100%;min-height:110px;box-sizing:border-box;border-radius:14px;border:1px solid rgba(196,181,253,.35);background:rgba(0,0,0,.25);color:#f5f1ff;padding:12px;font:400 14px/1.55 var(--font-ui)}
+  .biz-follow{font-size:13px;line-height:1.6;color:#ddd6fe;margin-top:10px}
+  .biz-follow button{margin-left:8px;border-radius:999px;border:1px solid rgba(196,181,253,.5);background:transparent;color:#f5f1ff;padding:4px 10px}
+  @media(max-width:640px){.biz-grid{grid-template-columns:1fr}}
 
 
   /* ===== zoha22: help line full visible, Z logo, labeled Customize ===== */
@@ -1132,8 +1144,15 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   <div class="z21-card z21-build-card">
     <div class="z21-kicker">Azii Zoha · Build Mode</div>
     <div class="z21-name" id="buildTitle" style="font-size:25px;margin-top:8px">Voice-la sollu, website build panren 🛠</div>
-    <p class="z21-note" style="margin:8px 0 14px">Single-file HTML mattum dhaan Ashik — preview inga paakalam, download-um pannalam. Backend / database / login / payment illa, vera site-oda exact clone-um panna maaten. Publish panna apram separate-a dhaan.</p>
-    <textarea id="buildPrompt" placeholder="E.g. oru simple expense tracker app, purple theme, mobile friendly" aria-label="Build panna vendiya website prompt"></textarea>
+    <p class="z21-note" style="margin:8px 0 14px">Business peru + type + place sollu Ashik — seconds-la premium website preview + download ready. Share draft-um follow-up reminder-um varum. <b>Naan autonomous-a yaarukum send panna maaten</b> — nee details check panni confirm panna apram dhaan share open aagum. Single-file HTML, backend/login/payment illa.</p>
+    <div class="biz-grid">
+      <label>Business peru<input id="bizName" placeholder="E.g. Noor Bakery" autocomplete="organization"></label>
+      <label>Business type<input id="bizType" placeholder="E.g. Bakery / Salon / Clinic"></label>
+      <label>Place<input id="bizPlace" placeholder="E.g. Trichy"></label>
+      <label>Phone / WhatsApp (optional)<input id="bizPhone" placeholder="E.g. 98765 43210" inputmode="tel" autocomplete="tel"></label>
+      <label class="biz-wide">Follow-up reminder<select id="bizFollowDays"><option value="2">2 days apram</option><option value="3" selected>3 days apram</option><option value="7">7 days apram</option></select></label>
+    </div>
+    <textarea id="buildPrompt" placeholder="Voice/type: Noor Bakery, bakery, Trichy — business website build pannu" aria-label="Build panna vendiya website prompt"></textarea>
     <div class="z21-progress" aria-hidden="true"><i id="buildBar"></i></div>
     <div class="z21-steps" id="buildSteps" role="status">Prompt sollu illa type pannu, apram Build tap pannu.</div>
     <div class="z21-row" style="justify-content:flex-start">
@@ -1144,6 +1163,19 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       <button class="z21-btn" id="buildCloseBtn" type="button">Close</button>
     </div>
     <div id="buildPreviewWrap" hidden></div>
+    <div id="bizShareBox" hidden>
+      <h3 style="margin:16px 0 8px;color:#f5f1ff">Share draft — nee dhaan send pannanum</h3>
+      <textarea id="bizDraft" aria-label="Business website share draft"></textarea>
+      <label class="biz-confirm"><input id="bizConfirm" type="checkbox"> Details ellam check panniten. Indha draft-a naane paathu send pannuven — Zoha autonomous-a send panna koodadhu.</label>
+      <div class="z21-row" style="justify-content:flex-start">
+        <button class="z21-btn" id="bizCopyBtn" type="button" disabled>📋 Draft copy</button>
+        <button class="z21-btn" id="bizShareBtn" type="button" disabled>↗ Share open pannu</button>
+        <button class="z21-btn" id="bizWaBtn" type="button" disabled>WhatsApp draft open</button>
+        <button class="z21-btn" id="bizFollowBtn" type="button">🔔 Follow-up reminder save</button>
+        <button class="z21-btn" id="bizIcsBtn" type="button">📅 Calendar file</button>
+      </div>
+      <div class="biz-follow" id="bizFollowList" role="status"></div>
+    </div>
     <p class="z21-note" id="buildMsg" role="status"></p>
   </div>
 </div>
@@ -3288,7 +3320,8 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
       "- **♥ En favourite song <peru>** save pannu, **Favourite song play pannu** — nyabagam vechu play pannuven\n" +
       "- **📱 Phone-la / laptop-la <command>** — live paired illa, copy-command honest route kaatren\n" +
       "- **⚡ Perf check pannu** — particles/DPR/FPS/RAM honest measure (browser kaatadha number poi solla maaten)\n" +
-      "- **🛠 Build mode** / **<idea> website build pannu** — AI single-file HTML preview + download (backend/clone illa)\n" +
+      "- **🛠 Build mode** / **<business peru>, <type>, <place> business website build pannu** — premium preview + download + share draft + follow-up reminder (send nee confirm panna apram dhaan, autonomous spam illa)\n" +
+      "- **Follow-up list kaattu** — business follow-up reminders\n" +
       "- **Nee yaaru**\n" +
       "Coding/study kelvi ellam AI brain answer pannum — adhuku Settings-la free key podanum."
     );
@@ -4215,6 +4248,20 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     }
     var qm = t.match(/\bquality\s+(high|balanced|low)\b/);
     if(qm){ try{localStorage.setItem("zoha_quality_manual","1");}catch(e){} applyQuality(qm[1], "nee sonna"); reply("Quality **" + qm[1] + "** set panniten Ashik — particles/DPR adhukku etha maathiri maaridum. Lag vandha **perf check pannu** nu sollu, automatic-a adjust pannuven."); return true; }
+    /* zoha28 business build + follow-up */
+    if(/\bfollow[- ]?up\b/.test(t) && /\b(list|kaattu|show|sollu)\b/.test(t)){
+      openBuild("", false);
+      setTimeout(function(){ renderBizFollowups(true); }, 80);
+      reply("Follow-up reminders Build mode-la kaatren Ashik 🔔 Due aana business-a nee dhaan contact pannanum — naan autonomous-a message anuppa maaten.", { speak:false });
+      return true;
+    }
+    var bizCmd = text.match(/^(?:business website build pannu|website build pannu for business)\s*[:\-]?\s*(.+)$/i)
+              || text.match(/^(.+?)\s+business website\s+build\s+pannu$/i);
+    if(bizCmd && bizCmd[1]){
+      var bizIdea = bizCmd[1].trim();
+      reply("Seri Ashik, **" + bizIdea + "** business website build panren 🏪 Premium preview + download + share draft + follow-up reminder ready pannuven. Send mattum nee confirm panna apram dhaan.", { speak:false });
+      return openBuild(bizIdea, true);
+    }
     /* build mode */
     var buildM = text.match(/^(?:build mode|website build|app build)(?:\s+open)?(?:\s+pannu)?$/i)
               || text.match(/^(.+?)\s+(?:website|app|page|site)\s+build\s+pannu$/i)
@@ -4335,7 +4382,138 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   /* ----- zoha21 build mode: voice prompt -> AI single-file HTML preview -----
      Lazy/low-RAM: iframe build mudinja apram mattum create, close panna remove.
      Honest: single file mattum, backend/database/login/payment illa, clone illa. */
-  var build = { html:"", prompt:"", busy:false, blobUrl:null };
+  var build = { html:"", prompt:"", busy:false, blobUrl:null, biz:null };
+  var LS_BIZ_FOLLOW = "zoha_biz_followups";
+  function bizEsc(x){ return String(x||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function parseBizPrompt(prompt){
+    var raw = String(prompt||"").trim();
+    var parts = raw.split(/[,|]/).map(function(x){ return x.trim(); }).filter(Boolean);
+    var out = { name:"", type:"", place:"", phone:"" };
+    if(parts.length >= 3){ out.name=parts[0]; out.type=parts[1]; out.place=parts.slice(2).join(", "); }
+    else {
+      var m = raw.match(/^(.+?)\s+(bakery|restaurant|hotel|cafe|salon|clinic|hospital|shop|store|tuition|gym|pharmacy|jewellery|textiles|mobile shop|computer shop)\s+(?:in|at|la)?\s*(.+)$/i);
+      if(m){ out.name=m[1].trim(); out.type=m[2].trim(); out.place=m[3].trim(); }
+      else if(parts.length===2){ out.name=parts[0]; out.type=parts[1]; }
+      else if(raw) out.name=raw;
+    }
+    var ph = raw.match(/(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}/);
+    if(ph) out.phone = ph[0];
+    return out;
+  }
+  function readBizFields(prompt){
+    var parsed = parseBizPrompt(prompt);
+    var val = function(id){ var el=$(id); return el ? el.value.trim() : ""; };
+    var biz = {
+      name: val("bizName") || parsed.name,
+      type: val("bizType") || parsed.type || "Local Business",
+      place: val("bizPlace") || parsed.place,
+      phone: val("bizPhone") || parsed.phone
+    };
+    if($("bizName") && biz.name) $("bizName").value = biz.name;
+    if($("bizType") && biz.type) $("bizType").value = biz.type;
+    if($("bizPlace") && biz.place) $("bizPlace").value = biz.place;
+    if($("bizPhone") && biz.phone) $("bizPhone").value = biz.phone;
+    return biz;
+  }
+  function bizServices(type){
+    var t = String(type||"").toLowerCase();
+    if(/bakery|cake/.test(t)) return ["Fresh cakes & breads","Custom birthday cakes","Snacks & puffs","Bulk / party orders"];
+    if(/salon|beauty|spa/.test(t)) return ["Haircut & styling","Facial & clean-up","Bridal makeup","Hair spa & colour"];
+    if(/restaurant|hotel|cafe|food|biryani/.test(t)) return ["Fresh meals","Family dining","Takeaway orders","Party / bulk orders"];
+    if(/clinic|hospital|dental|doctor/.test(t)) return ["Consultation","Health check-up","Follow-up care","Appointment booking"];
+    if(/tuition|academy|school|coaching/.test(t)) return ["School subjects","Spoken English","Exam preparation","Personal attention"];
+    if(/gym|fitness/.test(t)) return ["Weight training","Cardio & fitness","Personal training","Diet guidance"];
+    if(/pharmacy|medical/.test(t)) return ["Medicines","Health essentials","Home delivery enquiry","Prescription support"];
+    if(/jewellery|gold/.test(t)) return ["Gold jewellery","Silver collections","Custom designs","Exchange enquiry"];
+    if(/textile|dress|fashion|boutique/.test(t)) return ["New collections","Daily wear","Festive wear","Custom stitching enquiry"];
+    if(/mobile|computer|electronics/.test(t)) return ["Sales & service","Accessories","Repair enquiry","Best-price guidance"];
+    return ["Quality service","Friendly support","Fair pricing","Customer satisfaction"];
+  }
+  function bizPalette(type){
+    var t=String(type||"").toLowerCase();
+    if(/bakery|cafe|restaurant|hotel|food/.test(t)) return ["#2b1608","#f59e0b","#fff7ed"];
+    if(/salon|beauty|boutique|fashion|jewellery/.test(t)) return ["#2a0a1e","#ec4899","#fdf2f8"];
+    if(/clinic|hospital|pharmacy|medical/.test(t)) return ["#062a2a","#14b8a6","#f0fdfa"];
+    if(/gym|fitness/.test(t)) return ["#111827","#84cc16","#f7fee7"];
+    return ["#17102e","#8b5cf6","#f5f3ff"];
+  }
+  function businessBuild(biz){
+    var pal=bizPalette(biz.type), services=bizServices(biz.type);
+    var digits=String(biz.phone||"").replace(/\D/g,"");
+    if(digits.length===10) digits="91"+digits;
+    var contact = digits.length>=11
+      ? '<a class="btn" href="tel:+'+digits+'">Call pannunga</a><a class="btn ghost" href="https://wa.me/'+digits+'" target="_blank" rel="noopener">WhatsApp</a>'
+      : '<span class="btn ghost">Phone number add pannalam</span>';
+    var cards=services.map(function(x){ return '<article><h3>'+bizEsc(x)+'</h3><p>Details, price & timing business owner confirm panna apram update pannalam.</p></article>'; }).join("");
+    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+      + '<title>'+bizEsc(biz.name)+' — '+bizEsc(biz.type)+(biz.place?' in '+bizEsc(biz.place):'')+'</title>'
+      + '<meta name="description" content="'+bizEsc(biz.name)+' '+bizEsc(biz.type)+(biz.place?' in '+bizEsc(biz.place):'')+'">'
+      + '<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:'+pal[2]+';color:#1f2937}header{position:sticky;top:0;background:rgba(255,255,255,.92);padding:14px 20px;display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid #e5e7eb}header b{font-size:18px}.hero{background:linear-gradient(150deg,'+pal[0]+',#111827);color:#fff;padding:72px 20px;text-align:center}.hero small{letter-spacing:.22em;text-transform:uppercase;color:'+pal[1]+';font-weight:800}.hero h1{font-size:clamp(38px,8vw,72px);line-height:1.02;margin:14px auto;max-width:850px}.hero p{font-size:18px;line-height:1.6;max-width:680px;margin:auto;color:#e5e7eb}.btn{display:inline-block;margin:22px 6px 0;padding:13px 22px;border-radius:999px;background:'+pal[1]+';color:#fff;text-decoration:none;font-weight:800}.btn.ghost{background:transparent;border:1px solid currentColor}section{max-width:1050px;margin:auto;padding:48px 20px}h2{font-size:32px;margin:0 0 18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}article{background:#fff;border:1px solid #e5e7eb;border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.06)}article h3{margin-top:0}.note{background:#fff;border-left:5px solid '+pal[1]+';padding:18px;border-radius:14px;line-height:1.6}footer{background:'+pal[0]+';color:#fff;text-align:center;padding:30px 20px;line-height:1.7}@media(max-width:560px){.hero{padding:52px 18px}header{padding:12px 14px}}</style></head><body>'
+      + '<header><b>'+bizEsc(biz.name)+'</b><span>'+bizEsc(biz.place||"Welcome")+'</span></header>'
+      + '<main><div class="hero"><small>'+bizEsc(biz.type)+(biz.place?' · '+bizEsc(biz.place):'')+'</small><h1>'+bizEsc(biz.name)+'</h1><p>Quality, trust & friendly service — unga oorla unga business-ku oru premium online presence.</p>'+contact+'</div>'
+      + '<section><h2>Enga services</h2><div class="grid">'+cards+'</div></section>'
+      + '<section><h2>Yen engala choose pannanum?</h2><div class="note">✓ Friendly customer support<br>✓ Quality-ku mukkiyam<br>✓ Fair & clear guidance<br>✓ '+(biz.place?bizEsc(biz.place)+' makkaluku easy-a reach aagalam':'Easy-a contact pannalam')+'</div></section>'
+      + '<section><h2>Visit / Contact</h2><div class="note"><b>'+bizEsc(biz.name)+'</b>'+(biz.place?'<br>'+bizEsc(biz.place):'')+(biz.phone?'<br>'+bizEsc(biz.phone):'<br>Phone / address / timing owner confirm panna apram add pannalam.')+'</div>'+contact+'</section></main>'
+      + '<footer>'+bizEsc(biz.name)+' · '+bizEsc(biz.type)+'<br><small>Demo website preview — final details business owner confirm pannina apram publish pannalam.</small></footer></body></html>';
+  }
+  function bizShareDraft(biz){
+    return "Vanakkam, naan Ashik. Unga " + biz.name + " (" + biz.type + (biz.place ? ", " + biz.place : "") + ") business-ku oru sample premium website preview ready panniruken. "
+      + "Paathu pidichirundha, unga phone, address, timing, services ellam correct-a update panni publish pannalam. "
+      + "Pidikala-naalum no problem, reply pannama vitralam. Preview file-a naan attach/share pannuren — details ellam neenga confirm panna apram dhaan final.";
+  }
+  function loadBizFollowups(){ try{ return JSON.parse(localStorage.getItem(LS_BIZ_FOLLOW)||"[]"); }catch(e){ return []; } }
+  function saveBizFollowups(list){ try{ localStorage.setItem(LS_BIZ_FOLLOW, JSON.stringify(list.slice(0,50))); }catch(e){} }
+  function renderBizFollowups(announce){
+    var box=$("bizShareBox"), listEl=$("bizFollowList"); if(!box||!listEl) return;
+    var list=loadBizFollowups(), now=Date.now();
+    if(list.length) box.hidden=false;
+    if(!list.length){ listEl.textContent="Follow-up reminder innum illa Ashik."; return; }
+    listEl.innerHTML="<b>Follow-up reminders</b><br>" + list.map(function(x,i){
+      var due=new Date(x.due), overdue=x.due<=now && !x.done;
+      return (x.done?"✓ ":"") + bizEsc(x.name) + " — " + due.toLocaleDateString("en-IN",{day:"numeric",month:"short"}) + (overdue?" <b style='color:#fca5a5'>(due aayiduchu)</b>":"")
+        + (x.done?"":' <button type="button" data-biz-done="'+i+'">Done</button>');
+    }).join("<br>");
+    Array.prototype.forEach.call(listEl.querySelectorAll("[data-biz-done]"), function(btn){
+      btn.addEventListener("click", function(){
+        var l=loadBizFollowups(); if(l[+btn.getAttribute("data-biz-done")]) l[+btn.getAttribute("data-biz-done")].done=true;
+        saveBizFollowups(l); renderBizFollowups(false); logStep("ok","Follow-up done mark panniten");
+      });
+    });
+    if(announce){
+      var dueCount=list.filter(function(x){ return !x.done && x.due<=now; }).length;
+      logStep(dueCount?"info":"ok", "Follow-up list: " + list.length + " reminder, " + dueCount + " due");
+    }
+  }
+  function addBizFollowup(){
+    if(!build.biz){ buildStep(0,"First business website build pannu Ashik, apram follow-up save pannalam."); return; }
+    var days=parseInt(($("bizFollowDays")||{}).value||"3",10)||3;
+    var due=Date.now()+days*86400000;
+    var list=loadBizFollowups();
+    list.unshift({ name:build.biz.name, type:build.biz.type, place:build.biz.place, due:due, done:false, created:Date.now() });
+    saveBizFollowups(list); renderBizFollowups(false);
+    buildStep(1,"Follow-up reminder save aayiduchu Ashik 🔔 " + build.biz.name + " — " + new Date(due).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}) + ". Naan autonomous-a message anuppa maaten.");
+  }
+  function downloadBizIcs(){
+    if(!build.biz){ buildStep(0,"First business website build pannu Ashik."); return; }
+    var days=parseInt(($("bizFollowDays")||{}).value||"3",10)||3;
+    var d=new Date(Date.now()+days*86400000); d.setHours(10,0,0,0);
+    var stamp=function(x){ return x.toISOString().replace(/[-:]/g,"").split(".")[0]+"Z"; };
+    var ics="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Azii Zoha//Business Followup//EN\r\nBEGIN:VEVENT\r\nUID:"+Date.now()+"@azii-zoha\r\nDTSTAMP:"+stamp(new Date())+"\r\nDTSTART:"+stamp(d)+"\r\nSUMMARY:Follow up - "+build.biz.name.replace(/[,;]/g," ")+"\r\nDESCRIPTION:Business website preview follow-up. Send only after checking details.\r\nEND:VEVENT\r\nEND:VCALENDAR";
+    var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
+    a.download="zoha-followup.ics"; document.body.appendChild(a); a.click(); a.remove();
+    logStep("ok","Follow-up calendar file download aayiduchu");
+  }
+  function refreshBizShareButtons(){
+    var ok=!!(build.biz && $("bizConfirm") && $("bizConfirm").checked);
+    ["bizCopyBtn","bizShareBtn","bizWaBtn"].forEach(function(id){ if($(id)) $(id).disabled=!ok; });
+  }
+  function showBizShare(biz){
+    build.biz=biz;
+    if($("bizShareBox")) $("bizShareBox").hidden=false;
+    if($("bizDraft")) $("bizDraft").value=bizShareDraft(biz);
+    if($("bizConfirm")) $("bizConfirm").checked=false;
+    refreshBizShareButtons(); renderBizFollowups(false);
+  }
   function buildStep(pct, text){
     var bar = $("buildBar"), st = $("buildSteps");
     if(bar) bar.style.transform = "scaleX(" + Math.max(0, Math.min(1, pct)) + ")";
@@ -4346,7 +4524,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     var ov = $("buildOverlay"); if(!ov) return true;
     ov.hidden = false;
     if(prompt){ $("buildPrompt").value = prompt; }
-    logStep("run", "Build mode open panniten (lazy — preview iframe innum create pannala)");
+    logStep("run", "Build mode open panniten (lazy — preview iframe innum create pannala)"); renderBizFollowups(false);
     if(autoStart && prompt) setTimeout(function(){ startBuild(); }, 350);
     return true;
   }
@@ -4397,6 +4575,17 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     var prompt = ($("buildPrompt").value || "").trim();
     if(!prompt){ buildStep(0, "First prompt sollu Ashik — enna website/app venum?"); return; }
     build.prompt = prompt;
+    var biz = readBizFields(prompt);
+    var looksBiz = !!(($("bizName") && $("bizName").value.trim()) || /,/.test(prompt) || /\b(business|bakery|restaurant|hotel|cafe|salon|clinic|shop|store|tuition|gym|pharmacy|jewellery|textiles)\b/i.test(prompt));
+    if(looksBiz && biz.name){
+      buildStep(0.45, "Business details purinjiduchu: " + biz.name + (biz.type?" · "+biz.type:"") + (biz.place?" · "+biz.place:""));
+      var bizHtml = businessBuild(biz);
+      showBuildPreview(bizHtml, "Business website preview ready Ashik ✅");
+      showBizShare(biz);
+      buildStep(1, "Premium preview ready — HTML download pannalam. Share draft check panni confirm tick panna apram dhaan share open aagum; naan send panna maaten.");
+      reply("Business website ready Ashik 🏪 **" + biz.name + "** preview paaru, HTML download pannu. Share draft-um follow-up reminder-um keela iruku — details check panni confirm panna apram nee dhaan send pannanum.");
+      return;
+    }
     var order = providerOrder();
     var usable = order.filter(function(p){ return !!getKey(p); });
     if(!usable.length){
@@ -4472,6 +4661,26 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     on("buildGoBtn", startBuild);
     on("buildCloseBtn", closeBuild);
     on("buildDownloadBtn", downloadBuild);
+    on("bizConfirm", refreshBizShareButtons);
+    on("bizCopyBtn", function(){
+      var txt=$("bizDraft").value;
+      if(navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ buildStep(1,"Share draft copy aayiduchu Ashik — nee paathu dhaan send pannanum."); });
+      else { $("bizDraft").select(); document.execCommand("copy"); buildStep(1,"Share draft copy aayiduchu Ashik."); }
+    });
+    on("bizShareBtn", function(){
+      var txt=$("bizDraft").value;
+      if(navigator.share) navigator.share({ title:build.biz?build.biz.name+" website preview":"Website preview", text:txt }).catch(function(){});
+      else buildStep(0,"Indha browser-la share sheet illa Ashik — Draft copy panni nee send pannu.");
+    });
+    on("bizWaBtn", function(){
+      var digits=String((build.biz&&build.biz.phone)||"").replace(/\D/g,"");
+      if(digits.length===10) digits="91"+digits;
+      var url=(digits.length>=11?"https://wa.me/"+digits:"https://wa.me/")+"?text="+encodeURIComponent($("bizDraft").value);
+      window.open(url,"_blank","noopener");
+      buildStep(1,"WhatsApp draft open panniten Ashik — send button nee dhaan press pannanum.");
+    });
+    on("bizFollowBtn", addBizFollowup);
+    on("bizIcsBtn", downloadBizIcs);
     on("buildSampleBtn", function(){
       var prompt = ($("buildPrompt").value || "").trim();
       build.prompt = prompt || "sample-app";
@@ -4507,7 +4716,9 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     applyQuality:applyQuality, measureFps:measureFps,
     get call(){ return call; }, get quality(){ return window.__zohaQuality; },
     build:{ open:openBuild, close:closeBuild, start:startBuild, extractHtml:extractHtml,
-      sample:sampleBuild, show:showBuildPreview, state:build } };
+      sample:sampleBuild, show:showBuildPreview, state:build,
+      parseBiz:parseBizPrompt, businessBuild:businessBuild, bizDraft:bizShareDraft,
+      followups:loadBizFollowups, addFollowup:addBizFollowup } };
 
   // returns true if handled as a quick command
   function runCommand(raw){
