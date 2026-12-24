@@ -7,13 +7,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha30" />
+<meta name="azii-version" content="zoha31" />
 <meta name="theme-color" content="#150826" />
 
 
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha30"){q.set("v","zoha30");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha31"){q.set("v","zoha31");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -26,12 +26,12 @@ var st=localStorage.getItem("jarvis_style");
 if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.setAttribute("data-style",st);
 }catch(e){}})();
 </script>
-<link rel="icon" type="image/png" href="/api/icon?v=zoha30" />
+<link rel="icon" type="image/png" href="/api/icon?v=zoha31" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Azii Zoha" />
-<link rel="apple-touch-icon" href="/api/icon?v=zoha30" />
+<link rel="apple-touch-icon" href="/api/icon?v=zoha31" />
 <title>Azii Zoha</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -916,7 +916,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   }
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
-  /* ===== zoha30 reel 3D visual: dark neon organic coral/jellyfish flow ===== */
+  /* ===== zoha31 reel 3D visual: dark neon organic coral/jellyfish flow ===== */
   #reelCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.92}
   .reel-word{position:fixed;left:50%;top:31%;transform:translate(-50%,-50%);z-index:0;pointer-events:none;
     font-family:"Syncopate","Outfit",var(--font-ui);font-weight:700;letter-spacing:.18em;text-indent:.18em;
@@ -930,8 +930,21 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     .reel-kicker{top:calc(27% + 58px);letter-spacing:.34em;text-indent:.34em;color:rgba(196,181,253,.34)}
   }
   @media (prefers-reduced-motion:reduce){.reel-word,.reel-kicker{opacity:.45}}
+  /* ===== zoha31 phone radical no-lag: static premium visual, zero idle loops =====
+     Phone-la ella infinite CSS animation-um OFF. Speaking/listening wave + mic
+     pulse + typing dots mattum dhaan tiny animation. Canvas loops-um JS-la
+     phone idle-la pause (static frame), speaking-la mattum chinna Z/orb. */
+  @media (max-width:760px){
+    *,*::before,*::after{animation:none!important}
+    body[data-zoha-state="speaking"] .hud-wave i{animation:waveAlive .62s ease-in-out infinite alternate!important}
+    body[data-zoha-state="listening"] .hud-wave i{animation:waveAlive 1.05s ease-in-out infinite alternate!important}
+    .mic-btn.listening{animation:pulse-fast .9s ease-in-out infinite!important}
+    .typing i{animation:blink 1s infinite!important}
+    #wireCanvas{display:none!important}
+    .core-img{animation:none!important}
+  }
 
-  /* ===== zoha30 phone-first: no overlap, same 3D visual light, fast ===== */
+  /* ===== zoha31 phone-first: no overlap, same 3D visual light, fast ===== */
   @media (max-width:760px){
     .app{max-width:none;width:100%;height:100dvh;overflow:hidden}
     header{padding:calc(8px + env(safe-area-inset-top,0px)) 10px 0;min-height:0;align-items:center;gap:6px}
@@ -5908,8 +5921,9 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   var lowEnd = saveData || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
   function isMobile(){ return window.innerWidth < 700; }
   function qScale(){ var q=window.__zohaQuality; return q&&q.scale?q.scale:1; }
-  function orbCount(){ return Math.round((isMobile() ? 260 : (lowEnd ? 320 : 520)) * qScale()); }
-  function starCount(){ return Math.round((isMobile() ? 70 : (lowEnd ? 70 : 140)) * qScale()); }
+  function phone(){ return window.innerWidth <= 760; }
+  function orbCount(){ return phone() ? 60 : Math.round((isMobile() ? 260 : (lowEnd ? 320 : 520)) * qScale()); }
+  function starCount(){ return phone() ? 46 : Math.round((isMobile() ? 70 : (lowEnd ? 70 : 140)) * qScale()); }
 
   /* state tint blended over the theme colours */
   var STATE_TINT = {
@@ -6108,9 +6122,12 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
 
   var rafId = null, lastTs = 0, lastDraw = 0, gapSum = 0, gapN = 0;
   function loop(ts){
-    rafId = requestAnimationFrame(loop);
     var stName = state();
-    var q=window.__zohaQuality||{}; var minGap = stName === "idle" ? (q.idleGap||50) : (q.activeGap||33); /* capped fps: zero-lag, low RAM/battery */
+    /* zoha31 phone: idle-na loop-e illa — oru static frame draw panni niruthu.
+       Speaking/listening/thinking-la mattum ~12fps tiny animation. */
+    if(phone() && stName === "idle"){ rafId = null; rotY += 0.35; draw(1200); return; }
+    rafId = requestAnimationFrame(loop);
+    var q=window.__zohaQuality||{}; var minGap = phone() ? 83 : (stName === "idle" ? (q.idleGap||50) : (q.activeGap||33)); /* capped fps: zero-lag, low RAM/battery */
     if(ts - lastDraw < minGap) return;
     var dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
     /* zoha27 adaptive: slow frames -> cut quality automatically */
@@ -6125,6 +6142,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
   }
   function start(){
     if(reduced){ draw(1200); return; }
+    if(phone() && state() === "idle"){ draw(1200); return; } /* static premium frame */
     if(rafId === null && !document.hidden){ lastTs = 0; lastDraw = 0; rafId = requestAnimationFrame(loop); }
   }
   function stop(){
@@ -6138,8 +6156,8 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function(){ resize(); start(); }, 180);
   });
-  if(reduced && window.MutationObserver){
-    var mo = new MutationObserver(function(){ draw(1200); });
+  if(window.MutationObserver){
+    var mo = new MutationObserver(function(){ if(reduced || (phone() && state() === "idle")) draw(1200); else start(); });
     mo.observe(document.documentElement, { attributes:true, attributeFilter:["data-identity"] });
     var reactorEl = document.getElementById("reactor");
     if(reactorEl) mo.observe(reactorEl, { attributes:true, attributeFilter:["data-state"] });
@@ -6267,6 +6285,7 @@ btn.addEventListener("click",function(){
 /* zoha21: rotating blue wireframe sphere (desktop reel look). State-aware speed/colour.
    Mobile keeps Aurora orb; this canvas is display:none there and drawing is skipped. */
 (function(){
+  if(window.innerWidth<=760) return; /* zoha31 phone: wireframe loop-e illa */
   var cv=document.getElementById('wireCanvas'), hero=document.getElementById('reactor');
   if(!cv||!hero) return;
   var ctx=cv.getContext('2d');
@@ -6313,7 +6332,7 @@ btn.addEventListener("click",function(){
       ctx.beginPath();
       for(var i=0;i<pts.length;i++){ if(i===0)ctx.moveTo(pts[i][0],pts[i][1]); else ctx.lineTo(pts[i][0],pts[i][1]); }
       ctx.lineWidth=width; ctx.strokeStyle=lineCol+alpha+')';
-      ctx.shadowColor='rgba('+pal[0]+',0.85)'; ctx.shadowBlur=R*0.045;
+      ctx.shadowColor='rgba('+pal[0]+',0.85)'; ctx.shadowBlur=phoneZ()?0:R*0.045;
       ctx.stroke(); ctx.shadowBlur=0;
     }
     var i,j,pts,lat,lon;
@@ -6381,11 +6400,18 @@ btn.addEventListener("click",function(){
   });
   function mix(a,b,t){ return [Math.round(a[0]+(b[0]-a[0])*t),Math.round(a[1]+(b[1]-a[1])*t),Math.round(a[2]+(b[2]-a[2])*t)]; }
   function colAt(pal,t){ return t<0.5?mix(pal[0],pal[1],t*2):mix(pal[1],pal[2],(t-0.5)*2); }
-  var lastDraw=0;
+  var lastDraw=0, rafZ=null;
+  function phoneZ(){ return window.innerWidth<=760; }
   function draw(now){
-    if(document.hidden) return;
-    requestAnimationFrame(draw);
-    if(now-lastDraw<40) return; lastDraw=now; /* ~25fps cap */
+    if(document.hidden){ rafZ=null; return; }
+    var st0=hero.getAttribute('data-state')||'idle';
+    /* zoha31 phone: idle static frame, loop illa. Speaking/listening mattum ~12fps. */
+    if(phoneZ() && st0==='idle' && !draw._force){ rafZ=null; draw._force=true; drawFrame(1200); draw._force=false; return; }
+    rafZ=requestAnimationFrame(draw);
+    if(now-lastDraw<(phoneZ()?83:40)) return; lastDraw=now; /* phone ~12fps, desktop ~25fps */
+    drawFrame(now);
+  }
+  function drawFrame(now){
     var r=cv.getBoundingClientRect(); if(r.width<10) return;
     var dpr=Math.min(window.devicePixelRatio||1,1.25);
     var w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);
@@ -6413,7 +6439,7 @@ btn.addEventListener("click",function(){
       ctx.lineWidth=Math.max(1,R*(li===1?0.016:0.009));
       ctx.lineCap='round';ctx.lineJoin='round';
       ctx.shadowColor='rgba('+c[0]+','+c[1]+','+c[2]+',0.9)';
-      ctx.shadowBlur=R*(li===1?0.07:0.035);
+      ctx.shadowBlur=phoneZ()?0:R*(li===1?0.07:0.035);
       ctx.beginPath();
       strokes.forEach(function(seg){
         var a=P(seg[0][0],seg[0][1],scale),b=P(seg[1][0],seg[1][1],scale);
@@ -6423,7 +6449,7 @@ btn.addEventListener("click",function(){
     });
     /* particles */
     var sweep=reduced?2:((now/2600)%1.6)-0.3; /* thinking/speaking shimmer sweep */
-    pts.forEach(function(p){
+    pts.forEach(function(p,pi){ if(phoneZ() && pi%6!==0) return; /* phone: 1/6 particles, speaking mattum */
       var drift=reduced?0:Math.sin(now/900+p.ph)*0.004;
       var xy=P(p.x+drift,p.y+drift*0.6,1);
       var c=colAt(pal,p.t);
@@ -6432,7 +6458,7 @@ btn.addEventListener("click",function(){
       var alpha=Math.min(1,tw+boost);
       ctx.fillStyle='rgba('+c[0]+','+c[1]+','+c[2]+','+alpha+')';
       ctx.shadowColor='rgba('+c[0]+','+c[1]+','+c[2]+',0.95)';
-      ctx.shadowBlur=R*0.045;
+      ctx.shadowBlur=phoneZ()?0:R*0.045;
       ctx.beginPath();ctx.arc(xy[0],xy[1],Math.max(0.9,p.r*R*0.013),0,6.2832);ctx.fill();
     });
     ctx.shadowBlur=0;
@@ -6441,21 +6467,25 @@ btn.addEventListener("click",function(){
       var xy=P(corner[0],corner[1],1), c=colAt(pal,ci/3);
       var tw=reduced?0.9:0.65+0.35*Math.sin(now/520+ci*1.7);
       ctx.fillStyle='rgba(255,255,255,'+(0.75*tw)+')';
-      ctx.shadowColor='rgba('+c[0]+','+c[1]+','+c[2]+',1)';ctx.shadowBlur=R*0.11;
+      ctx.shadowColor='rgba('+c[0]+','+c[1]+','+c[2]+',1)';ctx.shadowBlur=phoneZ()?0:R*0.11;
       ctx.beginPath();ctx.arc(xy[0],xy[1],Math.max(1.6,R*0.02),0,6.2832);ctx.fill();
     });
     ctx.shadowBlur=0;
   }
-  document.addEventListener('visibilitychange',function(){ if(!document.hidden) requestAnimationFrame(draw); });
-  if(window.MutationObserver) new MutationObserver(function(){ requestAnimationFrame(draw); })
-    .observe(document.documentElement,{attributes:true,attributeFilter:['data-identity']});
-  requestAnimationFrame(draw);
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden && rafZ===null) rafZ=requestAnimationFrame(draw); });
+  if(window.MutationObserver){
+    new MutationObserver(function(){ if(rafZ===null) rafZ=requestAnimationFrame(draw); })
+      .observe(document.documentElement,{attributes:true,attributeFilter:['data-identity']});
+    new MutationObserver(function(){ if(rafZ===null) rafZ=requestAnimationFrame(draw); })
+      .observe(hero,{attributes:true,attributeFilter:['data-state']});
+  }
+  rafZ=requestAnimationFrame(draw);
 })();
 </script>
 
 
 <script>
-/* zoha30: reel-style organic neon flow — coral branches, jellyfish bells,
+/* zoha31: reel-style organic neon flow — coral branches, jellyfish bells,
    flowing particles around the central Z. Canvas 2D only (no libs, low RAM).
    Laptop full density; phone same animation, light density/fps, DPR 1. */
 (function(){
@@ -6565,14 +6595,19 @@ btn.addEventListener("click",function(){
     });
     ctx.globalCompositeOperation='source-over';
   }
-  var rsz; window.addEventListener('resize',function(){clearTimeout(rsz);rsz=setTimeout(build,160)});
+  var rsz; window.addEventListener('resize',function(){clearTimeout(rsz);rsz=setTimeout(function(){ build();
+    if(mobile){ var b=performance.now()+1000; for(var fi=0;fi<4;fi++){ last=0; draw(b+fi*90); cancelAnimationFrame(raf); raf=0; } }
+  },160)});
   if(!window.matchMedia||!window.matchMedia('(pointer: coarse)').matches){
     window.addEventListener('pointermove',function(e){mx=e.clientX/Math.max(1,W);my=e.clientY/Math.max(1,H)},{passive:true});
   }
-  document.addEventListener('visibilitychange',function(){last=0;if(!document.hidden)ctx.clearRect(0,0,W,H)});
+  document.addEventListener('visibilitychange',function(){last=0;if(!document.hidden){ctx.clearRect(0,0,W,H);
+    if(mobile){ var b=performance.now()+1000; for(var fi=0;fi<4;fi++){ last=0; draw(b+fi*90); cancelAnimationFrame(raf); raf=0; } } }});
   build();
-  if(reduced){ /* one static frame, no motion */
-    var keep=requestAnimationFrame; draw(performance.now()+1000); cancelAnimationFrame(raf);
+  if(reduced || mobile){ /* zoha31 phone: coral/jellyfish loop illa — static premium frame mattum.
+       Trails/glow build aaga 4 frame ore thadava synchronous-a draw, apram zero rAF. */
+    var base=performance.now()+1000;
+    for(var fi=0;fi<4;fi++){ last=0; draw(base+fi*90); cancelAnimationFrame(raf); raf=0; }
   } else raf=requestAnimationFrame(draw);
   window.__zohaReel={particles:function(){return parts.length},jellies:function(){return jellies.length},
     corals:function(){return corals.reduce(function(a,b){return a+b.length},0)},quality:function(){return quality},mobile:function(){return mobile}};
@@ -6580,7 +6615,7 @@ btn.addEventListener("click",function(){
 </script>
 
 <script>
-/* zoha30: phone-la Brief/Install side-fixed overlap remove — in-flow tools row */
+/* zoha31: phone-la Brief/Install side-fixed overlap remove — in-flow tools row */
 (function(){
   var brief=document.getElementById('briefBtn'),inst=document.getElementById('installDesktopBtn');
   if(!brief||!inst) return;
