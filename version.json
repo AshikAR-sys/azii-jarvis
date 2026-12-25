@@ -5,6 +5,6 @@
   "laptop_sha256": "30cf9756ff068cd69043721afa3a62b86dce1827738904b7cb760313acf21b64",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha111",
-  "notes": "Voice-reactive orbit rings with separate listening, thinking and spoken-reply motion."
+  "website_version": "zoha112",
+  "notes": "Voice-reactive UI plus NVIDIA free-model fallback and clearer connection status."
 }
