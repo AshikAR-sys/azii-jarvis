@@ -1,10 +1,10 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "8.1",
-  "laptop_sha256": "a8f02afc89c28b0ad8f03b4c2fd4f11ff997c9c20bca074bc9814bd473d48ba1",
+  "laptop_version": "8.2",
+  "laptop_sha256": "409a5cb6f728bb5fa5e36734b533f5da8fb74a59d50ffad41674f6a5db6a7ecd",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha71",
-  "notes": "Windows 8.1 restores hidden Chat and Settings controls. Web 71 fixes unsolicited voice enrollment, mute behavior, drafts, offline queue startup, and free provider handling; original themes unchanged. Native Windows hardware/AI live verification pending."
+  "website_version": "zoha72",
+  "notes": "Web 72 remembers keys on the same browser, keeps voice language stable, handles final wake transcripts and owner-match retries. Windows 8.2 migrates old config into the current Windows profile and retains credentials across subsequent folders. Voice matching is approximate; real Windows microphone test pending."
 }
