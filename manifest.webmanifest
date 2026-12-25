@@ -1,7 +1,7 @@
 {
   "name": "Azii Zoha",
   "short_name": "Zoha",
-  "start_url": "/?v=zoha110",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#000000",
@@ -17,5 +17,7 @@
       "sizes": "512x512",
       "type": "image/png"
     }
-  ]
+  ],
+  "id": "/?v=zoha110",
+  "description": "Voice assistant with live Zoha themes"
 }
