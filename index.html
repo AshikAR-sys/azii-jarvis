@@ -23,7 +23,7 @@
 
 <script>/* zoha109 cache kill: old SW/PWA/local layout must not resurrect old format */
 (function(){try{
-var V="zoha109";
+var V="zoha113";
 ["zoha_compact","zoha_holo_desk","__z59","jarvis_theme"].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
 if(location.protocol.indexOf("http")===0){
  var q=new URLSearchParams(location.search);
@@ -1460,7 +1460,7 @@ body[data-z55-state="thinking"] #z55MicSlot button,body[data-z55-state="thinking
 body[data-z55-state="speaking"] #z55MicSlot button,body[data-z55-state="speaking"] #micBtn{transform:scale(1.12)}
 @media(prefers-reduced-motion:reduce){#z55MicSlot button,#micBtn{transform:none!important;transition:none!important}}
 </style>
-<style>#z55 #z55Bg{opacity:.38!important;mask-image:radial-gradient(ellipse 57% 50% at 50% 46%,transparent 0%,transparent 67%,#000 100%)}</style>
+<style>#z55 #z55Bg{opacity:.16!important;mask-image:radial-gradient(ellipse at 50% 46%,transparent 46%,#000 80%)!important}</style>
 </head>
 <body>
 <button id="briefBtn" type="button" aria-expanded="false" aria-controls="briefSheet" aria-label="Morning Brief dashboard open pannu"><span class="sun" aria-hidden="true">☀</span><span>Morning Brief</span></button>
@@ -8391,7 +8391,7 @@ body.zoha-chat-open .lower{bottom:168px!important;z-index:470!important}
 body[data-z55-state="listening"] #z75Wave,body[data-z55-state="speaking"] #z75Wave{opacity:1!important;visibility:visible!important;display:block!important}
 #z86Version{position:fixed;right:10px;bottom:8px;z-index:9999;font:600 11px/1 Manrope,system-ui;color:rgba(255,255,255,.72);text-shadow:0 1px 8px #000;pointer-events:none;letter-spacing:.08em}
 </style>
-<div id="z86Version" aria-label="Version zoha109">zoha109</div>
+<div id="z86Version" aria-label="Version zoha113">zoha113</div>
 <script>window.__zoha109Test={version:"zoha109",cacheKill:true,swUnregister:true,pwaStart:"zoha109",visibleVersion:true,exactFullViewport:true,spinOnlyRingsOrbitAurora:true};</script>
 
 
@@ -8496,7 +8496,7 @@ function paintDust(width,height,theme,signal,status,elapsed,quality,reduce){
  core.addColorStop(.48,theme.col2+"1b");core.addColorStop(1,theme.col+"00");
  ctx.fillStyle=core;ctx.fillRect(0,0,width,height);
  ctx.globalCompositeOperation="lighter";
- var colors=[theme.col,theme.col2,"#fff7ed"], opacity=[.32,.46,.65];
+ var colors=[theme.col,theme.col2,"#fff7ed"], opacity=[.44,.60,.76];
  for(var layer=0;layer<3;layer++){
   ctx.beginPath();
   for(var p=layer;p<count;p+=3){
@@ -8508,7 +8508,7 @@ function paintDust(width,height,theme,signal,status,elapsed,quality,reduce){
    var scatter=(1-entrance)*.26;
    var px=cx+size*(dx*(.87+.23*front)+grains[i+6]*scatter);
    var py=cy+size*(dy*(.87+.23*front)+grains[i+7]*scatter);
-   var dot=(.68+grains[i+5]*.98)*(.80+front*.42);
+   var dot=(1.05+grains[i+5]*1.20)*(.80+front*.42);
    ctx.rect(px,py,dot,dot);
   }
   ctx.globalAlpha=opacity[layer]*entrance;ctx.fillStyle=colors[layer];ctx.fill();
