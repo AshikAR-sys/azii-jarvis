@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha119" />
+<meta name="azii-version" content="zoha120" />
 <script>/* zoha109 talk default: Voice ON, always-awake ON, owner-only OFF (yaar pesunaalum reply), enrollment never auto. User apram OFF panna adhu respect aagum. */try{if(!localStorage.getItem("zoha104_talk_default")){if(localStorage.getItem("zoha_owner_voice_on")===null)localStorage.setItem("zoha_owner_voice_on","0");if(localStorage.getItem("jarvis_voice_reply")===null)localStorage.setItem("jarvis_voice_reply","on");if(localStorage.getItem("zoha_wake_pref")===null)localStorage.setItem("zoha_wake_pref","on");localStorage.setItem("zoha104_talk_default","1");}}catch(e){}</script>
 <script>(function(){
  var beatAt=-Infinity;
@@ -23,7 +23,7 @@
 
 <script>/* zoha109 cache kill: old SW/PWA/local layout must not resurrect old format */
 (function(){try{
-var V="zoha119";
+var V="zoha120";
 ["zoha_compact","zoha_holo_desk","__z59","jarvis_theme"].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
 if(location.protocol.indexOf("http")===0){
  var q=new URLSearchParams(location.search);
@@ -8402,7 +8402,7 @@ body.zoha-chat-open .lower{bottom:168px!important;z-index:470!important}
 body[data-z55-state="listening"] #z75Wave,body[data-z55-state="speaking"] #z75Wave{opacity:1!important;visibility:visible!important;display:block!important}
 #z86Version{position:fixed;right:10px;bottom:8px;z-index:9999;font:600 11px/1 Manrope,system-ui;color:rgba(255,255,255,.72);text-shadow:0 1px 8px #000;pointer-events:none;letter-spacing:.08em}
 </style>
-<div id="z86Version" aria-label="Version zoha119">zoha119</div>
+<div id="z86Version" aria-label="Version zoha120">zoha120</div>
 <script>window.__zoha109Test={version:"zoha109",cacheKill:true,swUnregister:true,pwaStart:"zoha109",visibleVersion:true,exactFullViewport:true,spinOnlyRingsOrbitAurora:true};</script>
 
 
@@ -8497,11 +8497,17 @@ function prepareDFrame(art, compact) {
   const output = buffer.createImageData(w, h);
   const [moonX, moonY, moonR] = art.center.map(n => n * w / 490);
   const geometry = new Float32Array(w * h * 8);
+  const edgeAlpha = new Uint8ClampedArray(w * h);
   let seed = 21807;
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
       const dx = x - moonX, dy = y - moonY, distance = Math.hypot(dx, dy);
-      const k = (y * w + x) * 8;
+      const pixel = y * w + x;
+      const k = pixel * 8;
+      const edge = Math.min(x / (w * .17), (w - 1 - x) / (w * .17), y / (h * .22), (h - 1 - y) / (h * .22), 1);
+      const ellipse = Math.hypot((x / w - .5) * 1.68, (y / h - .5) * 1.76);
+      const corner = Math.max(0, Math.min(1, (1.13 - ellipse) / .28));
+      edgeAlpha[pixel] = 255 * edge * edge * (3 - 2 * edge) * corner;
       const ring = Math.atan2(dy, dx) * 4 + distance * .17;
       seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
       const phase = seed * (Math.PI * 2 / 4294967296);
@@ -8515,7 +8521,7 @@ function prepareDFrame(art, compact) {
       geometry[k + 7] = dx / Math.max(1, distance);
     }
   }
-  return {w, h, surface, buffer, reference, output, geometry, moonX, moonY};
+  return {w, h, surface, buffer, reference, output, geometry, edgeAlpha, moonX, moonY};
 }
 
 function paintDust(width, height, theme, signal, status, elapsed, quality, reduce) {
@@ -8534,7 +8540,7 @@ function paintDust(width, height, theme, signal, status, elapsed, quality, reduc
   const compact = quality === "eco" || width < 640;
   const cacheKey = theme.kind + (compact ? "-compact" : "-full");
   if (!dSurfaces.has(cacheKey)) dSurfaces.set(cacheKey, prepareDFrame(art, compact));
-  const {w,h,surface,buffer,reference,output,geometry,moonX,moonY} = dSurfaces.get(cacheKey);
+  const {w,h,surface,buffer,reference,output,geometry,edgeAlpha,moonX,moonY} = dSurfaces.get(cacheKey);
   const t = reduce ? 0 : dTime;
   const cos = Math.cos(t * .14), sin = Math.sin(t * .14);
   const ringSin = Math.sin(t * 3.8), ringCos = Math.cos(t * 3.8);
@@ -8563,15 +8569,22 @@ function paintDust(width, height, theme, signal, status, elapsed, quality, reduc
       for (let channel = 0; channel < 3; channel++) {
         const top = reference[q+channel]*(1-a) + reference[q+4+channel]*a;
         const bottom = reference[below+channel]*(1-a) + reference[below+4+channel]*a;
-        data[dest+channel] = (top*(1-b) + bottom*b)*luminance;
+        const value = (top*(1-b) + bottom*b)*luminance;
+        data[dest+channel] = value + value * .39 * (1 - Math.min(255, value) / 255);
       }
-      data[dest+3] = Math.min(255, 255*Math.min(x/9,(w-1-x)/9,y/7,(h-1-y)/7));
+      data[dest+3] = edgeAlpha[i];
     }
   }
   buffer.putImageData(output,0,0);
-  const scale = Math.min(width/w, 1180/w, height*.77/h);
+  const scale = Math.min(width*1.02/w, height*.82/h);
   const x = (width-w*scale)/2+moonX*scale, y = height*.43;
   ctx.save();
+  const atmosphere = ctx.createRadialGradient(x,y,0,x,y,Math.max(width*.58,height*.53));
+  atmosphere.addColorStop(0,"rgba("+art.tint+",.085)");
+  atmosphere.addColorStop(.46,"rgba("+art.tint+",.027)");
+  atmosphere.addColorStop(1,"rgba("+art.tint+",0)");
+  ctx.fillStyle = atmosphere;
+  ctx.fillRect(0,0,width,height);
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
   ctx.drawImage(surface,x-moonX*scale,y-moonY*scale,w*scale,h*scale);
@@ -8580,7 +8593,7 @@ function paintDust(width, height, theme, signal, status, elapsed, quality, reduc
   ctx.font = "italic " + Math.round(w*scale*.092) + "px Georgia, serif";
   ctx.shadowColor = "rgba(" + art.tint + "," + (.42+energy*.55) + ")";
   ctx.shadowBlur = 4+energy*26;
-  ctx.fillStyle = "rgba(" + art.tint + "," + (.77+energy*.23) + ")";
+  ctx.fillStyle = "rgba(" + art.tint + "," + (.91+energy*.09) + ")";
   ctx.fillText("Z",x,y+2);
   ctx.restore();
 }
