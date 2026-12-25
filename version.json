@@ -1,9 +1,9 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "7.1",
+  "laptop_version": "7.2",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha66",
-  "notes": "Azii Zoha zoha66: orb rectangular blue edge remove radial mask, rotate visible, chat reply above input no clip, pointer controls show."
+  "website_version": "zoha67",
+  "notes": "Azii Zoha zoha67 + Laptop v7.2: InfiniBot-style agent team Planner Worker Reviewer, task board/map, free quota capped."
 }

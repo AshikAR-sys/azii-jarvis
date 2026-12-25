@@ -7,13 +7,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha66" />
+<meta name="azii-version" content="zoha67" />
 <meta name="theme-color" content="#150826" />
 
 
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha66"){q.set("v","zoha66");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha67"){q.set("v","zoha67");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -26,12 +26,12 @@ var st=localStorage.getItem("jarvis_style");
 if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.setAttribute("data-style",st);
 }catch(e){}})();
 </script>
-<link rel="icon" type="image/png" href="/api/icon?v=zoha66" />
+<link rel="icon" type="image/png" href="/api/icon?v=zoha67" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Azii Zoha" />
-<link rel="apple-touch-icon" href="/api/icon?v=zoha66" />
+<link rel="apple-touch-icon" href="/api/icon?v=zoha67" />
 <title>Azii Zoha</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -8182,6 +8182,92 @@ body.zoha-chat-open #z55ChatSlot,body.zoha-chat-open #z63StyleBtn{opacity:1!impo
  ["pointermove","pointerdown","touchstart","mousemove","keydown","wheel"].forEach(function(ev){
    document.addEventListener(ev,show,{passive:true});});
  show();
+})();
+</script>
+<style>/* zoha67 agent team board/map, simple, no lag */
+#z67TeamBtn{position:fixed;right:18px;bottom:124px;z-index:120;height:40px;min-width:96px;border-radius:999px;padding:0 18px;font-size:12px;font-weight:700;letter-spacing:.22em;color:#eaf6ff;background:rgba(2,10,22,.55);border:1px solid rgba(190,225,255,.55);cursor:pointer;touch-action:manipulation}
+body.zoha-idle-hide #z67TeamBtn{opacity:0!important;pointer-events:none!important}
+#z67Team{position:fixed;right:18px;bottom:174px;z-index:310;width:min(430px,calc(100vw - 36px));max-height:72dvh;overflow:auto;display:none;padding:16px;border-radius:20px;background:rgba(4,10,22,.88);border:1px solid rgba(190,225,255,.35);color:#eaf4ff;backdrop-filter:blur(14px)}
+#z67Team.open{display:block}
+#z67Team h3{margin:0 0 4px;font-size:12px;letter-spacing:.3em}
+#z67Team .sub{font-size:12px;opacity:.75;margin-bottom:10px}
+#z67Map{display:flex;align-items:center;gap:4px;margin:10px 0;font-size:11px;text-align:center}
+#z67Map .node{flex:1;padding:7px 2px;border-radius:12px;border:1px solid rgba(255,255,255,.25);opacity:.55}
+#z67Map .node.on{opacity:1;border-color:#f5c56b;box-shadow:0 0 14px rgba(245,197,107,.45)}
+#z67Map .arr{opacity:.5}
+#z67Team textarea{width:100%;box-sizing:border-box;min-height:56px;border-radius:12px;padding:10px;background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.25)}
+#z67Run{margin-top:8px;width:100%;padding:10px;border-radius:999px;border:1px solid rgba(245,197,107,.7);background:rgba(245,197,107,.15);color:#fff;font-weight:700;cursor:pointer}
+#z67Run:disabled{opacity:.45}
+.z67task{margin-top:10px;padding:10px;border-radius:14px;background:rgba(255,255,255,.06);font-size:13px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.z67task b{color:#f5c56b}
+</style>
+<button id="z67TeamBtn" type="button">TEAM</button>
+<div id="z67Team" role="dialog" aria-label="Zoha agent team">
+<h3>AGENT TEAM</h3><div class="sub">Planner → Worker → Reviewer · free NVIDIA/OpenRouter :free mattum · oru task max 3 AI call, day max 12</div>
+<div id="z67Map"><div class="node" data-n="coord">Coordinator</div><div class="arr">→</div><div class="node" data-n="plan">Planner</div><div class="arr">→</div><div class="node" data-n="work">Worker</div><div class="arr">→</div><div class="node" data-n="review">Reviewer</div></div>
+<textarea id="z67Input" placeholder="Team task sollu Ashik… example: Python loop easy-a explain pannu"></textarea>
+<button id="z67Run" type="button">Team run pannu</button>
+<div id="z67Board"></div>
+</div>
+<script>/* zoha67 InfiniBot-style agent team: sequential, quota capped, no lag */
+(function(){
+var $=function(id){return document.getElementById(id)};
+var DAY_CAP=12, TASK_CAP=3;
+function today(){return new Date().toISOString().slice(0,10)}
+function usage(){try{var u=JSON.parse(localStorage.getItem('zoha_team_usage')||'{}');if(u.day!==today())u={day:today(),calls:0};return u}catch(e){return{day:today(),calls:0}}}
+function bump(){var u=usage();u.calls++;try{localStorage.setItem('zoha_team_usage',JSON.stringify(u))}catch(e){}return u}
+function board(){try{return JSON.parse(localStorage.getItem('zoha_team_board')||'[]')}catch(e){return[]}}
+function saveBoard(b){try{localStorage.setItem('zoha_team_board',JSON.stringify(b.slice(0,20)))}catch(e){}}
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function render(){var b=board();$('z67Board').innerHTML=b.map(function(t){
+ return '<div class="z67task"><b>'+esc(t.status)+'</b> · '+esc(t.task)+
+ (t.plan?'\nPlanner: '+esc(t.plan):'')+(t.work?'\nWorker: '+esc(t.work):'')+
+ (t.review?'\nReviewer: '+esc(t.review):'')+'</div>'}).join('')||'<div class="z67task">Task board empty Ashik.</div>'}
+function node(n){document.querySelectorAll('#z67Map .node').forEach(function(el){el.classList.toggle('on',el.getAttribute('data-n')===n)})}
+function key(p){try{return (localStorage.getItem(p==='nvidia'?'jarvis_nvidia_key':'jarvis_openrouter_key')||'').trim()}catch(e){return''}}
+function clean(s){return String(s||'').replace(/<think>[\s\S]*?<\/think>/gi,'').trim()}
+function callAI(system,user){
+ if(usage().calls>=DAY_CAP)return Promise.reject(new Error('Team day quota mudinjiduchu Ashik (12 call). Naalaiku marupadiyum, paid fallback illa.'));
+ var nv=key('nvidia'),or=key('openrouter');
+ if(!nv&&!or)return Promise.reject(new Error('Settings-la free NVIDIA/OpenRouter key podu Ashik. Key chat-la anuppaadha.'));
+ bump();
+ var msgs=[{role:'system',content:system},{role:'user',content:user}];
+ function attempt(useNv){
+  var url=useNv?'/api/chat':'https://openrouter.ai/api/v1/chat/completions';
+  var body=useNv?{provider:'nvidia',key:nv,model:'nvidia/nemotron-3.5-lightning-30b-a3b',messages:msgs,max_tokens:500,temperature:.2,chat_template_kwargs:{enable_thinking:false}}
+   :{model:'google/gemma-4-31b-it:free',messages:msgs,max_tokens:500,temperature:.2,reasoning:{exclude:true}};
+  var headers={'Content-Type':'application/json'};if(!useNv)headers.Authorization='Bearer '+or;
+  return fetch(url,{method:'POST',headers:headers,body:JSON.stringify(body)}).then(function(r){
+   if(!r.ok)throw new Error('status '+r.status);return r.json()}).then(function(d){
+   var c=clean(d&&d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content);
+   if(!c)throw new Error('empty');return c});
+ }
+ return attempt(!!nv).catch(function(e){if(nv&&or)return attempt(false);throw e});
+}
+var running=false;
+function run(task){
+ task=String(task||'').trim();if(!task||running)return;running=true;$('z67Run').disabled=true;
+ var b=board();var t={task:task,status:'Coordinator: plan kekuren',at:Date.now()};b.unshift(t);saveBoard(b);render();node('coord');
+ var sys='Nee Azii Zoha team agent. Reply Tanglish mattum, short-a, final answer mattum, thinking kaatadha.';
+ node('plan');
+ callAI(sys+' Nee Planner. Task-a 3 chinna step-a plan pannu, ovvoru step oru line.','Task: '+task)
+ .then(function(plan){t.plan=plan;t.status='Worker: velai seiyuren';saveBoard(b);render();node('work');
+  return callAI(sys+' Nee Worker. Plan padi task-a mudichu final result kodu.','Task: '+task+'\nPlan:\n'+plan)})
+ .then(function(work){t.work=work;t.status='Reviewer: check panren';saveBoard(b);render();node('review');
+  return callAI(sys+' Nee Reviewer. Worker result correct-a check pannu. First line PASS illa FIX, apram correct final answer kodu. Thappu irundha sari panni kodu.','Task: '+task+'\nWorker result:\n'+work)})
+ .then(function(rev){t.review=rev;t.status='Done ✓ reviewer check mudinjiduchu';saveBoard(b);render();node('coord')})
+ .catch(function(e){t.status='Fail: '+(e&&e.message?e.message:e);saveBoard(b);render();node('coord')})
+ .then(function(){running=false;$('z67Run').disabled=false});
+}
+$('z67TeamBtn').addEventListener('click',function(){$('z67Team').classList.toggle('open');render()});
+$('z67Run').addEventListener('click',function(){var v=$('z67Input').value;$('z67Input').value='';run(v)});
+document.addEventListener('submit',function(e){
+ var inp=$('textInput');if(!inp||e.target.id!=='composer')return;
+ var m=String(inp.value||'').match(/^\s*(?:team|agent team)\s*[:\-]\s*(.+)$/i);
+ if(m){e.preventDefault();e.stopPropagation();inp.value='';$('z67Team').classList.add('open');run(m[1])}
+},true);
+window.__zohaTeamTest={usage:usage,board:board,dayCap:DAY_CAP,taskCap:TASK_CAP,run:run};
+render();
 })();
 </script>
 </body>
