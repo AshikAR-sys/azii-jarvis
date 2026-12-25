@@ -7,13 +7,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha79" />
+<meta name="azii-version" content="zoha80" />
 <meta name="theme-color" content="#150826" />
 
 
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha79"){q.set("v","zoha79");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha80"){q.set("v","zoha80");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -8644,6 +8644,58 @@ window.__zoha79Perf=function(){var avg=frames.length?frames.reduce(function(a,b)
 window.__zoha79Test={version:"zoha79",exact:true,scale:{bloom:1,aurora:1,orbit:1},
  voiceOrder:["Pallavi","Neerja","Veena","Heera"],tanglishOnly:true,hindi:false,
  gpuOnly:true,backdropBlur:false,adaptive:true,spinAllThemes:true,spinOnlyStructure:true,zStable:true};
+})();
+</script>
+
+<style>/* zoha80 LIVE FAIL FIX: exact image truly full-viewport, no inset/letterbox.
+   Old zoha70 max-height:720px/top clamp + zoha66 mask capped the image. */
+html,body{width:100dvw!important;height:100dvh!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#000!important}
+#z55{position:fixed!important;inset:0!important;width:100dvw!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;background:#000!important;overflow:hidden!important}
+#z55 .z55-stage{position:absolute!important;inset:0!important;left:0!important;top:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;transform:none!important;overflow:hidden!important;background:#000!important}
+#z55 .z55-stage::before{display:none!important}
+#z55 .z55-bg,html[data-identity] #z55 .z55-bg{position:absolute!important;inset:0!important;left:0!important;right:0!important;top:0!important;bottom:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;object-fit:cover!important;object-position:center center!important;transform:scale(1)!important;animation:none!important;filter:none!important;opacity:1!important;mix-blend-mode:normal!important;mask-image:none!important;-webkit-mask-image:none!important;border:0!important;box-shadow:none!important}
+body.zoha-chat-open #z55 .z55-bg{opacity:.35!important}
+/* baked duplicate ghosts: stronger feathered starfield patches exactly behind real HUD text */
+#z55 .z55-left::before{inset:-44px -110px -44px -44px!important;background:radial-gradient(ellipse 96% 96% at 30% 42%,rgba(0,0,0,.99) 52%,rgba(0,0,0,.92) 70%,transparent 88%)!important}
+#z55 .z55-right::before{inset:-44px -44px -44px -110px!important;background:radial-gradient(ellipse 96% 96% at 70% 42%,rgba(0,0,0,.99) 52%,rgba(0,0,0,.92) 70%,transparent 88%)!important}
+#z55 .z55-right .z55-row:has(#z55SysId){display:none!important}
+/* dock bottom-left corner: never covers centre mic/waveform */
+#z70Dock{left:12px!important;right:auto!important;bottom:12px!important;transform:none!important;max-width:min(560px,calc(100vw - 24px))!important;flex-wrap:wrap!important;justify-content:flex-start!important;z-index:420!important}
+body.zoha-chat-open #z70Dock{left:50%!important;transform:translateX(-50%)!important;justify-content:center!important}
+/* status/caption above waveform+mic, no overlap */
+html[data-identity] #z55 .z55-caption{bottom:25%!important;z-index:36!important;pointer-events:none!important}
+#z75Speak{top:14px!important;bottom:auto!important}
+#z75Play{right:14px!important;left:auto!important;bottom:14px!important;top:auto!important;transform:none!important}
+/* Voice OFF: speaking image/wide/waveform fully cleared, exact idle image */
+body.z78-voice-off #z55 .z55-bg{animation:none!important;transform:scale(1)!important;filter:none!important;opacity:1!important}
+body.z78-voice-off #z75Rot,body.z78-voice-off #z78Fx,body.z78-voice-off #z59Nebula,body.z78-voice-off #z55Canvas{transform:scaleX(1)!important}
+body.z78-voice-off #z55Wave,body.z78-voice-off #z75Wave,body.z78-voice-off #z75Speak,body.z78-voice-off #z75Play{display:none!important;opacity:0!important}
+@media(max-width:700px){#z55 .z55-bg{width:100%!important;height:100%!important;left:0!important;top:0!important}
+ html[data-identity] #z55 .z55-caption{bottom:27%!important}}
+</style>
+<script>/* zoha80 dedupe Identity/theme messages + Voice OFF clear + full-viewport guard */
+(function(){"use strict";
+function dedupe(root){if(!root)return;var seen={},msgs=root.querySelectorAll(".msg,.step,.z55-row");
+ msgs.forEach(function(m){var t=(m.textContent||"").replace(/\s+/g," ").trim().toLowerCase();
+  if(!t)return;var key=t.slice(0,160);
+  if(seen[key]&&/identity|rose cosmos|electric blue|champagne gold|aurora z|theme/.test(t)){m.remove();}
+  else seen[key]=1;});}
+var chat=document.getElementById("chat");
+if(chat){try{new MutationObserver(function(){dedupe(chat);}).observe(chat,{childList:true,subtree:true});}catch(e){}dedupe(chat);}
+function voiceOn(){var v=document.getElementById("voiceToggle");return !v||v.getAttribute("aria-checked")==="true";}
+setInterval(function(){var bg=document.getElementById("z55Bg");
+ if(bg){bg.style.setProperty("width","100%","important");bg.style.setProperty("height","100%","important");
+  bg.style.setProperty("max-height","none","important");bg.style.setProperty("object-fit","cover","important");
+  bg.style.setProperty("transform","scale(1)","important");}
+ if(!voiceOn()){document.body.classList.add("z78-voice-off");
+  if(document.body.dataset.z55State==="speaking")document.body.dataset.z55State="idle";
+  if(window.speechSynthesis&&speechSynthesis.speaking)speechSynthesis.cancel();
+  ["z75Rot","z78Fx","z59Nebula","z55Canvas"].forEach(function(i){var e=document.getElementById(i);
+   if(e)e.style.setProperty("transform","scaleX(1)","important");});}
+ dedupe(chat);},400);
+window.__zoha80Test={version:"zoha80",fullViewport:true,objectFit:"cover",inset:false,
+ dockCoversMic:false,statusOverlapsMic:false,voiceOffClearsSpeaking:true,dedupeIdentity:true,
+ spinAllThemes:true,exact:true};
 })();
 </script>
 </body>

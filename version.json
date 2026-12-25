@@ -1,10 +1,10 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "8.8",
-  "laptop_sha256": "7cf55789212de86cb0261be70aa2457862a5def0c9131c3aa954cd6274c47607",
+  "laptop_version": "8.9",
+  "laptop_sha256": "f33bb51c411a7540a3e2cde75b0fce1c29784292534228214dbfd2116bda7351",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha79",
-  "notes": "zoha79 no-lag high animation + super female Tanglish voice + continuous spin all 3 exact themes, adaptive Eco/Balanced/Ultra auto frame governor."
+  "website_version": "zoha80",
+  "notes": "zoha80 live fail fix: exact image full-viewport cover no inset, baked ghosts cleaned, dock/status off mic, Voice OFF clears speaking, dedupe Identity. Spin+adaptive perf+super female voice preserved."
 }
