@@ -1,10 +1,10 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "11.7",
-  "laptop_sha256": "298396b081146b0c48b126ff519c07fcd8b16839fe0b0dbbb03d705d1558a718",
+  "laptop_version": "11.8",
+  "laptop_sha256": "229db714d61c64ad12270738bcd4ff2accc85cfe08d345ca9443ab7db96dee04",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha115",
-  "notes": "Three live dust moons: orbiting galaxies, pink rose petals, and a blue technology Moon."
+  "website_version": "zoha116",
+  "notes": "Approved Galaxy D art with a spinning central Moon and fixed Z."
 }
