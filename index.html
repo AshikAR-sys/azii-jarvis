@@ -7,13 +7,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha73" />
+<meta name="azii-version" content="zoha74" />
 <meta name="theme-color" content="#150826" />
 
 
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha73"){q.set("v","zoha73");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha74"){q.set("v","zoha74");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -1845,7 +1845,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
   <h3>En Voice Mattum (Owner Voice)</h3>
   <p class="hint">Ashik, idha ON panna wake/command un voice-ku mattum dhaan respond pannum, vera voice-na ignore pannidum. <b>Toggle-a first tap pannalum enroll dhaan start aagum</b> — voiceprint illaama ON panna mudiyaadhu. Voiceprint indha browser-la mattum dhaan save aagum, upload aagadhu. 100% guarantee kedayaadhu (extreme noise / similar voice / recording sila time fool pannalam) — idhu convenience lock dhaan, bank security illa.</p>
   <ol class="owner-steps" aria-label="En voice mattum enable panna steps">
-    <li id="ownerStep1"><span class="n">1</span><span><b>Enroll start pannu</b> — keezha iruka “En voice enroll pannu” illa toggle tap pannu. Mic permission ketta <b>Allow</b> tap pannu.</span></li>
+    <li id="ownerStep1"><span class="n">1</span><span><b>Enroll start pannu</b> — keezha iruka “En voice enroll pannu” button explicit-a tap pannu. Mic permission ketta <b>Allow</b> tap pannu.</span></li>
     <li id="ownerStep2"><span class="n">2</span><span><b>5 thadava “Hi Zoha” sollu</b> — screen-la varra ovvoru sample prompt-ayum follow pannu.</span></li>
     <li id="ownerStep3"><span class="n">3</span><span><b>Auto ON aayidum</b> — enroll mudinjadhum “En voice mattum” thanaave ON aagum. Apram toggle vechu eppo venumnaalum OFF/ON pannalam.</span></li>
   </ol>
@@ -2763,7 +2763,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
     var resumeWake = wakeEnabled && (wakePhase==="busy" || convoActive);
     var after = function(){ if(!wakeEnabled) return; if(awakeSleeping){ wakePhase="wake"; setState("idle","Thoonguren Ashik","Ezha 'Hi Zoha' sollu illa double clap pannu"); startWakeRecognition("wake"); } else if(convoActive) convoListen(); else { wakePhase="wake"; logStep("info","Wake mode: marupadiyum Hi Zoha kekuren"); startWakeRecognition("wake"); } };
     if(!opts || opts.speak !== false){
-      speak(text, (opts && opts.onSpoken) ? opts.onSpoken : after, false); /* zoha64 voice toggle off irundhaalum reply spoken */
+      if(voiceOn)speak(text, (opts && opts.onSpoken) ? opts.onSpoken : after, false); else if(opts&&opts.onSpoken)opts.onSpoken(); else if(resumeWake)after(); /* zoha74 voice OFF = no TTS */
     }else if(opts && opts.onSpoken){ opts.onSpoken();
     }else if(resumeWake){ after(); }
     if(!busy && !listening && !("speechSynthesis" in window && window.speechSynthesis.speaking)) idleStatus();
@@ -6011,18 +6011,19 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
       aiHistory.push({role:"assistant",content:content});aiHistory=aiHistory.slice(-32);memSaveConvo(question,content);done=true;reply(content);
     }catch(e){
       var idx=aiHistory.indexOf(added);if(idx>=0)aiHistory.splice(idx,1);
-      reply(controller.signal.aborted?"Request stopped or timed out Ashik. Marupadiyum try pannu.":String(e.message||"Free AI unavailable."),{speak:false});
+      reply(controller.signal.aborted?"Request stopped or timed out Ashik. Marupadiyum try pannu.":String(e.message||"Free AI unavailable."),{speak:false,action:{label:"Marupadiyum try pannu",fn:function(){handleUserText(question)}}});
     }finally{
-      clearTimeout(timeout);if(typingEl.parentNode)typingEl.parentNode.removeChild(typingEl);if(activeCloud===controller)activeCloud=null;busy=false;sendBtn.disabled=false;if(onDone)onDone(done);
+      clearTimeout(timeout);if(typingEl.parentNode)typingEl.parentNode.removeChild(typingEl);if(activeCloud===controller)activeCloud=null;busy=false;sendBtn.disabled=false;if(onDone)onDone(done);if(pendingQueue.length){var _q=pendingQueue.shift();setTimeout(function(){if(!busy)handleUserText(_q);else pendingQueue.unshift(_q)},350);} 
     }
   }
 
   /* ---------- send flow ---------- */
+  var pendingQueue=[];
   function handleUserText(raw){
     var text = String(raw || "").trim();
     if(!text) return;
+    if(busy){ pendingQueue.push(text); addMsg("user",text+"  (pending — queue-la iruku, drop panna maaten)"); logStep("info","Busy — message queue panniten, pending"); return; }
     if(/(?:nvapi-|sk-or-)[A-Za-z0-9_-]{8,}/i.test(text)){reply("API key chat-la anuppaadha Ashik. Settings-la mattum paste pannu.",{speak:false});return;}
-    if(busy){return;}
     if(wakeEnabled){ stopWakeRecognition(); wakePhase="busy"; }
     stopSpeaking();
     addMsg("user", text);
@@ -6072,7 +6073,6 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
   });
   composer.addEventListener("submit", function(e){
     e.preventDefault();
-    if(busy)return;
     var text = textInput.value;
     textInput.value = "";
     autoGrow();
@@ -6090,7 +6090,10 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
     voiceOn = on;
     voiceToggle.setAttribute("aria-checked", on ? "true" : "false");
     try{ localStorage.setItem(LS.voice, on ? "on" : "off"); }catch(e){}
-    if(!on) stopSpeaking();
+    if(!on){ ttsSeq++; stopSpeaking(); convoActive=false;
+      if(listening&&recognition){try{recognition.stop()}catch(e){}}
+      if(wakeEnabled){stopWakeRecognition();wakeEnabled=false;setWakeUI();}
+      logStep("info","Voice OFF — TTS niruthiten, mic release, text chat work aagum"); }
   }
   voiceToggle.addEventListener("click", function(){
     setVoice(!voiceOn);
@@ -6230,7 +6233,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
     ownerMsg(has
       ? (on?"✅ En voice mattum ON Ashik — un voice-ku mattum dhaan respond pannum. OFF panna toggle tap pannu."
            :"Voiceprint save aayiruku Ashik, aana En voice mattum OFF. ON panna toggle tap pannu — marupadiyum enroll panna thevai illa.")
-      : "Step 1: “En voice enroll pannu” illa toggle tap pannu Ashik. Mic permission ketta Allow pannu, apram 5 thadava 'Hi Zoha' sollu. Mudinjadhum auto ON aayidum.",
+      : "Step 1: “En voice enroll pannu” button explicit-a tap pannu Ashik. Mic permission ketta Allow pannu, apram 5 thadava 'Hi Zoha' sollu. Mudinjadhum auto ON aayidum.",
       on?"ok":"");
   }
   function bandFeature(freq, sampleRate){
@@ -6465,9 +6468,8 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
     if(tg) tg.addEventListener("click",function(){
       if(ownerEnrolling){ ownerMsg("Enroll nadakudhu Ashik — mudiyura varaikum wait pannu, apram auto ON aayidum.","",true); return; }
       if(!ownerPrint()){
-        ownerMsg("Innum voiceprint illa Ashik — adhaan toggle ON aagala. Ippo Step 1 enroll start panren: mic permission ketta Allow tap pannu.","",true);
-        logStep("info","Owner voice toggle: voiceprint illa, enroll start panren");
-        enrollOwnerVoice();
+        ownerMsg("Innum voiceprint illa Ashik — toggle tap panna enroll start aagadhu. Step 1 'En voice enroll pannu' button explicit-a tap pannu.","",true);
+        logStep("info","Owner voice toggle: explicit enroll button venum");
         return;
       }
       var on=ownerOn(), next=on?"0":"1", saved=false;
@@ -8200,6 +8202,38 @@ body:not(.zoha-chat-open) .sheet.open{z-index:400!important;max-height:calc(100d
  document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeCustom();document.body.classList.remove("zoha-chat-open","zoha-tools")}});
  new MutationObserver(()=>{if($("historySheet").hidden){document.body.classList.remove("zoha-chat-open","zoha-tools")}}).observe($("historySheet"),{attributes:true,attributeFilter:["hidden"]});
  document.addEventListener("click",e=>{if(!e.target.closest("#z70Dock,#z63Picker,#z67Team"))closeCustom()});
+})();
+</script>
+
+<style>/* zoha74 exact speaking-wide themes alive: exact image, only particles/rings animate, Z stable */
+#z63Z{display:none!important} /* exact image Z dhaan, duplicate Z illa */
+#z55 .z55-bg{animation:none!important;transform:none!important;object-fit:cover!important;width:100%!important;height:100%!important;filter:none!important}
+.z74-mask{position:absolute;z-index:6;pointer-events:none}
+.z74-ml{left:0;top:0;width:24%;height:44%;background:linear-gradient(90deg,#000 62%,transparent),linear-gradient(180deg,#000 55%,transparent)}
+.z74-mr{right:0;top:0;width:23%;height:34%;background:linear-gradient(270deg,#000 62%,transparent),linear-gradient(180deg,#000 55%,transparent)}
+.z74-mb{left:26%;bottom:0;width:48%;height:19%;background:linear-gradient(0deg,#000 58%,transparent)}
+#z55 .z55-left,#z55 .z55-right{z-index:30!important}
+#z55Wave,.z55-controls,.z55-caption{z-index:31!important;position:absolute}
+#z55Canvas,#z59Nebula,#z66Sat{will-change:transform}
+body[data-z55-state="speaking"] #z55Canvas{transform:scaleX(1.42) scaleY(1.07)!important}
+body[data-z55-state="speaking"] #z59Nebula{transform:scaleX(1.35)!important;transition:transform .4s ease}
+body[data-z55-state="listening"] #z59Nebula{transform:scaleX(1.18)!important;transition:transform .4s ease}
+#z59Nebula{transition:transform .5s ease;transform-origin:50% 45%}
+@media(max-width:700px){.z74-ml{width:42%}.z74-mr{display:none}.z74-mb{left:8%;width:84%}}
+@media(prefers-reduced-motion:reduce){#z55Canvas,#z59Nebula,#z66Sat{transition:none!important}}
+</style>
+<script>/* zoha74 exact wide theme images + P0 test hooks */
+(function(){"use strict";
+var SRC={aurora:"/api/theme?name=wide-aurora",bloom:"/api/theme?name=wide-rose",orbit:"/api/theme?name=wide-solar"};
+var stage=document.querySelector("#z55 .z55-stage"),bg=document.getElementById("z55Bg");
+if(stage&&bg){
+ ["z74-mask z74-ml","z74-mask z74-mr","z74-mask z74-mb"].forEach(function(c){var d=document.createElement("div");d.className=c;d.setAttribute("aria-hidden","true");stage.appendChild(d);});
+ function set(){var id=document.documentElement.getAttribute("data-identity")||"orbit";if(!SRC[id])id="orbit";
+  if(bg.getAttribute("src")!==SRC[id])bg.src=SRC[id];}
+ set();try{new MutationObserver(set).observe(document.documentElement,{attributes:true,attributeFilter:["data-identity"]});}catch(e){}
+ setTimeout(function(){Object.keys(SRC).forEach(function(k){var i=new Image();i.src=SRC[k];});},2500);
+}
+window.__zoha74Test={themes:SRC,version:"zoha74"};
 })();
 </script>
 </body>
