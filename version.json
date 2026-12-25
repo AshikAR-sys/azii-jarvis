@@ -1,10 +1,10 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "12.7",
-  "laptop_sha256": "597a2caca07d55cbdd7462498f586e7bf960f59ba9293a9ece9fa560041c6be0",
+  "laptop_version": "12.8",
+  "laptop_sha256": "1065ef503ef845c8e8cba51b443e39005982e024c4b893a565de38b51371dd44",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha127",
-  "notes": "Clearly visible orbiting dust trails and moving Galaxy D spirals in both rendering modes."
+  "website_version": "zoha128",
+  "notes": "Continuous rotating, independently lit lunar terrain and layered voice-reactive orbital dust."
 }
