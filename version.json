@@ -5,6 +5,6 @@
   "laptop_sha256": "e05c570e58f7fc1ec484c3b1dd5f7540cc71f48f62e08e14d7d3eda45c7a8e1b",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha68",
-  "notes": "Zoha 8.0: bounded free AI requests, cancellation, agent budget, offline queue and updater integrity. APK unchanged."
+  "website_version": "zoha69",
+  "notes": "Zoha 8.0: bounded free AI requests, cancellation, agent budget, offline queue and updater integrity. APK unchanged. Windows web app installation and verified native ZIP download."
 }
