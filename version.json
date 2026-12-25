@@ -1,10 +1,10 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "8.0",
-  "laptop_sha256": "e05c570e58f7fc1ec484c3b1dd5f7540cc71f48f62e08e14d7d3eda45c7a8e1b",
+  "laptop_version": "8.1",
+  "laptop_sha256": "a8f02afc89c28b0ad8f03b4c2fd4f11ff997c9c20bca074bc9814bd473d48ba1",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha70",
-  "notes": "Zoha 8.0: bounded free AI requests, cancellation, agent budget, offline queue and updater integrity. APK unchanged. Windows web app installation and verified native ZIP download. Responsive layout: single toolbar, original artwork, readable HUD, fewer animation layers."
+  "website_version": "zoha71",
+  "notes": "Windows 8.1 restores hidden Chat and Settings controls. Web 71 fixes unsolicited voice enrollment, mute behavior, drafts, offline queue startup, and free provider handling; original themes unchanged. Native Windows hardware/AI live verification pending."
 }
