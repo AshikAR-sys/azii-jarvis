@@ -5,6 +5,6 @@
   "laptop_sha256": "409a5cb6f728bb5fa5e36734b533f5da8fb74a59d50ffad41674f6a5db6a7ecd",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha72",
-  "notes": "Web 72 remembers keys on the same browser, keeps voice language stable, handles final wake transcripts and owner-match retries. Windows 8.2 migrates old config into the current Windows profile and retains credentials across subsequent folders. Voice matching is approximate; real Windows microphone test pending."
+  "website_version": "zoha73",
+  "notes": "Web 72 remembers keys on the same browser, keeps voice language stable, handles final wake transcripts and owner-match retries. Windows 8.2 migrates old config into the current Windows profile and retains credentials across subsequent folders. Voice matching is approximate; real Windows microphone test pending. Voice language and wake switch accessible in Settings."
 }
