@@ -7,13 +7,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha72" />
+<meta name="azii-version" content="zoha73" />
 <meta name="theme-color" content="#150826" />
 
 
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha72"){q.set("v","zoha72");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha73"){q.set("v","zoha73");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -1745,12 +1745,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
     </label>
     <button class="toggle" id="voiceTestBtn" type="button" aria-label="Voice test pannu">Voice test pannu</button>
     <p class="limits" id="voiceNote" role="status" aria-live="polite" style="flex:1 1 100%;margin-top:4px">Ashik, voice indha device/browser-la iruka voice-a poruthu dhaan irukum. Nalla mature Indian female voice irundha adha dhaan select pannuven; Hindi, male, chinna ponnu voice use panna maaten.</p>
-    <label class="lang-wrap">Speech recognition language
-      <select id="langSelect" aria-label="Speech recognition language">
-        <option value="en-IN" selected>Tanglish / English (India)</option>
-        <option value="ta-IN">Tamil speech</option>
-      </select>
-    </label>
+
   </div>
   <p class="limits">Wake mode on panna “Hi Zoha” kekuren — tab open + mic permission venum, tab close panna kekadhu. AI reply-ku internet venum.</p>
 </section>
@@ -1836,6 +1831,17 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
     <button class="toggle" id="telegramClear" type="button">Token clear pannu</button>
   </div>
   <div class="sheet-msg show" id="telegramMsg" role="status">Telegram OFF dhaan Ashik.</div>
+  <h3>Speech recognition</h3>
+  <div class="menu-row">
+    <label class="lang-wrap">Speech recognition language
+      <select id="langSelect" aria-label="Speech recognition language">
+        <option value="en-IN" selected>Tanglish / English (India)</option>
+        <option value="ta-IN">Tamil speech</option>
+      </select>
+    </label>
+    <button class="toggle" id="zohaSettingsWake" type="button" aria-pressed="false">Wake mode: OFF</button>
+  </div>
+  <p class="hint">Wake mode requires microphone permission and the app to stay open. Owner enrollment is optional; typed chat is always available.</p>
   <h3>En Voice Mattum (Owner Voice)</h3>
   <p class="hint">Ashik, idha ON panna wake/command un voice-ku mattum dhaan respond pannum, vera voice-na ignore pannidum. <b>Toggle-a first tap pannalum enroll dhaan start aagum</b> — voiceprint illaama ON panna mudiyaadhu. Voiceprint indha browser-la mattum dhaan save aagum, upload aagadhu. 100% guarantee kedayaadhu (extreme noise / similar voice / recording sila time fool pannalam) — idhu convenience lock dhaan, bank security illa.</p>
   <ol class="owner-steps" aria-label="En voice mattum enable panna steps">
@@ -6151,6 +6157,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
     var row=$("wakeRow"), resumeBtn=$("wakeResumeBtn");
     var resume = !wakeEnabled && (wakePrefOn() || !!wakeResumeLabel);
     wakeBtn.setAttribute("aria-pressed", wakeEnabled ? "true" : "false");
+    var settingsWake=$("zohaSettingsWake");if(settingsWake){settingsWake.setAttribute("aria-pressed",wakeEnabled?"true":"false");settingsWake.textContent=wakeEnabled?"Wake mode: ON":"Wake mode: OFF";}
     wakeBtn.setAttribute("aria-label", wakeEnabled ? "Kekuren, Hi Zoha sollu. Wake OFF panna tap pannu" : "Hi Zoha kekuren ON pannu");
     wakeBtn.textContent = wakeEnabled ? "● Always awake — pesu Ashik" : "Hi Zoha kekuren ON pannu";
     if(row){ row.classList.toggle("on", !!wakeEnabled); row.classList.toggle("resume", !!resume); }
@@ -6752,6 +6759,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
     if(wakeEnabled) disableWake();
     else enableWake();
   });
+  var settingsWake=$("zohaSettingsWake");if(settingsWake)settingsWake.addEventListener("click",function(){if(wakeEnabled)disableWake();else enableWake();});
   var wakeResumeBtn=$("wakeResumeBtn");
   if(wakeResumeBtn) wakeResumeBtn.addEventListener("click", function(){ enableWake(); });
   document.addEventListener("visibilitychange", function(){
