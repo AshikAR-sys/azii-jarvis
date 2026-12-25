@@ -1,10 +1,10 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "8.5",
-  "laptop_sha256": "5f393a9bf1a554bbb3d349a49c6ba1cc006a46bf8512c1de715957b16de255bd",
+  "laptop_version": "8.6",
+  "laptop_sha256": "84082b94cd0ab15d66a506005341dcf483205d5df4aca1bb3bb27a37ec5e432a",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha76",
-  "notes": "Production: version identity zoha76, Aurora shrink .62 pink reference, dock mask removed, Play voice/waveform no chat overlap, chat input above dock, mic wide glow amp, shortcuts/compact/notifications/history search/memory edit, Eco/Balanced/Ultra. P0 preserved."
+  "website_version": "zoha77",
+  "notes": "zoha77 root fix: zoha76 block moved out of main JS string; chat/Enter/theme dots/voice/mic restored; pink .72 aurora .50 gold .62; bottom rectangle removed."
 }

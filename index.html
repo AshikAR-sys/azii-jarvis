@@ -7,13 +7,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha76" />
+<meta name="azii-version" content="zoha77" />
 <meta name="theme-color" content="#150826" />
 
 
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha76"){q.set("v","zoha76");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha77"){q.set("v","zoha77");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -5136,72 +5136,8 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
       + '<section><h2>Enga services</h2><div class="grid">'+cards+'</div></section>'
       + '<section><h2>Yen engala choose pannanum?</h2><div class="note">✓ Friendly customer support<br>✓ Quality-ku mukkiyam<br>✓ Fair & clear guidance<br>✓ '+(biz.place?bizEsc(biz.place)+' makkaluku easy-a reach aagalam':'Easy-a contact pannalam')+'</div></section>'
       + '<section><h2>Visit / Contact</h2><div class="note"><b>'+bizEsc(biz.name)+'</b>'+(biz.place?'<br>'+bizEsc(biz.place):'')+(biz.phone?'<br>'+bizEsc(biz.phone):'<br>Phone / address / timing owner confirm panna apram add pannalam.')+'</div>'+contact+'</section></main>'
-      + '<footer>'+bizEsc(biz.name)+' · '+bizEsc(biz.type)+'<br><small>Demo website preview — final details business owner confirm pannina apram publish pannalam.</small></footer>
-<style>/* zoha76 production: pink scale ref, seamless dock, no overlap, voice glow */
-html[data-identity="aurora"] #z55 .z55-bg{transform:scale(.62)!important;transform-origin:50% 46%!important}
-html[data-identity="orbit"] #z55 .z55-bg{transform:scale(.80)!important}
-html[data-identity="bloom"] #z55 .z55-bg{transform:scale(1)!important}
-.z74-mb{display:none!important}
-#z70Dock{z-index:420!important;background:transparent!important;box-shadow:none!important;border:none!important;backdrop-filter:none!important}
-#z75Play{left:auto!important;right:18px!important;top:64px!important;bottom:auto!important;transform:none!important;z-index:430!important}
-#z75Wave{bottom:calc(var(--z70-footer) + 86px)!important;z-index:320!important}
-body.zoha-chat-open #z75Wave,body.zoha-chat-open #z75Play{display:none!important}
-body.zoha-chat-open .lower{bottom:calc(var(--z70-footer) + 18px)!important;z-index:410!important}
-body.zoha-chat-open #historySheet{bottom:calc(var(--z70-footer) + 104px)!important}
-body[data-z55-state="listening"] #z55 .z55-bg{filter:brightness(calc(1.08 + var(--z76amp,0)*.55)) saturate(1.35) drop-shadow(0 0 calc(18px + var(--z76amp,0)*46px) rgba(var(--z70-rgb),.75))!important}
-body[data-z55-state="speaking"] #z55 .z55-bg{filter:brightness(1.28) saturate(1.35) drop-shadow(0 0 42px rgba(var(--z70-rgb),.8))!important}
-body.z76-compact #z55 .z55-bg{transform:scale(.55)!important}
-body.z76-eco #z75Rot{opacity:.45}
-#z76Tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-#z76Tools button,#z76Search{padding:9px 12px;border-radius:10px;border:1px solid rgba(var(--z70-rgb),.45);background:rgba(var(--z70-rgb),.1);color:var(--z70-ink);font:600 12px system-ui}
-#z76Search{width:100%;margin:8px 0;box-sizing:border-box}
-</style>
-<script>/* zoha76 production extras + voice amp override */
-(function(){"use strict";
-var amp=0,analyser=null,stream=null;
-function base(){var id=document.documentElement.getAttribute("data-identity");return document.body.classList.contains("z76-compact")?.55:id==="bloom"?1:id==="aurora"?.62:.80;}
-function apply(){var st=document.body.dataset.z55State||"idle",bg=document.getElementById("z55Bg");if(!bg)return;
- var wide=st==="speaking"?1.18+amp*.24:st==="listening"?1.08+amp*.34:st==="thinking"?1.05:1;
- bg.style.setProperty("transform","scale("+(base()*wide)+","+(base()*(1+amp*.05))+")","important");
- document.documentElement.style.setProperty("--z76amp",amp.toFixed(3));window.__zoha76Amp=amp;window.__zoha76Wide=wide;}
-setInterval(function(){var st=document.body.dataset.z55State||"idle",target=0;
- if(analyser){var d=new Uint8Array(analyser.frequencyBinCount);analyser.getByteTimeDomainData(d);var sum=0;for(var i=0;i<d.length;i++){var v=(d[i]-128)/128;sum+=v*v;}target=Math.min(1,Math.sqrt(sum/d.length)*5);}
- else if(st==="speaking")target=.6+.4*Math.abs(Math.sin(Date.now()/170));
- else if(st==="listening")target=.38+.3*Math.abs(Math.sin(Date.now()/240));
- else if(st==="thinking")target=.35+.25*Math.sin(Date.now()/300);
- amp+=(target-amp)*.4;apply();},50);
-function hook(){if(stream||!navigator.mediaDevices)return;navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){stream=s;var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;var ac=new AC(),src=ac.createMediaStreamSource(s);analyser=ac.createAnalyser();analyser.fftSize=512;src.connect(analyser);}).catch(function(){});}
-document.addEventListener("pointerdown",function(e){if(e.target.closest("button")&&(e.target.closest("#z55MicSlot")||/mic/i.test(e.target.id+e.target.className+e.target.textContent)))hook();},true);
-/* shortcuts: Ctrl+Space chat, Ctrl+M voice, F fullscreen, Esc stop */
-document.addEventListener("keydown",function(e){
- if(e.ctrlKey&&e.code==="Space"){e.preventDefault();var b=document.getElementById("historyBtn");if(b)b.click();}
- else if(e.ctrlKey&&(e.key==="m"||e.key==="M")){e.preventDefault();var v=document.getElementById("z75Voice");if(v)v.click();}
- else if((e.key==="f"||e.key==="F")&&!e.target.closest("input,textarea")){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}
- else if(e.key==="Escape"&&window.speechSynthesis)speechSynthesis.cancel();});
-/* settings tools: compact, notifications, memory edit, perf label */
-var set=document.getElementById("settingsSheet");
-if(set&&!document.getElementById("z76Tools")){var div=document.createElement("div");div.id="z76Tools";
- div.innerHTML='<button type="button" id="z76Compact">Compact mode</button><button type="button" id="z76Notify">Notifications ON</button><button type="button" id="z76Mem">Memory edit</button><button type="button" id="z76Full">Fullscreen</button>';
- set.appendChild(div);
- div.querySelector("#z76Compact").onclick=function(){document.body.classList.toggle("z76-compact");localStorage.setItem("zoha_compact",document.body.classList.contains("z76-compact")?"1":"0");apply();};
- div.querySelector("#z76Notify").onclick=function(){if(window.Notification)Notification.requestPermission();};
- div.querySelector("#z76Full").onclick=function(){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();};
- div.querySelector("#z76Mem").onclick=function(){var cur=localStorage.getItem("zoha_memory_notes")||"";var v=prompt("Zoha memory (edit/delete pannalam Ashik):",cur);if(v!==null)localStorage.setItem("zoha_memory_notes",v);};
- if(localStorage.getItem("zoha_compact")==="1")document.body.classList.add("z76-compact");}
-/* history search */
-var sheet=document.getElementById("historySheet");
-if(sheet&&!document.getElementById("z76Search")){var inp=document.createElement("input");inp.id="z76Search";inp.placeholder="Chat history search pannu Ashik…";inp.setAttribute("aria-label","Search chat history");
- sheet.insertBefore(inp,sheet.children[1]||null);
- inp.oninput=function(){var q=inp.value.toLowerCase();document.querySelectorAll("#chat .msg").forEach(function(m){m.style.display=m.textContent.toLowerCase().includes(q)?"":"none";});};}
-/* perf modes Eco/Balanced/Ultra affect rotation opacity + amp rate label */
-function perf(){var p=window.__zohaOrbitPerf||localStorage.getItem("zoha_v8_perf")||"balanced";document.body.classList.toggle("z76-eco",p==="eco");window.__zoha76Perf=p;}
-perf();var ps=document.getElementById("z68Perf");if(ps)ps.addEventListener("change",perf);
-window.__zoha76Test={version:"zoha76",scale:{bloom:1,aurora:.62,orbit:.80},perf:window.__zoha76Perf};
-window.__zoha76VoiceTest=function(){return{amp:amp,wide:window.__zoha76Wide,state:document.body.dataset.z55State,micReal:!!analyser,version:"zoha76"};};
-apply();
-})();
-</script>
-</body></html>';
+      + '<footer>'+bizEsc(biz.name)+' · '+bizEsc(biz.type)+'<br><small>Demo website preview — final details business owner confirm pannina apram publish pannalam.</small></footer>'
+      + '</body></html>';
   }
   function bizShareDraft(biz){
     return "Vanakkam, naan Ashik. Unga " + biz.name + " (" + biz.type + (biz.place ? ", " + biz.place : "") + ") business-ku oru sample premium website preview ready panniruken. "
@@ -8303,8 +8239,8 @@ window.__zoha74Test={themes:SRC,version:"zoha74"};
 </script>
 
 <style>/* zoha75: pink scale reference, seamless masks, visible rotation, chat/voice fixes */
-html[data-identity="bloom"] #z55 .z55-bg{transform:scale(1)!important}
-html[data-identity="aurora"] #z55 .z55-bg,html[data-identity="orbit"] #z55 .z55-bg{transform:scale(.80)!important;transform-origin:50% 46%!important}
+html[data-identity="bloom"] #z55 .z55-bg{transform:scale(.72)!important}
+html[data-identity="aurora"] #z55 .z55-bg{transform:scale(.50)!important}html[data-identity="orbit"] #z55 .z55-bg{transform:scale(.62)!important;transform-origin:50% 46%!important}
 .z74-mask{background-image:radial-gradient(1px 1px at 12% 22%,#fff 98%,transparent),radial-gradient(1px 1px at 34% 64%,#dfe8ff 98%,transparent),radial-gradient(.8px .8px at 58% 18%,#fff 98%,transparent),radial-gradient(1px 1px at 76% 48%,#ffe9c9 98%,transparent),radial-gradient(.8px .8px at 88% 80%,#fff 98%,transparent)!important;background-size:260px 220px,340px 300px,290px 260px,380px 320px,240px 210px!important}
 .z74-ml{width:32%!important;height:52%!important;background-color:transparent!important;-webkit-mask-image:radial-gradient(ellipse 95% 95% at 0% 0%,#000 52%,rgba(0,0,0,.82) 70%,transparent 94%);mask-image:radial-gradient(ellipse 95% 95% at 0% 0%,#000 52%,rgba(0,0,0,.82) 70%,transparent 94%)}
 .z74-ml::before,.z74-mr::before,.z74-mb::before{content:"";position:absolute;inset:0;background:#000}
@@ -8371,7 +8307,7 @@ play.onclick=function(){if(!lastReply||!("speechSynthesis" in window))return;
  try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(lastReply.replace(/[*#`]/g,""));u.lang="ta-IN";u.rate=.98;
  document.body.dataset.z55State="speaking";u.onend=u.onerror=function(){document.body.dataset.z55State="idle";};
  speechSynthesis.speak(u);}catch(e){}};
-window.__zoha75Test={version:"zoha75",scale:{bloom:1,aurora:.80,orbit:.80},voiceLabel:label};
+window.__zoha75Test={version:"zoha75",scale:{bloom:.72,aurora:.50,orbit:.62},voiceLabel:label};
 })();
 </script>
 
@@ -8389,7 +8325,7 @@ body[data-z55-state="listening"] #z75Wave,body[data-z55-state="speaking"] #z75Wa
 var amp=0,target=0,analyser=null,stream=null;
 var wave=document.createElement("canvas");wave.id="z75Wave";wave.width=420;wave.height=44;document.body.appendChild(wave);
 var wctx=wave.getContext("2d");
-function baseScale(){var id=document.documentElement.getAttribute("data-identity");return id==="bloom"?1:.80;}
+function baseScale(){var id=document.documentElement.getAttribute("data-identity");return id==="bloom"?.72:id==="aurora"?.50:.62;}
 function apply(){
  var st=document.body.dataset.z55State||"idle",bg=document.getElementById("z55Bg");if(!bg)return;
  var wide=st==="speaking"?1.16+amp*.22:st==="listening"?1.05+amp*.30:st==="thinking"?1.04:1;
@@ -8422,6 +8358,88 @@ function hookMic(){if(stream||!navigator.mediaDevices||!navigator.mediaDevices.g
  }).catch(function(){});}
 document.addEventListener("click",function(e){if(e.target.closest("#z55MicSlot,#micBtn"))hookMic();},true);
 window.__zoha75VoiceTest=function(){return{amp:amp,wide:window.__zoha75Wide,state:document.body.dataset.z55State,micReal:!!analyser};};
+})();
+</script>
+<style>/* zoha77 production: pink scale ref, seamless dock, no overlap, voice glow */
+html[data-identity="aurora"] #z55 .z55-bg{transform:scale(.50)!important;transform-origin:50% 46%!important}
+html[data-identity="orbit"] #z55 .z55-bg{transform:scale(.62)!important}
+html[data-identity="bloom"] #z55 .z55-bg{transform:scale(.72)!important}
+.z74-mb{display:none!important}
+#z70Dock{z-index:420!important;background:transparent!important;box-shadow:none!important;border:none!important;backdrop-filter:none!important}
+#z75Play{left:auto!important;right:18px!important;top:64px!important;bottom:auto!important;transform:none!important;z-index:430!important}
+#z75Wave{bottom:calc(var(--z70-footer) + 86px)!important;z-index:320!important}
+body.zoha-chat-open #z75Wave,body.zoha-chat-open #z75Play{display:none!important}
+body.zoha-chat-open .lower{bottom:calc(var(--z70-footer) + 18px)!important;z-index:410!important}
+body.zoha-chat-open #historySheet{bottom:calc(var(--z70-footer) + 104px)!important}
+body[data-z55-state="listening"] #z55 .z55-bg{filter:brightness(calc(1.08 + var(--z77amp,0)*.55)) saturate(1.35) drop-shadow(0 0 calc(18px + var(--z77amp,0)*46px) rgba(var(--z70-rgb),.75))!important}
+body[data-z55-state="speaking"] #z55 .z55-bg{filter:brightness(1.28) saturate(1.35) drop-shadow(0 0 42px rgba(var(--z70-rgb),.8))!important}
+body.z77-compact #z55 .z55-bg{transform:scale(.55)!important}
+body.z77-eco #z75Rot{opacity:.45}
+#z77Tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#z77Tools button,#z77Search{padding:9px 12px;border-radius:10px;border:1px solid rgba(var(--z70-rgb),.45);background:rgba(var(--z70-rgb),.1);color:var(--z70-ink);font:600 12px system-ui}
+#z77Search{width:100%;margin:8px 0;box-sizing:border-box}
+</style>
+<script>/* zoha77 production extras + voice amp override */
+(function(){"use strict";
+var amp=0,analyser=null,stream=null;
+function base(){var id=document.documentElement.getAttribute("data-identity");return document.body.classList.contains("z77-compact")?.55:id==="bloom"?.72:id==="aurora"?.50:.62;}
+function apply(){var st=document.body.dataset.z55State||"idle",bg=document.getElementById("z55Bg");if(!bg)return;
+ var wide=st==="speaking"?1.18+amp*.24:st==="listening"?1.08+amp*.34:st==="thinking"?1.05:1;
+ bg.style.setProperty("transform","scale("+(base()*wide)+","+(base()*(1+amp*.05))+")","important");
+ document.documentElement.style.setProperty("--z77amp",amp.toFixed(3));window.__zoha77Amp=amp;window.__zoha77Wide=wide;}
+setInterval(function(){var st=document.body.dataset.z55State||"idle",target=0;
+ if(analyser){var d=new Uint8Array(analyser.frequencyBinCount);analyser.getByteTimeDomainData(d);var sum=0;for(var i=0;i<d.length;i++){var v=(d[i]-128)/128;sum+=v*v;}target=Math.min(1,Math.sqrt(sum/d.length)*5);}
+ else if(st==="speaking")target=.6+.4*Math.abs(Math.sin(Date.now()/170));
+ else if(st==="listening")target=.38+.3*Math.abs(Math.sin(Date.now()/240));
+ else if(st==="thinking")target=.35+.25*Math.sin(Date.now()/300);
+ amp+=(target-amp)*.4;apply();},50);
+function hook(){if(stream||!navigator.mediaDevices)return;navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){stream=s;var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;var ac=new AC(),src=ac.createMediaStreamSource(s);analyser=ac.createAnalyser();analyser.fftSize=512;src.connect(analyser);}).catch(function(){});}
+document.addEventListener("pointerdown",function(e){if(e.target.closest("button")&&(e.target.closest("#z55MicSlot")||/mic/i.test(e.target.id+e.target.className+e.target.textContent)))hook();},true);
+/* shortcuts: Ctrl+Space chat, Ctrl+M voice, F fullscreen, Esc stop */
+document.addEventListener("keydown",function(e){
+ if(e.ctrlKey&&e.code==="Space"){e.preventDefault();var b=document.getElementById("historyBtn");if(b)b.click();}
+ else if(e.ctrlKey&&(e.key==="m"||e.key==="M")){e.preventDefault();var v=document.getElementById("z75Voice");if(v)v.click();}
+ else if((e.key==="f"||e.key==="F")&&!e.target.closest("input,textarea")){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}
+ else if(e.key==="Escape"&&window.speechSynthesis)speechSynthesis.cancel();});
+/* settings tools: compact, notifications, memory edit, perf label */
+var set=document.getElementById("settingsSheet");
+if(set&&!document.getElementById("z77Tools")){var div=document.createElement("div");div.id="z77Tools";
+ div.innerHTML='<button type="button" id="z77Compact">Compact mode</button><button type="button" id="z77Notify">Notifications ON</button><button type="button" id="z77Mem">Memory edit</button><button type="button" id="z77Full">Fullscreen</button>';
+ set.appendChild(div);
+ div.querySelector("#z77Compact").onclick=function(){document.body.classList.toggle("z77-compact");localStorage.setItem("zoha_compact",document.body.classList.contains("z77-compact")?"1":"0");apply();};
+ div.querySelector("#z77Notify").onclick=function(){if(window.Notification)Notification.requestPermission();};
+ div.querySelector("#z77Full").onclick=function(){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();};
+ div.querySelector("#z77Mem").onclick=function(){var cur=localStorage.getItem("zoha_memory_notes")||"";var v=prompt("Zoha memory (edit/delete pannalam Ashik):",cur);if(v!==null)localStorage.setItem("zoha_memory_notes",v);};
+ if(localStorage.getItem("zoha_compact")==="1")document.body.classList.add("z77-compact");}
+/* history search */
+var sheet=document.getElementById("historySheet");
+if(sheet&&!document.getElementById("z77Search")){var inp=document.createElement("input");inp.id="z77Search";inp.placeholder="Chat history search pannu Ashik…";inp.setAttribute("aria-label","Search chat history");
+ sheet.insertBefore(inp,sheet.children[1]||null);
+ inp.oninput=function(){var q=inp.value.toLowerCase();document.querySelectorAll("#chat .msg").forEach(function(m){m.style.display=m.textContent.toLowerCase().includes(q)?"":"none";});};}
+/* perf modes Eco/Balanced/Ultra affect rotation opacity + amp rate label */
+function perf(){var p=window.__zohaOrbitPerf||localStorage.getItem("zoha_v8_perf")||"balanced";document.body.classList.toggle("z77-eco",p==="eco");window.__zoha77Perf=p;}
+perf();var ps=document.getElementById("z68Perf");if(ps)ps.addEventListener("change",perf);
+window.__zoha77Test={version:"zoha77",scale:{bloom:.72,aurora:.50,orbit:.62},perf:window.__zoha77Perf};
+window.__zoha77VoiceTest=function(){return{amp:amp,wide:window.__zoha77Wide,state:document.body.dataset.z55State,micReal:!!analyser,version:"zoha77"};};
+apply();
+})();
+</script>
+
+<style>/* zoha77 final: no bottom rectangle, mic glow, pink scale */
+.z74-mb{display:none!important}
+#z70Dock,.lower,.composer{background:transparent!important;box-shadow:none!important;border:none!important;backdrop-filter:none!important}
+body[data-z55-state="listening"] #micBtn,body[data-z55-state="speaking"] #micBtn{box-shadow:0 0 0 6px rgba(var(--z70-rgb),.18),0 0 42px 14px rgba(var(--z70-rgb),.65)!important;border-color:rgba(var(--z70-rgb),.95)!important}
+#z75Wave{opacity:0}body[data-z55-state="listening"] #z75Wave,body[data-z55-state="speaking"] #z75Wave{opacity:1!important}
+</style>
+<script>/* zoha77 guards: theme dots, voice sync, mic state */
+(function(){"use strict";
+document.querySelectorAll("[data-z55-theme]").forEach(function(d){d.addEventListener("click",function(){var id=d.getAttribute("data-z55-theme");var b=document.querySelector('[data-identity-option="'+id+'"]');if(b)b.click();else document.documentElement.setAttribute("data-identity",id);});});
+var vt=document.getElementById("voiceToggle");
+function sync(){var on=vt&&vt.getAttribute("aria-checked")==="true";["z75Voice","z75VoiceSet"].forEach(function(i){var b=document.getElementById(i);if(b){b.textContent=on?"🔊 Voice ON":"🔇 Voice OFF";b.setAttribute("aria-checked",String(!!on));}});}
+if(vt){vt.addEventListener("click",function(){setTimeout(sync,30);});sync();}
+var mic=document.getElementById("micBtn");
+if(mic)mic.addEventListener("click",function(){document.body.dataset.z55State="listening";var c=document.getElementById("z55Caption");if(c)c.textContent="Kekuren Ashik, pesu…";});
+window.__zoha77Test={version:"zoha77",scale:{bloom:.72,aurora:.50,orbit:.62}};
 })();
 </script>
 </body>
