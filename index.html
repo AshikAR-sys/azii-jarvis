@@ -7,13 +7,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha71" />
+<meta name="azii-version" content="zoha72" />
 <meta name="theme-color" content="#150826" />
 
 
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha71"){q.set("v","zoha71");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha72"){q.set("v","zoha72");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -1745,9 +1745,10 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
     </label>
     <button class="toggle" id="voiceTestBtn" type="button" aria-label="Voice test pannu">Voice test pannu</button>
     <p class="limits" id="voiceNote" role="status" aria-live="polite" style="flex:1 1 100%;margin-top:4px">Ashik, voice indha device/browser-la iruka voice-a poruthu dhaan irukum. Nalla mature Indian female voice irundha adha dhaan select pannuven; Hindi, male, chinna ponnu voice use panna maaten.</p>
-    <label class="lang-wrap">Language (Tanglish mattum)
-      <select id="langSelect" aria-label="Pesura language, Tanglish mattum">
-        <option value="en-IN" selected>Tanglish</option>
+    <label class="lang-wrap">Speech recognition language
+      <select id="langSelect" aria-label="Speech recognition language">
+        <option value="en-IN" selected>Tanglish / English (India)</option>
+        <option value="ta-IN">Tamil speech</option>
       </select>
     </label>
   </div>
@@ -2131,8 +2132,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
     voiceOn = localStorage.getItem(LS.voice) !== "off";
     pilotMode = localStorage.getItem(LS.pilot) === "on";
     var savedLang = localStorage.getItem(LS.lang);
-    langSelect.value = "en-IN"; // Tanglish mattum dhaan, saved vera language discard
-    if(savedLang && savedLang !== "en-IN") localStorage.removeItem(LS.lang);
+    langSelect.value = savedLang==="ta-IN"?"ta-IN":"en-IN";
     var savedProvider = localStorage.getItem(LS.provider);
     if(savedProvider) providerSelect.value = savedProvider;
   }catch(e){}
@@ -2999,14 +2999,14 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
   function hasAnyKey(){ return hasKey("openrouter") || hasKey("nvidia"); }
   var keyDirty = { openrouter:false, nvidia:false }, keySaveTimer = null;
   function keyStatusText(provider, saved){
-    if(saved) return legacyKeys[provider] ? "Existing saved key active. Move to temporary session for safer storage." : "Key active for this page session. Reload-na key marupadiyum podanum.";
+    if(saved) return legacyKeys[provider] ? "Key saved on this browser. Restart/update-ku thirumba poda thevai illa." : "Key active for this session only: browser storage is blocked.";
     return provider === "openrouter"
       ? "Innum save aagala \u2014 openrouter.ai/keys-la free key eduthu inga paste pannu, udane auto-save aagum."
       : "Innum save aagala \u2014 build.nvidia.com-la free key eduthu inga paste pannu, udane auto-save aagum.";
   }
   function refreshKeyUI(refill){
     var orK = getKey("openrouter"), nvK = getKey("nvidia");
-    if(refill){ orKeyInput.value = orK; nvKeyInput.value = nvK; keyDirty.openrouter = keyDirty.nvidia = false; }
+    if(refill){ orKeyInput.value = ""; nvKeyInput.value = ""; keyDirty.openrouter = keyDirty.nvidia = false; }
     var orS = $("orSaved"), nvS = $("nvSaved");
     orS.textContent = keyStatusText("openrouter", !!orK);
     orS.className = "saved show" + (orK ? "" : " missing");
@@ -3030,8 +3030,11 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
       var cleaned = cleanKey(inputs[p].value);
       if(cleaned){
         try{
-          sessionKeys[p]=cleaned; /* no new persistent credential */
-          if(getKey(p) === cleaned) saved.push(p); else failed.push(p); /* readback verify */
+          var valid=p==="nvidia"?/^nvapi-[A-Za-z0-9_-]{20,250}$/:/^sk-or-[A-Za-z0-9_-]{20,250}$/;
+          if(!valid.test(cleaned)){failed.push(p);return;}
+          localStorage.setItem(PROVIDERS[p].storeKey,cleaned);
+          if(localStorage.getItem(PROVIDERS[p].storeKey)!==cleaned)throw Error("Save verification failed");
+          sessionKeys[p]=cleaned;legacyKeys[p]=true;saved.push(p);inputs[p].value="";
         }catch(e){ failed.push(p); }
       }else if(hasKey(p)){
         kept.push(p); /* empty = pazhaya key safe, delete illa */
@@ -3039,16 +3042,17 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
       if(failed.indexOf(p) === -1) keyDirty[p] = false;
     });
     try{ localStorage.setItem(LS.provider, providerSelect.value); }catch(e){}
-    var now = refreshKeyUI(source === "save" || source === "close");
+    var now = refreshKeyUI(false);
     var any = !!(now.openrouter || now.nvidia);
     var label = function(p){ return PROVIDERS[p].label; };
+    if(saved.length) { updateConnUI(); setTimeout(flushQueue,500); }
     if(failed.length){
-      showSettingsMsg("Save verify panna mudiyala Ashik \u2014 browser storage block aayirukalam. Private/incognito mode-la irundha normal mode-la try pannu. Key box-laye iruku, delete aagala.", false);
+      showSettingsMsg("Key save panna mudiyala Ashik — full key format and browser storage check pannu. Old key delete aagala.", false);
     }else if(saved.length){
       var warn = "";
       if(saved.indexOf("openrouter") > -1 && now.openrouter.indexOf("sk-or-") !== 0) warn += " OpenRouter key `sk-or-` la start aaganum, oru vaati check pannu.";
       if(saved.indexOf("nvidia") > -1 && now.nvidia.indexOf("nvapi-") !== 0) warn += " NVIDIA key `nvapi-` la start aaganum, oru vaati check pannu.";
-      showSettingsMsg("\u2713 Save aayiduchu + verify aachu Ashik (" + saved.map(label).join(" + ") + "). Key indha page session-la mattum iruku; reload panna key marupadiyum podanum." +
+      showSettingsMsg("\u2713 Save aayiduchu + verify aachu Ashik (" + saved.map(label).join(" + ") + "). Key indha browser-la save aagiduchu; reload/update/restart pannalum irukum." +
         (kept.length ? " Pazhaya " + kept.map(label).join(" + ") + " key-um safe-a iruku." : "") + warn, !warn);
     }else if(kept.length){
       showSettingsMsg("\u2713 Pazhaya key safe-a save aayiruku Ashik (" + kept.map(label).join(" + ") + "). Box empty-a vitta delete aagadhu \u2014 delete panna 'Keys clear pannu' mattum dhaan.", true);
@@ -3085,20 +3089,17 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
     try{
       localStorage.removeItem(PROVIDERS.openrouter.storeKey);
       localStorage.removeItem(PROVIDERS.nvidia.storeKey);
-    }catch(e){}
+      if(localStorage.getItem(PROVIDERS.openrouter.storeKey)||localStorage.getItem(PROVIDERS.nvidia.storeKey))throw Error("Clear failed");
+    }catch(e){showSettingsMsg("Key clear verify panna mudiyala Ashik.",false);return;}
     sessionKeys={openrouter:"",nvidia:""};legacyKeys={openrouter:false,nvidia:false};
     orKeyInput.value = ""; nvKeyInput.value = "";
     keyDirty.openrouter = keyDirty.nvidia = false;
     refreshKeyUI(false);
     showSettingsMsg("Keys rendu-me clear panniten Ashik. Quick commands ippovum work aagum. Pudhu key venumna " + KEY_GUIDE, true);
   });
-  var migrateBtn=document.createElement("button");migrateBtn.type="button";migrateBtn.textContent="Move old saved keys to temporary session";migrateBtn.className="act-btn";
-  migrateBtn.addEventListener("click",function(){
-    if(!confirm("Keep a private copy of your existing keys first. Remove browser-stored keys? They remain active until reload."))return;
-    ["nvidia","openrouter"].forEach(function(p){getKey(p);try{localStorage.removeItem(PROVIDERS[p].storeKey);legacyKeys[p]=false}catch(e){}});
-    refreshKeyUI(false);showSettingsMsg("Temporary session active. Reload panna key marupadiyum podanum.",true);
-  });
+  var migrateBtn=document.createElement("p");migrateBtn.textContent="Keys stay on this browser only; use your own device. Clearing browser data or revoking keys requires re-entry.";migrateBtn.className="limits";
   $("clearKeysBtn").insertAdjacentElement("afterend",migrateBtn);
+  window.addEventListener("storage",function(e){for(var p of ["nvidia","openrouter"]){if(e.key===PROVIDERS[p].storeKey){sessionKeys[p]="";legacyKeys[p]=false;refreshKeyUI(false);}}});
   providerSelect.addEventListener("change", function(){
     try{ localStorage.setItem(LS.provider, providerSelect.value); }catch(e){}
   });
@@ -6091,9 +6092,9 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
     else if(!listening && !busy) idleStatus();
   });
   langSelect.addEventListener("change", function(){
-    langSelect.value = "en-IN"; // Tanglish mattum dhaan
-    try{ localStorage.setItem(LS.lang, "en-IN"); }catch(e){}
-    reply("Seri Ashik, Tanglish mattum dhaan. Mic-layum Tanglish-la pesalam, naanum Tanglish-laye reply pannuven.", { speak:false });
+    try{ localStorage.setItem(LS.lang, langSelect.value); }catch(e){}
+    if(wakeEnabled){var mode=wakePhase==="wake"?"wake":"command";stopWakeRecognition();wakePhase=mode;startWakeRecognition(mode);}
+    reply("Speech language save panniten Ashik. Reply Tanglish-la varum.", { speak:false });
   });
   stopBtn.addEventListener("click", function(){
     if(typeof cancelCloud==="function")cancelCloud();if(window.__zohaTeamCancel)window.__zohaTeamCancel();
@@ -6131,11 +6132,10 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
      Near/below threshold: retry once, then allow the second attempt. */
   function ownerGateDecision(score, threshold, frames, retryUsed, monitorOn){
     if(score===null || score===undefined || !monitorOn || !frames || frames<6)
-      return { action:"allow", reason:"insufficient" };
+      return { action:"retry", reason:"insufficient" };
     if(score>=threshold) return { action:"allow", reason:"match" };
     if(score < threshold-0.25) return { action:"block", reason:"confident-mismatch" };
-    if(!retryUsed) return { action:"retry", reason:"near-threshold" };
-    return { action:"allow", reason:"second-attempt" };
+    return { action:"retry", reason:"near-threshold" };
   }
   function isTouchMobile(){
     try{ return !!((window.matchMedia && window.matchMedia("(pointer:coarse)").matches) ||
@@ -6278,7 +6278,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
         var freq=new Uint8Array(an.frequencyBinCount), frames=[], energy=0;
         var iv=setInterval(function(){ an.getByteFrequencyData(freq);
           var e=0; for(var i=2;i<120;i++) e+=freq[i]; energy=Math.max(energy,e/118);
-          frames.push(bandFeature(freq,ctx.sampleRate)); },50);
+          if(e/118>=10)frames.push(bandFeature(freq,ctx.sampleRate)); },50);
         setTimeout(function(){ clearInterval(iv); stream.getTracks().forEach(function(t){t.stop();});
           try{ctx.close();}catch(e){}
           resolve(energy<10?null:denoiseFeature(frames)); },ms);
@@ -6299,7 +6299,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
   }
   function enrollOwnerVoice(){
     if(ownerEnrolling){ ownerMsg("Enroll already nadakudhu Ashik — screen prompt paathu 'Hi Zoha' sollu.","",true); return; }
-    ownerEnrolling=true; refreshOwnerUI(true);
+    ownerEnrolling=true; stopWakeRecognition();stopOwnerMonitor();refreshOwnerUI(true);
     ownerMsg("Step 1 Ashik: mic permission ketta Allow tap pannu…","",true);
     logStep("run","Owner voice enroll start — mic permission kekuren");
     ownerMicStream().then(function(stream){
@@ -6314,6 +6314,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
       function cleanup(){ stream.getTracks().forEach(function(t){t.stop();}); try{ctx.close();}catch(e3){} }
       function fail(msg){
         cleanup(); ownerEnrolling=false; refreshOwnerUI(true);
+        if(wakeEnabled){startOwnerMonitor();wakePhase="wake";scheduleWakeRestart("wake",700);}
         ownerMsg(msg,"err",true); logStep("fail","Owner enroll fail");
       }
       function next(){
@@ -6326,17 +6327,17 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
           frames.push(bandFeature(freq,ctx.sampleRate)); },50);
         setTimeout(function(){
           clearInterval(iv);
-          var f=energy<10?null:denoiseFeature(frames);
+          var f=energy<10||frames.length<6?null:denoiseFeature(frames);
           if(f) samples.push(f);
           if(n<5){ setTimeout(next,700); return; }
-          if(samples.length<3){
+          if(samples.length<4){
             fail("Voice clear-a kekala Ashik ❌ "+samples.length+" of 5 sample dhaan clear-a kedachudhu. Quiet place-la mic kitta pesi, Step 1-la irundhu marupadiyum enroll pannu.");
             return;
           }
           var round=function(v){return v.map(function(x){return Math.round(x*10000)/10000;});};
           var sims=[]; for(var i=0;i<samples.length;i++) for(var j=i+1;j<samples.length;j++) sims.push(cosine(samples[i],samples[j]));
           var minSim=sims.length?Math.min.apply(null,sims):0.8;
-          var adaptive=Math.min(0.85,Math.max(0.55,minSim-0.10));
+          var adaptive=Math.min(0.85,Math.max(0.68,minSim-0.08));
           var data={v:round(avgFeature(samples)),samples:samples.map(round),th:Math.round(adaptive*100)/100};
           var saved=false;
           try{ localStorage.setItem(LS_OWNER,JSON.stringify(data));
@@ -6350,24 +6351,24 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
           refreshOwnerUI(true);
           ownerMsg("Step 3 mudinjiduchu Ashik ✅ Enroll success — En voice mattum AUTO ON aayiduchu. Ippo un voice-ku mattum dhaan wake/command respond pannum. OFF panna toggle tap pannu.","ok",true);
           logStep("ok","Owner voice enroll mudinjiduchu — auto ON, un voice mattum respond pannum");
-          if(wakeEnabled) startOwnerMonitor();
+          if(wakeEnabled){startOwnerMonitor();wakePhase="wake";scheduleWakeRestart("wake",700);}
         },1700);
       }
       next();
     }).catch(function(err){
       ownerEnrolling=false; refreshOwnerUI(true);
+      if(wakeEnabled){startOwnerMonitor();wakePhase="wake";scheduleWakeRestart("wake",700);}
       ownerMsg(micErrorText(err),"err",true);
       logStep("fail","Owner enroll mic error: "+((err&&err.name)||"unknown"));
     });
   }
   var ownerMonitorSkipLogged=false;
   function startOwnerMonitor(){
-    if(ownerMonitor||!ownerOn()) return;
+    if(ownerMonitor||!ownerOn()||ownerEnrolling) return;
     /* zoha27: phone-la ownerMonitor getUserMedia + SpeechRecognition rendu mic-um
        sandai podum — adhanala touch/mobile-la monitor skip, gate ALLOW pannum. */
     if(isTouchMobile()){
-      if(!ownerMonitorSkipLogged){ ownerMonitorSkipLogged=true;
-        logStep("info","Owner monitor phone-la skip (mic conflict) — Hi Zoha block aagadhu"); }
+      if(!ownerMonitorSkipLogged){ ownerMonitorSkipLogged=true; ownerMsg("Owner voice check indha phone-la support illa; text use pannu or owner-only mode OFF pannu.","err"); }
       return;
     }
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) return;
@@ -6379,7 +6380,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
       var freq=new Uint8Array(an.frequencyBinCount);
       ownerFrames=[];
       var iv=setInterval(function(){ an.getByteFrequencyData(freq);
-        ownerFrames.push({t:Date.now(),f:bandFeature(freq,ctx.sampleRate)});
+        var e=0;for(var k=2;k<120;k++)e+=freq[k];if(e/118>=10)ownerFrames.push({t:Date.now(),f:bandFeature(freq,ctx.sampleRate)});
         var cut=Date.now()-2600; while(ownerFrames.length&&ownerFrames[0].t<cut) ownerFrames.shift();
       },50);
       ownerMonitor={stream:stream,ctx:ctx,iv:iv};
@@ -6397,7 +6398,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
     var recent=ownerFrames.filter(function(x){return Date.now()-x.t<1900;}).map(function(x){return x.f;});
     /* zoha27: frames podhala / monitor illa-na score null — gate ALLOW pannum, silent block illa */
     if(!ownerMonitor || recent.length<6)
-      return {ok:true,score:null,frames:recent.length,monitor:!!ownerMonitor,reason:"insufficient"};
+      return {ok:false,score:null,frames:recent.length,monitor:!!ownerMonitor,reason:"insufficient"};
     var feat=denoiseFeature(recent), data=ownerData();
     var scores=(data.samples||[data.v]).map(function(t){return cosine(feat,t);}).sort(function(a,b){return b-a;});
     var score=0.6*scores[0]+0.4*(scores[1]!==undefined?scores[1]:scores[0]); // multi-template match
@@ -6405,6 +6406,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
   }
   var ownerRetryUsed=false;
   function ownerGate(){
+    if(!ownerOn())return true;
     var v=verifyOwnerVoice();
     var d=ownerGateDecision(v.score, ownerThreshold(), v.frames, ownerRetryUsed, v.monitor);
     if(d.action==="allow"){
@@ -6417,9 +6419,9 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
     if(d.action==="retry"){
       ownerRetryUsed=true;
       logStep("info","Voice close-a iruku, clear-a kekala — marupadiyum Hi Zoha sollu Ashik");
-      wakeStatusMsg="Clear-a kekala Ashik — marupadiyum sollu, indha thadava allow pannuven.";
+      wakeStatusMsg="Voice match clear-a illa Ashik — quiet place-la mic kitta marupadiyum sollu. Match aagala-na type pannu.";
       setWakeUI();
-      speak("Ashik, clear-a kekala. Marupadiyum sollu, kekuren.",function(){ wakeStatusMsg=""; setWakeUI(); if(wakeEnabled){ convoActive=true; wakePhase="command"; startWakeRecognition("command"); } }); /* zoha64 thirumba Zoha solla thevai illa */
+      // Retry without letting speech synthesis feed the microphone.
       return false;
     }
     /* confident mismatch mattum dhaan block — adhayum visible-a sollu, silent illa */
@@ -6492,7 +6494,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
 
   function wakeHeard(command){ awakeSleeping=false; convoActive=true;
     convoActive=true; convoMisses=0;
-    if(!ownerGate()){ wakePhase="wake"; scheduleWakeRestart("wake",400); return; }
+    if(!ownerGate()){ stopWakeRecognition();wakePhase="wake"; scheduleWakeRestart("wake",650); return; }
     wakeStatusMsg=""; setWakeUI();
     stopWakeRecognition();
     wakeErrors = 0;
@@ -6519,10 +6521,10 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
   /* zoha64: gibberish/low-confidence heard -> spoken retry, stay awake command */
   function zohaGibberish(cmd,conf){
     var t=normalizeWakeText(cmd); if(!t) return true;
-    if(conf!==null && conf!==undefined && conf>0 && conf<0.35) return true;
+    if(conf!==null && conf!==undefined && conf>0 && conf<0.22) return true;
     var known=/\b(zoha|hi|hello|time|enna|eppo|sollu|pannu|open|search|song|paattu|music|youtube|downloads|note|calendar|email|gmail|stop|awake|thoongu|sleep|peru|yaaru|eppadi|iruka|venum|kaami|check|system|morning|brief|python|list|oru|line|tanglish|tamil|voice|mic|reply|pesu|kekuren|ashik|size|heart)\b/;
     if(/^(size your heart|hello|hi)$/.test(t)) return true;
-    return t.split(" ").length<=3 && !known.test(t);
+    return false; // short commands and Tamil transcripts can be valid
   }
   function zohaRetryHeard(cmd){
     logStep("info","Clear-a kekala ("+String(cmd||"").slice(0,50)+") — retry kekuren, awake dhaan");
@@ -6530,7 +6532,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
   }
   window.__zohaSttTest={zohaGibberish:zohaGibberish};
   function startWakeRecognition(mode){
-    if(!wakeEnabled || !SR) return;
+    if(!wakeEnabled || !SR || ownerEnrolling) return;
     if(wakeRec) return;
     if(mode!=="barge" && "speechSynthesis" in window && window.speechSynthesis.speaking){
       /* pesitu irukum bodhu normal mic wait pannum; barge mode mattum pesum bodhum kekum */
@@ -6542,7 +6544,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
     wakeRec = rec;
     wakeRestartCount++;
     /* zoha27: en-IN primary; ta-IN ovvoru 4th restart mattum (flip confusion illa) */
-    rec.lang = (wakeRestartCount%3===0) ? "ta-IN" : "en-IN"; /* zoha64 Tanglish: en-IN/ta-IN alternate, gibberish kammi */
+    rec.lang = langSelect.value==="ta-IN"?"ta-IN":"en-IN"; /* zoha64 Tanglish: en-IN/ta-IN alternate, gibberish kammi */
     wakeLangFlip = rec.lang==="ta-IN";
     rec.interimResults = true;
     try{ rec.continuous = !wakeContinuousFailed; }catch(e){ rec.continuous = false; }
@@ -6586,15 +6588,12 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
         for(var b=0;b<transcripts.length;b++){
           if(echoGuard(transcripts[b])) continue;
           var bp=isBargePhrase(transcripts[b]);
-          if(bp){ settled=true; clearWakeWatchdog(); bargeIn("voice", bp.command); return; }
+          if(bp && (!bp.command || ownerGate())){ settled=true; clearWakeWatchdog(); bargeIn("voice", bp.command); return; }
         }
         return;
       }
       if(mode==="wake"){
-        for(var k=0;k<transcripts.length;k++){
-          var hit = matchWake(transcripts[k]);
-          if(hit){ settled=true; clearWakeWatchdog(); wakeHeard(hit.command); return; }
-        }
+        for(var r=event.resultIndex;r<event.results.length;r++){if(!event.results[r].isFinal)continue;for(var alt=0;alt<event.results[r].length;alt++){var finalHit=matchWake(event.results[r][alt].transcript);if(finalHit){settled=true;stopWakeRecognition();wakeHeard(finalHit.command);return;}}}
         return;
       }
       // command mode: first final transcript wins
@@ -6785,7 +6784,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
     }
     stopSpeaking();
     recognition = new SR();
-    recognition.lang = "en-IN"; // mic Tanglish, reply-um Tanglish mattum dhaan
+    recognition.lang = langSelect.value==="ta-IN"?"ta-IN":"en-IN"; // mic Tanglish, reply-um Tanglish mattum dhaan
     recognition.interimResults = true;
     recognition.continuous = false;
     recognition.maxAlternatives = 5; /* zoha27 mic fallback */
@@ -6836,6 +6835,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
       var text = finalText.trim();
       if(text) logStep("ok","Voice command kettuchu");
       if(text){
+        if(busy){textInput.value=text;autoGrow();return;}
         textInput.value = "";
         autoGrow();
         handleUserText(text);
