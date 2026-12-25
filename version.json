@@ -1,10 +1,10 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "12.5",
-  "laptop_sha256": "6259734afd0d7f62de898cbf7e571940adf63355ecc778dff4d4d8ac37a6a005",
+  "laptop_version": "12.6",
+  "laptop_sha256": "e3bac2e9c2ad1d5303cbd94b660d8bbb4db198aa9bba14c96f79671dd85111c4",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha125",
-  "notes": "Single responsive chat panel with an attached composer, input focus, and refined voice controls."
+  "website_version": "zoha126",
+  "notes": "GPU orbital dust runs in front of and behind the Moon. Voice expands and brightens the particle flow."
 }
