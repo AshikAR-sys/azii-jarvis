@@ -7,19 +7,19 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha83" />
+<meta name="azii-version" content="zoha84" />
 <meta name="theme-color" content="#150826" />
 
 
-<script>/* zoha83 cache kill: old SW/PWA/local layout must not resurrect old format */
+<script>/* zoha84 cache kill: old SW/PWA/local layout must not resurrect old format */
 (function(){try{
-var V="zoha83";
+var V="zoha84";
 ["zoha_compact","zoha_holo_desk","__z59","jarvis_theme"].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
 if(location.protocol.indexOf("http")===0){
  var q=new URLSearchParams(location.search);
  if(q.get("v")!==V){q.set("v",V);location.replace(location.pathname+"?"+q.toString()+location.hash);return;}
- if("serviceWorker" in navigator && navigator.serviceWorker.controller && !sessionStorage.getItem("z83-sw-clean")){
-  sessionStorage.setItem("z83-sw-clean","1");
+ if("serviceWorker" in navigator && navigator.serviceWorker.controller && !sessionStorage.getItem("z84-sw-clean")){
+  sessionStorage.setItem("z84-sw-clean","1");
   Promise.all([navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}),
    ("caches" in window)?caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}):Promise.resolve()
   ]).then(function(){var u=new URL(location.href);u.searchParams.set("v",V);u.searchParams.set("fresh",Date.now());location.replace(u.toString())}).catch(function(){});
@@ -37,12 +37,12 @@ var st=localStorage.getItem("jarvis_style");
 if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.setAttribute("data-style",st);
 }catch(e){}})();
 </script>
-<link rel="icon" type="image/png" href="/api/icon?v=zoha83" />
-<link rel="manifest" href="/manifest.webmanifest?v=zoha83" />
+<link rel="icon" type="image/png" href="/api/icon?v=zoha84" />
+<link rel="manifest" href="/manifest.webmanifest?v=zoha84" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Azii Zoha" />
-<link rel="apple-touch-icon" href="/api/icon?v=zoha83" />
+<link rel="apple-touch-icon" href="/api/icon?v=zoha84" />
 <title>Azii Zoha</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -8218,7 +8218,7 @@ body:not(.zoha-chat-open) .sheet.open{z-index:400!important;max-height:calc(100d
 })();
 </script>
 
-<style>/* zoha83 CLEAN consolidated layer (replaces zoha74-81 patch stack).
+<style>/* zoha84 CLEAN consolidated layer (replaces zoha74-81 patch stack).
    Exact image stable; only rings/orbit/aurora spin in zoha82 layer below. */
 *,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 #z75Voice,#z75VoiceSet{height:40px;padding:0 13px;border-radius:10px;border:1px solid rgba(var(--z70-rgb),.45);background:rgba(var(--z70-rgb),.1);color:var(--z70-ink);font:600 12px system-ui;cursor:pointer;white-space:nowrap}
@@ -8232,7 +8232,7 @@ body[data-z55-state="speaking"] #z75Speak{display:block}
 #z77Search{width:100%;margin:8px 0;box-sizing:border-box}
 body.z79-suspended *,body.z79-suspended *::before,body.z79-suspended *::after{animation-play-state:paused!important;transition:none!important}
 </style>
-<script>/* zoha83 clean: voice toggle/play/pill, waveform+mic amp (NO bg transform),
+<script>/* zoha84 clean: voice toggle/play/pill, waveform+mic amp (NO bg transform),
    shortcuts/tools/search, adaptive perf governor. Female voice order preserved. */
 (function(){"use strict";
 var vt=document.getElementById("voiceToggle");
@@ -8312,8 +8312,8 @@ document.addEventListener("visibilitychange",suspend);
 try{new MutationObserver(suspend).observe(document.body,{attributes:true,attributeFilter:["data-z55-state"]});}catch(e){}
 suspend();
 window.__zoha79Perf=function(){var avg=frames.length?frames.reduce(function(a,b){return a+b;},0)/frames.length:0;
- return{version:"zoha83",mode:mode,effective:eff,avgFrameMs:Math.round(avg*10)/10,fps:avg?Math.round(1000/avg):0,samples:frames.length,suspended:document.body.classList.contains("z79-suspended")};}
-window.__zoha83Clean={removedPatchStack:"zoha74-81",voiceOrder:["Pallavi","Neerja","Veena","Heera"],tanglishOnly:true,bgTransform:false};
+ return{version:"zoha84",mode:mode,effective:eff,avgFrameMs:Math.round(avg*10)/10,fps:avg?Math.round(1000/avg):0,samples:frames.length,suspended:document.body.classList.contains("z79-suspended")};}
+window.__zoha84Clean={removedPatchStack:"zoha74-81",voiceOrder:["Pallavi","Neerja","Veena","Heera"],tanglishOnly:true,bgTransform:false};
 })();
 </script>
 <style>/* zoha82 ROOT FIX: exact image full viewport, cleaned baked HUD, dock in viewport,
@@ -8483,7 +8483,7 @@ window.__zoha82Test={version:"zoha82",exactFullViewport:true,objectFit:"cover",c
  chatStacking:true,dedupeGreeting:true,voiceOffImmediate:true,waveformVisible:true,themes:SRC};
 })();
 </script>
-<style>/* zoha83 final format guard */
+<style>/* zoha84 final format guard */
 html,body,.app{width:100dvw!important;max-width:none!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;overflow:hidden!important}
 body.zoha-chat-open #z70Dock{opacity:.92!important;z-index:440!important;max-width:min(340px,calc(100vw - 20px))!important}
 body.zoha-chat-open #historySheet{bottom:252px!important;z-index:460!important}
@@ -8492,9 +8492,168 @@ body.zoha-chat-open .lower{bottom:168px!important;z-index:470!important}
 #z55MicSlot button svg,#micBtn svg{opacity:1!important;color:#fff!important;fill:#fff!important;stroke:#fff!important}
 #z75Wave{z-index:620!important}
 body[data-z55-state="listening"] #z75Wave,body[data-z55-state="speaking"] #z75Wave{opacity:1!important;visibility:visible!important;display:block!important}
-#z83Version{position:fixed;right:10px;bottom:8px;z-index:9999;font:600 11px/1 Manrope,system-ui;color:rgba(255,255,255,.72);text-shadow:0 1px 8px #000;pointer-events:none;letter-spacing:.08em}
+#z84Version{position:fixed;right:10px;bottom:8px;z-index:9999;font:600 11px/1 Manrope,system-ui;color:rgba(255,255,255,.72);text-shadow:0 1px 8px #000;pointer-events:none;letter-spacing:.08em}
 </style>
-<div id="z83Version" aria-label="Version zoha83">zoha83</div>
-<script>window.__zoha83Test={version:"zoha83",cacheKill:true,swUnregister:true,pwaStart:"zoha83",visibleVersion:true,exactFullViewport:true,spinOnlyRingsOrbitAurora:true};</script>
+<div id="z84Version" aria-label="Version zoha84">zoha84</div>
+<script>window.__zoha84Test={version:"zoha84",cacheKill:true,swUnregister:true,pwaStart:"zoha84",visibleVersion:true,exactFullViewport:true,spinOnlyRingsOrbitAurora:true};</script>
+
+<style>/* zoha84 SPIN FIX (line-by-line root cause):
+   1) zoha82 canvas was display:none under prefers-reduced-motion -> invisible.
+   2) body.z79-suspended forced opacity:0 -> stuck-invisible if class lingered.
+   3) angle used dt capped at 80ms behind a frame gate -> frozen/slow under throttle.
+   4) z-index:7 + contain:strict + faint alpha -> lost over exact image.
+   Fix: NEW #z84Orbit layer, always visible (slow gentle orbit even in
+   reduced-motion, per Ashik explicit spin request), z-index 25 above image
+   below HUD(30)/controls(40), time-based angle, brighter rings/satellites.
+   ONLY rings/orbit/aurora particles move; image/Z/HUD/mic stable. */
+#z82Orbit{display:none!important}
+#z84Orbit{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:25!important;pointer-events:none!important;display:block!important;opacity:1!important;visibility:visible!important;transform:none!important;contain:none!important}
+body.z79-suspended #z84Orbit{opacity:1!important;visibility:visible!important}
+body[data-z55-state="sleep"] #z84Orbit,body[data-z55-state="sleeping"] #z84Orbit{opacity:.3!important}
+@media(prefers-reduced-motion:reduce){#z84Orbit{display:block!important;opacity:.92!important;visibility:visible!important}}
+</style>
+<script>/* zoha84: perceptible smooth rings/orbit/aurora spin only */
+(function(){"use strict";
+var stage=document.querySelector("#z55 .z55-stage");if(!stage)return;
+var old=document.getElementById("z82Orbit");
+if(old)old.style.setProperty("display","none","important");
+var cv=document.getElementById("z84Orbit");
+if(!cv){cv=document.createElement("canvas");cv.id="z84Orbit";
+ cv.setAttribute("aria-hidden","true");stage.appendChild(cv);}
+var ctx=cv.getContext("2d");if(!ctx)return;
+var reduced=false;
+try{reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
+var THEME={aurora:{col:"#7dd3fc",col2:"#a78bfa",tilt:-0.12,petal:false,aurora:true},
+ bloom:{col:"#fda4af",col2:"#f9a8b8",tilt:-0.20,petal:true,aurora:false},
+ orbit:{col:"#f5c56b",col2:"#ffe9c9",tilt:-0.16,petal:false,aurora:false}};
+function tid(){var i=document.documentElement.getAttribute("data-identity")||"orbit";
+ return THEME[i]?i:"orbit";}
+var parts=[],seed=23;
+function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+for(var i=0;i<150;i++)parts.push({ring:i%3,a:rnd()*6.283,s:.85+rnd()*.4,z:.4+rnd()*.6});
+var sats=[];
+for(var k=0;k<3;k++)for(var j=0;j<4;j++)sats.push({ring:k,a:j*1.571+k*1.05});
+var rings=[{rx:.84,ry:.84,dir:1,alpha:.8,lw:1.9},
+ {rx:.97,ry:.99,dir:-1,alpha:.65,lw:1.6},
+ {rx:1.09,ry:1.14,dir:1,alpha:.48,lw:1.3}];
+var angle=0,wide=1,wideT=1,frames=0,lastDraw=0,periodNow=16000;
+function period(st){
+ if(reduced)return 28000;
+ return st==="speaking"?9000:st==="listening"?12000:
+  st==="thinking"?8000:st==="working"?10000:16000;}
+function draw(now){
+ requestAnimationFrame(draw);
+ if(document.hidden)return;
+ var st=document.body.dataset.z55State||"idle";
+ if(st==="sleep"||st==="sleeping"){lastDraw=now;return;}
+ var gate=window.__zohaOrbitPerf==="eco"?50:
+  window.__zohaOrbitPerf==="ultra"?16:33;
+ if(lastDraw&&now-lastDraw<gate)return;
+ /* time-based: real elapsed since last DRAWN frame, cap only long tab-hidden gaps */
+ var dt=lastDraw?Math.min(250,now-lastDraw):16;
+ lastDraw=now;frames++;
+ periodNow=period(st);
+ angle+=(6.283185307*dt/periodNow);
+ var W=cv.clientWidth,H=cv.clientHeight;
+ if(!W||!H)return;
+ var dpr=Math.min(window.__zohaOrbitPerf==="eco"?1:1.5,
+  window.devicePixelRatio||1);
+ if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ ctx.clearRect(0,0,W,H);
+ var t=THEME[tid()];
+ var amp=window.__zoha77Amp||window.__zoha75Amp||0;
+ wideT=st==="speaking"?1.10+amp*.10:
+  st==="listening"?1.06+amp*.12:st==="thinking"?1.05:1;
+ wide+=(wideT-wide)*.06;
+ var CX=W*.5,CY=H*.46;
+ var RX=Math.min(W*.405,H*.72)*wide;
+ var RY=Math.min(H*.295,W*.185)*(1+(wide-1)*.35);
+ ctx.globalCompositeOperation="lighter";ctx.lineCap="round";
+ function pos(ring,a){var r=rings[ring];
+  var ex=Math.cos(a)*RX*r.rx,ey=Math.sin(a)*RY*r.ry;
+  return{x:CX+ex*Math.cos(t.tilt)-ey*Math.sin(t.tilt),
+   y:CY+ex*Math.sin(t.tilt)+ey*Math.cos(t.tilt),
+   depth:(Math.sin(a)+1)/2};}
+ function drawP(p,isSat){
+  var r=rings[p.ring];
+  var a=p.a+angle*r.dir*(isSat?1:p.s);
+  var q=pos(p.ring,a),d=q.depth;
+  if(isSat){
+   ctx.globalAlpha=.55+d*.45;ctx.fillStyle="#ffffff";
+   ctx.shadowColor=t.col;ctx.shadowBlur=8+d*14;
+   ctx.beginPath();ctx.arc(q.x,q.y,3+d*4,0,6.283);ctx.fill();
+   ctx.shadowBlur=0;
+  }else if(t.petal&&p.ring===1){
+   ctx.save();ctx.translate(q.x,q.y);ctx.rotate(a+t.tilt);
+   ctx.globalAlpha=.35+d*.65;ctx.fillStyle=t.col2;
+   ctx.beginPath();
+   ctx.ellipse(0,0,(6+p.z*7)*(.6+d*.6),(3+p.z*3)*(.6+d*.6),0,0,6.283);
+   ctx.fill();ctx.restore();
+  }else if(t.aurora&&p.ring!==2){
+   /* aurora ribbon particle: elongated glowing streak along orbit */
+   ctx.save();ctx.translate(q.x,q.y);ctx.rotate(a+t.tilt+1.571);
+   ctx.globalAlpha=.30+d*.70;ctx.fillStyle=p.ring===1?t.col2:t.col;
+   ctx.shadowColor=t.col;ctx.shadowBlur=6+d*8;
+   ctx.beginPath();
+   ctx.ellipse(0,0,(7+p.z*9)*(.55+d*.65),(1.6+p.z*1.6)*(.55+d*.65),0,0,6.283);
+   ctx.fill();ctx.restore();ctx.shadowBlur=0;
+  }else{
+   ctx.globalAlpha=.32+d*.68;
+   ctx.fillStyle=p.ring===1?t.col2:t.col;
+   ctx.beginPath();
+   ctx.arc(q.x,q.y,(1.4+p.z*2.2)*(.55+d*.7),0,6.283);ctx.fill();
+  }}
+ function depthOf(p,isSat){
+  var r=rings[p.ring];
+  return pos(p.ring,p.a+angle*r.dir*(isSat?1:p.s)).depth;}
+ parts.filter(function(p){return depthOf(p,false)<.5;})
+  .forEach(function(p){drawP(p,false);});
+ sats.filter(function(p){return depthOf(p,true)<.5;})
+  .forEach(function(p){drawP(p,true);});
+ rings.forEach(function(r,kk){
+  ctx.beginPath();
+  ctx.ellipse(CX,CY,RX*r.rx,RY*r.ry,t.tilt,0,6.283);
+  ctx.strokeStyle=kk===1?t.col2:t.col;
+  ctx.globalAlpha=r.alpha;ctx.lineWidth=r.lw;
+  ctx.setLineDash([5,9]);
+  ctx.lineDashOffset=-angle*90*r.dir;
+  ctx.stroke();ctx.setLineDash([]);});
+ parts.filter(function(p){return depthOf(p,false)>=.5;})
+  .forEach(function(p){drawP(p,false);});
+ sats.filter(function(p){return depthOf(p,true)>=.5;})
+  .forEach(function(p){drawP(p,true);});
+ ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";
+ window.__zoha84Spin={version:"zoha84",angle:angle,frames:frames,
+  period:periodNow,theme:tid(),reducedMotion:reduced,wide:wide,
+  canvasId:"z84Orbit"};
+}
+requestAnimationFrame(draw);
+/* guard: never stuck invisible; re-attach if removed */
+setInterval(function(){
+ var st=document.body.dataset.z55State||"idle";
+ if(!document.hidden&&st!=="sleep"&&st!=="sleeping")
+  document.body.classList.remove("z79-suspended");
+ if(!cv.isConnected)stage.appendChild(cv);
+ cv.style.setProperty("display","block","important");
+ cv.style.setProperty("opacity","1","important");
+ cv.style.setProperty("visibility","visible","important");
+ cv.style.setProperty("z-index","25","important");
+ try{var cs=getComputedStyle(cv);
+  if(window.__zoha84Spin){
+   window.__zoha84Spin.visible=
+    cs.display!=="none"&&cs.visibility!=="hidden"&&
+    parseFloat(cs.opacity)>0&&cv.clientWidth>0;
+   window.__zoha84Spin.clientW=cv.clientWidth;
+   window.__zoha84Spin.clientH=cv.clientHeight;}
+ }catch(e){}
+},1000);
+window.__zoha84Test={version:"zoha84",spinOnlyRingsOrbitAurora:true,
+ imageStable:true,zStable:true,hudStable:true,micStable:true,
+ reducedMotionSlowSpin:true,suspendedGuard:true,timeBasedAngle:true,
+ idleOrbitSeconds:reduced?28:16,canvasId:"z84Orbit",zIndex:25};
+})();
+</script>
 </body>
 </html>

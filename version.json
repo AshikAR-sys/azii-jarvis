@@ -1,10 +1,10 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "9.2",
-  "laptop_sha256": "405b2370db2aec6c5f346410dfcec048ce9fde60918b23c00549fb8843f6a12f",
+  "laptop_version": "9.3",
+  "laptop_sha256": "cccad40a402e43821098c74c4e3dc1232583bb82ea73e5e92a2dfd3d9caee2bb",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha83",
-  "notes": "zoha83 cache-kill: fixed stale zoha81 head redirect + zoha35 PWA start causing old error/format; SW kill-switch/unregister/cache clear; visible zoha83; exact full viewport; rings/orbit/aurora only spin."
+  "website_version": "zoha84",
+  "notes": "zoha84 spin fix: reduced-motion/suspended/gate/z-index root causes fixed; #z84Orbit always-visible time-based rings/orbit/aurora only spin; exact image/Z/HUD/mic stable; version zoha84 everywhere."
 }
