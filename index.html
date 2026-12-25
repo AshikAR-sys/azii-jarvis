@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha122" />
+<meta name="azii-version" content="zoha123" />
 <script>/* zoha109 talk default: Voice ON, always-awake ON, owner-only OFF (yaar pesunaalum reply), enrollment never auto. User apram OFF panna adhu respect aagum. */try{if(!localStorage.getItem("zoha104_talk_default")){if(localStorage.getItem("zoha_owner_voice_on")===null)localStorage.setItem("zoha_owner_voice_on","0");if(localStorage.getItem("jarvis_voice_reply")===null)localStorage.setItem("jarvis_voice_reply","on");if(localStorage.getItem("zoha_wake_pref")===null)localStorage.setItem("zoha_wake_pref","on");localStorage.setItem("zoha104_talk_default","1");}}catch(e){}</script>
 <script>(function(){
  var beatAt=-Infinity;
@@ -23,7 +23,7 @@
 
 <script>/* zoha109 cache kill: old SW/PWA/local layout must not resurrect old format */
 (function(){try{
-var V="zoha122";
+var V="zoha123";
 ["zoha_compact","zoha_holo_desk","__z59","jarvis_theme"].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
 if(location.protocol.indexOf("http")===0){
  var q=new URLSearchParams(location.search);
@@ -43,7 +43,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
 }catch(e){}})();
 </script>
 <link rel="icon" type="image/png" href="/api/icon?v=zoha109" />
-<link rel="manifest" href="/manifest.webmanifest?v=zoha122" />
+<link rel="manifest" href="/manifest.webmanifest?v=zoha123" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Azii Zoha" />
@@ -8435,7 +8435,7 @@ body.zoha-chat-open .lower{bottom:168px!important;z-index:470!important}
 body[data-z55-state="listening"] #z75Wave,body[data-z55-state="speaking"] #z75Wave{opacity:1!important;visibility:visible!important;display:block!important}
 #z86Version{position:fixed;right:10px;bottom:8px;z-index:9999;font:600 11px/1 Manrope,system-ui;color:rgba(255,255,255,.72);text-shadow:0 1px 8px #000;pointer-events:none;letter-spacing:.08em}
 </style>
-<div id="z86Version" aria-label="Version zoha122">zoha122</div>
+<div id="z86Version" aria-label="Version zoha123">zoha123</div>
 <script>window.__zoha109Test={version:"zoha109",cacheKill:true,swUnregister:true,pwaStart:"zoha109",visibleVersion:true,exactFullViewport:true,spinOnlyRingsOrbitAurora:true};</script>
 
 
@@ -8600,8 +8600,17 @@ function createDGpu() {
     "  vec2 cell=floor((dustPos+tangent*t*17.)*2.1);",
     "  float grain=hash(cell);",
     "  float flicker=(grain-.5)*(.11+energy*.16)*(1.-still);",
-    "  color*=1.+flicker*(1.-rim*.7)+energy*.26;",
-    "  color+=color*(1.-color)*.38;",
+    "  float light=max(dust.r,max(dust.g,dust.b));",
+    "  float ribbon=smoothstep(.10,.68,light)*(1.-rim);",
+    "  float pulse=.88+.12*sin(t*4.2+r*.14+theta*3.);",
+    "  vec2 sampleUV=dustPos/vec2(490.,211.);",
+    "  vec2 haloUV=vec2(tangent.x*.013,tangent.y*.018);",
+    "  vec3 halo=(texture2D(design,sampleUV+haloUV).rgb+texture2D(design,sampleUV-haloUV).rgb)*.5;",
+    "  vec3 glow=max(halo-vec3(.10),vec3(0.));",
+    "  color*=1.+flicker*(1.-rim*.7)+energy*.20;",
+    "  color+=color*(1.-color)*(.32+.62*ribbon);",
+    "  color+=glow*(1.-rim)*(.17+.29*energy)*pulse;",
+    "  color+=dust*(grain>.96 ? .38 : 0.)*ribbon*(.62+energy*.38)*(1.-still);",
     "  float edge=min(min(uv.x,1.-uv.x)/.17,min(uv.y,1.-uv.y)/.22);",
     "  float oval=length((uv-.5)*vec2(1.68,1.76));",
     "  float alpha=smoothstep(0.,1.,edge)*(1.-smoothstep(.86,1.13,oval));",
@@ -8668,8 +8677,8 @@ function composeDScene(surface, art, width,height,energy) {
   const x=(width-w*scale)/2+moonX*scale, y=height*.43;
   ctx.save();
   const atmosphere=ctx.createRadialGradient(x,y,0,x,y,Math.max(width*.58,height*.53));
-  atmosphere.addColorStop(0,"rgba("+art.tint+","+(.085+energy*.085)+")");
-  atmosphere.addColorStop(.46,"rgba("+art.tint+",.027)");
+  atmosphere.addColorStop(0,"rgba("+art.tint+","+(.115+energy*.105)+")");
+  atmosphere.addColorStop(.46,"rgba("+art.tint+",.045)");
   atmosphere.addColorStop(1,"rgba("+art.tint+",0)");
   ctx.fillStyle=atmosphere;
   ctx.fillRect(0,0,width,height);
@@ -8680,8 +8689,8 @@ function composeDScene(surface, art, width,height,energy) {
   ctx.textBaseline="middle";
   ctx.font="italic "+Math.round(w*scale*(.092+energy*.012))+"px Georgia, serif";
   ctx.shadowColor="rgba("+art.tint+","+(.37+energy*.62)+")";
-  ctx.shadowBlur=4+energy*40;
-  ctx.fillStyle="rgba("+art.tint+","+(.87+energy*.13)+")";
+  ctx.shadowBlur=11+energy*45;
+  ctx.fillStyle="rgba("+art.tint+","+(.94+energy*.06)+")";
   ctx.fillText("Z",x,y+2);
   ctx.restore();
 }
@@ -8742,7 +8751,7 @@ function paintDust(width, height, theme, signal, status, elapsed, quality, reduc
         const top = reference[q+channel]*(1-a) + reference[q+4+channel]*a;
         const bottom = reference[below+channel]*(1-a) + reference[below+4+channel]*a;
         const value = (top*(1-b) + bottom*b)*luminance;
-        data[dest+channel] = value + value * .39 * (1 - Math.min(255, value) / 255);
+        data[dest+channel] = value + value * (.34 + .42 * (1-lunar)) * (1 - Math.min(255, value) / 255);
       }
       data[dest+3] = edgeAlpha[i];
     }
