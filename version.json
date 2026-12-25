@@ -1,10 +1,10 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "8.4",
-  "laptop_sha256": "4c57bcc36e7c4b947f7a69255d8cc0e09ec2fc7af5a48d1b9b749231d2630520",
+  "laptop_version": "8.5",
+  "laptop_sha256": "5f393a9bf1a554bbb3d349a49c6ba1cc006a46bf8512c1de715957b16de255bd",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha75",
-  "notes": "Pink scale reference: Aurora/Solar shrink .80 match Rose, seamless feathered starfield HUD masks no rectangles, visible idle rotation rings/satellites/particles, chat layout no overlap/clip, clear Voice ON/OFF dock+settings, Play voice + speaking pill. P0 preserved."
+  "website_version": "zoha76",
+  "notes": "Production: version identity zoha76, Aurora shrink .62 pink reference, dock mask removed, Play voice/waveform no chat overlap, chat input above dock, mic wide glow amp, shortcuts/compact/notifications/history search/memory edit, Eco/Balanced/Ultra. P0 preserved."
 }
