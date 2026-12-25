@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha111" />
+<meta name="azii-version" content="zoha112" />
 <script>/* zoha109 talk default: Voice ON, always-awake ON, owner-only OFF (yaar pesunaalum reply), enrollment never auto. User apram OFF panna adhu respect aagum. */try{if(!localStorage.getItem("zoha104_talk_default")){if(localStorage.getItem("zoha_owner_voice_on")===null)localStorage.setItem("zoha_owner_voice_on","0");if(localStorage.getItem("jarvis_voice_reply")===null)localStorage.setItem("jarvis_voice_reply","on");if(localStorage.getItem("zoha_wake_pref")===null)localStorage.setItem("zoha_wake_pref","on");localStorage.setItem("zoha104_talk_default","1");}}catch(e){}</script>
 <script>(function(){
  var beatAt=-Infinity;
@@ -6056,13 +6056,27 @@ body[data-z55-state="speaking"] #z55MicSlot button,body[data-z55-state="speaking
       var result=null, errors=[], providers=freeProviders();
       for(var p of providers){if(controller.signal.aborted)break;
         try{logStep("run","Free provider: "+PROVIDERS[p].label);result=await requestFree(p,msgs,controller.signal,1200);break}
-        catch(e){errors.push(e.status||0);logStep("fail",PROVIDERS[p].label+" unavailable");if(String(e.message).includes("Unexpected provider cost"))throw e;}
+        catch(e){errors.push({provider:p,status:e.status||0});logStep("fail",PROVIDERS[p].label+" unavailable");if(String(e.message).includes("Unexpected provider cost"))throw e;}
       }
       if(!result&&!controller.signal.aborted&&loadLocalBrain().enabled){
         var localResult=await Promise.race([askLocalBrain(question),new Promise(function(_,reject){var id=setTimeout(function(){reject(Error("Local timeout"))},18000);controller.signal.addEventListener("abort",function(){clearTimeout(id);reject(Error("Cancelled"))},{once:true})})]);result=localResult;
       }
       if(controller.signal.aborted)throw Error("Request stopped or timed out.");
-      if(!result){result="AI connection unavailable Ashik. "+(providers.length?"Saved key retained. Provider may be busy or quota exhausted. Try again shortly.":"No AI connection configured on this device. Check Settings.")+"\nLocal mode: "+localFriendlyReply(question); }
+      if(!result){
+        var details=errors.map(function(error){
+          var name=PROVIDERS[error.provider].label, status=error.status;
+          if(status===401||status===403)return name+": saved key eppo use panna provider allow pannala ("+status+").";
+          if(status===402)return name+": free credits available illa (402).";
+          if(status===429)return name+": free quota or rate limit reached (429).";
+          if(status===400||status===404||status===422)return name+": model/request rejected ("+status+").";
+          return name+": reply varala"+(status?" ("+status+")":"")+". Konjam neram kazhichu try pannu.";
+        });
+        var hint=details.length?details.join(" "):"Settings-la selected provider-ku saved key kidaikkala. Existing key irundha Auto or andha provider select pannu.";
+        var pending=aiHistory.indexOf(added);
+        if(pending>=0)aiHistory.splice(pending,1);
+        reply(hint+"\nLocal mode: "+localFriendlyReply(question));
+        return;
+      }
       var content=toTanglish(result)||"Reply clear-a varala Ashik, marupadiyum kelu.";
       aiHistory.push({role:"assistant",content:content});aiHistory=aiHistory.slice(-32);memSaveConvo(question,content);done=true;reply(content);
     }catch(e){
