@@ -1,10 +1,10 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "9.6",
-  "laptop_sha256": "a1eaf6f28aecb08b1456d8afbeeef8dcf88a2a15e757aba3d6ef0df93bcfced9",
+  "laptop_version": "9.7",
+  "laptop_sha256": "28fd8e459c7173dbcc0b8736038f1e1a09ef9804ebc662762b7336ec9fc70230",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha87",
-  "notes": "zoha87 clean rebuild: one renderer, old animation patch layers deleted, exact Gold solar/Electric S/Rose petals, Z stable, real HUD no duplicates, adaptive no-lag. Features/settings/key/history preserved."
+  "website_version": "zoha88",
+  "notes": "zoha88 animation quality up + overlaps zero: aurora/petals/gold plasma visible flow, voice expand stronger, chat offset Z/system clear, caption pill, single baked mic, gold orbit clear of Network, adaptive no-lag."
 }
