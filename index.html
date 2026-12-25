@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha125" />
+<meta name="azii-version" content="zoha126" />
 <script>/* zoha109 talk default: Voice ON, always-awake ON, owner-only OFF (yaar pesunaalum reply), enrollment never auto. User apram OFF panna adhu respect aagum. */try{if(!localStorage.getItem("zoha104_talk_default")){if(localStorage.getItem("zoha_owner_voice_on")===null)localStorage.setItem("zoha_owner_voice_on","0");if(localStorage.getItem("jarvis_voice_reply")===null)localStorage.setItem("jarvis_voice_reply","on");if(localStorage.getItem("zoha_wake_pref")===null)localStorage.setItem("zoha_wake_pref","on");localStorage.setItem("zoha104_talk_default","1");}}catch(e){}</script>
 <script>(function(){
  var beatAt=-Infinity;
@@ -23,7 +23,7 @@
 
 <script>/* zoha109 cache kill: old SW/PWA/local layout must not resurrect old format */
 (function(){try{
-var V="zoha125";
+var V="zoha126";
 ["zoha_compact","zoha_holo_desk","__z59","jarvis_theme"].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
 if(location.protocol.indexOf("http")===0){
  var q=new URLSearchParams(location.search);
@@ -43,7 +43,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
 }catch(e){}})();
 </script>
 <link rel="icon" type="image/png" href="/api/icon?v=zoha109" />
-<link rel="manifest" href="/manifest.webmanifest?v=zoha125" />
+<link rel="manifest" href="/manifest.webmanifest?v=zoha126" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Azii Zoha" />
@@ -8436,7 +8436,7 @@ body.zoha-chat-open .lower{bottom:168px!important;z-index:470!important}
 body[data-z55-state="listening"] #z75Wave,body[data-z55-state="speaking"] #z75Wave{opacity:1!important;visibility:visible!important;display:block!important}
 #z86Version{position:fixed;right:10px;bottom:8px;z-index:9999;font:600 11px/1 Manrope,system-ui;color:rgba(255,255,255,.72);text-shadow:0 1px 8px #000;pointer-events:none;letter-spacing:.08em}
 </style>
-<div id="z86Version" aria-label="Version zoha125">zoha125</div>
+<div id="z86Version" aria-label="Version zoha126">zoha126</div>
 <script>window.__zoha109Test={version:"zoha109",cacheKill:true,swUnregister:true,pwaStart:"zoha109",visibleVersion:true,exactFullViewport:true,spinOnlyRingsOrbitAurora:true};</script>
 
 
@@ -8561,6 +8561,82 @@ function prepareDFrame(art, compact) {
 
 // A single GPU draw animates the reference artwork. The 2D renderer remains the fallback.
 let dGpu;
+function createDOrbitPass(gl) {
+  const vertex = [
+    "attribute vec4 particle;",
+    "uniform vec3 moon;",
+    "uniform vec3 clock;",
+    "uniform float pointScale;",
+    "varying float strength;",
+    "varying float phase;",
+    "void main(){",
+    "  float band=particle.z;",
+    "  float speed=.27+band*.26;",
+    "  float a=particle.x+clock.x*speed+clock.y*(.28+band*.2);",
+    "  float orbit=moon.z*(1.12+band*.64+(particle.y-.5)*(.16+band*.12)+clock.z*.16);",
+    "  float ripple=sin(a*3.+particle.w*6.+clock.x*.65)*orbit*.061;",
+    "  vec2 p=vec2(cos(a)*orbit*(1.34+band*.37),sin(a)*orbit*(.40+band*.09)+ripple);",
+    "  float tilt=-.34+band*.16;",
+    "  p=vec2(p.x*cos(tilt)-p.y*sin(tilt),p.x*sin(tilt)+p.y*cos(tilt));",
+    "  float hidden=step(sin(a),0.)*(1.-smoothstep(moon.z*.94,moon.z*1.07,length(p)));",
+    "  vec2 location=moon.xy+p;",
+    "  vec2 uv=location/vec2(490.,211.);",
+    "  float edge=smoothstep(0.,.11,min(min(uv.x,1.-uv.x),min(uv.y,1.-uv.y)));",
+    "  phase=band;",
+    "  strength=edge*(1.-hidden)*(.22+.78*particle.w)*(.45+.55*pow(.5+.5*sin(a*5.+particle.w*9.),2.));",
+    "  strength*=.69+clock.z*.31;",
+    "  gl_PointSize=pointScale*(.72+particle.w*particle.w*2.11+clock.z*.5);",
+    "  gl_Position=vec4(uv.x*2.-1.,1.-uv.y*2.,0.,1.);",
+    "}"
+  ].join("\n");
+  const fragment = [
+    "precision mediump float;",
+    "varying float strength;",
+    "varying float phase;",
+    "uniform vec3 tone;",
+    "void main(){",
+    "  float d=length(gl_PointCoord-.5)*2.;",
+    "  float a=(1.-smoothstep(.06,1.,d))*strength;",
+    "  vec3 color=mix(tone,vec3(1.,.98,1.),.25+phase*.46);",
+    "  gl_FragColor=vec4(color,a);",
+    "}"
+  ].join("\n");
+  const program=gl.createProgram();
+  for(const [type,source] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]){
+    const shader=gl.createShader(type);
+    gl.shaderSource(shader,source);gl.compileShader(shader);
+    if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)){gl.deleteShader(shader);gl.deleteProgram(program);return null;}
+    gl.attachShader(program,shader);gl.deleteShader(shader);
+  }
+  gl.linkProgram(program);
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS)){gl.deleteProgram(program);return null;}
+  let seed=2749;
+  function next(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
+  const points=new Float32Array(2480*4);
+  for(let i=0;i<points.length;i+=4){
+    points[i]=next()*Math.PI*2;points[i+1]=next();points[i+2]=next();points[i+3]=next();
+  }
+  const buffer=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+  gl.bufferData(gl.ARRAY_BUFFER,points,gl.STATIC_DRAW);
+  return {program,buffer,attribute:gl.getAttribLocation(program,"particle"),
+    moon:gl.getUniformLocation(program,"moon"),clock:gl.getUniformLocation(program,"clock"),
+    tone:gl.getUniformLocation(program,"tone"),size:gl.getUniformLocation(program,"pointScale")};
+}
+function drawDOrbits(gl,pass,art,t,spin,energy,compact,w){
+  gl.useProgram(pass.program);
+  gl.bindBuffer(gl.ARRAY_BUFFER,pass.buffer);
+  gl.enableVertexAttribArray(pass.attribute);
+  gl.vertexAttribPointer(pass.attribute,4,gl.FLOAT,false,0,0);
+  gl.uniform3f(pass.moon,...art.center);
+  gl.uniform3f(pass.clock,t,spin,energy);
+  gl.uniform3f(pass.tone,...art.tint.split(",").map(v=>Number(v)/255));
+  gl.uniform1f(pass.size,w/638);
+  gl.enable(gl.BLEND);
+  gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  gl.drawArrays(gl.POINTS,0,compact?850:2480);
+  gl.disable(gl.BLEND);
+}
 function createDGpu() {
   const canvas = document.createElement("canvas");
   canvas.width = 638;
@@ -8593,7 +8669,7 @@ function createDGpu() {
     "  vec2 dustPos=moon.xy+d+tangent*vec2(1.65,.78)*flow;",
     "  vec3 dust=texture2D(design,dustPos/vec2(490.,211.)).rgb;",
     "  float z=sqrt(max(0.,r0*r0-dot(d,d)));",
-    "  float turn=sin(spin)*.49;",
+    "  float turn=sin(spin)*.38;",
     "  float sx=d.x*cos(turn)-z*sin(turn);",
     "  vec2 moonPos=moon.xy+vec2(sx,d.y);",
     "  vec3 terrain=texture2D(design,moonPos/vec2(490.,211.)).rgb;",
@@ -8608,14 +8684,14 @@ function createDGpu() {
     "  vec2 haloUV=vec2(tangent.x*.013,tangent.y*.018);",
     "  vec3 halo=(texture2D(design,sampleUV+haloUV).rgb+texture2D(design,sampleUV-haloUV).rgb)*.5;",
     "  vec3 glow=max(halo-vec3(.10),vec3(0.));",
-    "  color*=1.+flicker*(1.-rim*.7)+energy*.20;",
-    "  color+=color*(1.-color)*(.32+.62*ribbon);",
+    "  color*=1.+flicker*(1.-rim*.83)+energy*.20*(1.-rim*.83);",
+    "  color+=color*(1.-color)*(.13+.62*ribbon);",
     "  color+=glow*(1.-rim)*(.21+.31*energy)*pulse;",
     "  color+=dust*(grain>.96 ? .38 : 0.)*ribbon*(.62+energy*.38)*(1.-still);",
     "  float edge=min(min(uv.x,1.-uv.x)/.17,min(uv.y,1.-uv.y)/.22);",
     "  float oval=length((uv-.5)*vec2(1.68,1.76));",
     "  float alpha=smoothstep(0.,1.,edge)*(1.-smoothstep(.86,1.13,oval));",
-    "  gl_FragColor=vec4(color,alpha);",
+    "  gl_FragColor=vec4(mix(color,color/(.88+.18*max(color.r,max(color.g,color.b))),rim*.73),alpha);",
     "}"
   ].join("\n");
   const program = gl.createProgram();
@@ -8647,14 +8723,15 @@ function createDGpu() {
     event.preventDefault();
     if (dGpu?.canvas === canvas) dGpu = null;
   });
-  return {canvas,gl,moon:gl.getUniformLocation(program,"moon"),motion:gl.getUniformLocation(program,"motion"),art:null};
+  const orbits=createDOrbitPass(gl);
+  return {canvas,gl,program,quad,xy,orbits,moon:gl.getUniformLocation(program,"moon"),motion:gl.getUniformLocation(program,"motion"),art:null};
 }
 function renderDOnGPU(art, t, voice, spin, reduced, compact) {
   if (dGpu === undefined) {
     try { dGpu = createDGpu(); } catch (_) { dGpu = null; }
   }
   if (!dGpu) return null;
-  const {canvas,gl,moon,motion} = dGpu;
+  const {canvas,gl,program,quad,xy,orbits,moon,motion} = dGpu;
   const width = compact ? 360 : 638;
   const height = Math.round(width*211/490);
   if (canvas.width !== width || canvas.height !== height) {
@@ -8662,6 +8739,10 @@ function renderDOnGPU(art, t, voice, spin, reduced, compact) {
     canvas.height = height;
   }
   gl.viewport(0,0,width,height);
+  gl.useProgram(program);
+  gl.bindBuffer(gl.ARRAY_BUFFER,quad);
+  gl.enableVertexAttribArray(xy);
+  gl.vertexAttribPointer(xy,2,gl.FLOAT,false,0,0);
   if (dGpu.art !== art) {
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,art.image);
     gl.uniform3f(moon,...art.center);
@@ -8669,6 +8750,7 @@ function renderDOnGPU(art, t, voice, spin, reduced, compact) {
   }
   gl.uniform4f(motion,t%500,voice,spin,reduced?1:0);
   gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  if (orbits && !reduced) drawDOrbits(gl,orbits,art,t%500,spin,voice,compact,width);
   return canvas;
 }
 function composeDScene(surface, art, width,height,energy) {
@@ -9574,7 +9656,7 @@ window.__zoha109Fix={composerReserveRow:true,latestFullAboveComposer:true,stopDo
 window.__zoha109Test={version:"zoha109",composerReserve:true,chatLatestVisible:true,stopMicCentre:true};
 })();
 </script>
-<style id="zoha125-controls">
+<style id="zoha126-controls">
 /* The D artwork has no baked-in microphone. Keep the real control readable at rest. */
 html body:not(.zoha-chat-open) #z55 .z55-controls {
   opacity:1!important; visibility:visible!important; pointer-events:auto!important;
@@ -9601,7 +9683,7 @@ html body[data-z55-state="speaking"] #z55 #z55MicSlot :is(#micBtn,#zohaMicBtn) {
   box-shadow:0 0 28px rgba(var(--z70-rgb,153,204,255),.55)!important;
 }
 </style>
-<style id="zoha125-chat">
+<style id="zoha126-chat">
 html body.zoha-chat-open #historySheet:not([hidden]) {
   top:auto!important; bottom:max(76px,env(safe-area-inset-bottom) + 68px)!important;
   left:14px!important; right:auto!important; width:min(450px,calc(100vw - 28px))!important;
@@ -9648,5 +9730,9 @@ html body.zoha-chat-open #z55 #z55MicSlot :is(#micBtn,#zohaMicBtn) { visibility:
   new MutationObserver(focusComposer).observe(panel,{attributes:true,attributeFilter:["hidden"]});
 })();
 </script>
+<style id="zoha126-voice-align">
+html body #z55 #z55MicSlot{display:grid!important;place-items:center!important}
+html body #z55 #z55MicSlot :is(#micBtn,#zohaMicBtn){margin:0!important}
+</style>
 </body>
 </html>
