@@ -1,10 +1,10 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "11.1",
-  "laptop_sha256": "88288848cdaade2123ae13b77ef4715de73436d18d2b8cdf019df1696b1f7956",
+  "laptop_version": "11.2",
+  "laptop_sha256": "cc42a7509ca503c7bff4e3955c2219256ca2779618e99e9ad413d715c5bb4198",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha102",
-  "notes": "zoha102 talk-only voice agent friendly Tanglish, clutter hidden data preserved, zoha101 fixes kept."
+  "website_version": "zoha103",
+  "notes": "zoha103 talk-only neat dock, no API prompt, local friendly reply if no saved key, owner-only OFF default all voices, enrollment explicit only."
 }
