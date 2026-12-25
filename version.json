@@ -1,10 +1,10 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "8.7",
-  "laptop_sha256": "2a736d0a6df4b47ddb70289ec318ddc925cbe7645ec2d7a610cfca09bd7af394",
+  "laptop_version": "8.8",
+  "laptop_sha256": "7cf55789212de86cb0261be70aa2457862a5def0c9131c3aa954cd6274c47607",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha78",
-  "notes": "zoha78 exact image interface: 3 speaking-wide images full-viewport scale 1.00, aligned overlay animation, transparent mic hotspot, discreet dock, overlap/voice-off fixes."
+  "website_version": "zoha79",
+  "notes": "zoha79 no-lag high animation + super female Tanglish voice + continuous spin all 3 exact themes, adaptive Eco/Balanced/Ultra auto frame governor."
 }
