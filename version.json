@@ -1,10 +1,10 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "9.3",
-  "laptop_sha256": "cccad40a402e43821098c74c4e3dc1232583bb82ea73e5e92a2dfd3d9caee2bb",
+  "laptop_version": "9.4",
+  "laptop_sha256": "d9e6849996333d14be2f1f3f9cdb7f3b632881496305e75e8ec6b79568a50b2c",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha84",
-  "notes": "zoha84 spin fix: reduced-motion/suspended/gate/z-index root causes fixed; #z84Orbit always-visible time-based rings/orbit/aurora only spin; exact image/Z/HUD/mic stable; version zoha84 everywhere."
+  "website_version": "zoha85",
+  "notes": "zoha85 layered animation: starfield/aurora/particles/rings-opposite/satellites/petals, real mic amp+freq expand curved return, thinking inward, executing pulses, wake assemble, sleep suspend, adaptive 60fps target, image/Z stable."
 }
