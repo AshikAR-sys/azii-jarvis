@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha127" />
+<meta name="azii-version" content="zoha128" />
 <script>/* zoha109 talk default: Voice ON, always-awake ON, owner-only OFF (yaar pesunaalum reply), enrollment never auto. User apram OFF panna adhu respect aagum. */try{if(!localStorage.getItem("zoha104_talk_default")){if(localStorage.getItem("zoha_owner_voice_on")===null)localStorage.setItem("zoha_owner_voice_on","0");if(localStorage.getItem("jarvis_voice_reply")===null)localStorage.setItem("jarvis_voice_reply","on");if(localStorage.getItem("zoha_wake_pref")===null)localStorage.setItem("zoha_wake_pref","on");localStorage.setItem("zoha104_talk_default","1");}}catch(e){}</script>
 <script>(function(){
  var beatAt=-Infinity;
@@ -23,7 +23,7 @@
 
 <script>/* zoha109 cache kill: old SW/PWA/local layout must not resurrect old format */
 (function(){try{
-var V="zoha127";
+var V="zoha128";
 ["zoha_compact","zoha_holo_desk","__z59","jarvis_theme"].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
 if(location.protocol.indexOf("http")===0){
  var q=new URLSearchParams(location.search);
@@ -43,7 +43,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
 }catch(e){}})();
 </script>
 <link rel="icon" type="image/png" href="/api/icon?v=zoha109" />
-<link rel="manifest" href="/manifest.webmanifest?v=zoha127" />
+<link rel="manifest" href="/manifest.webmanifest?v=zoha128" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Azii Zoha" />
@@ -8436,7 +8436,7 @@ body.zoha-chat-open .lower{bottom:168px!important;z-index:470!important}
 body[data-z55-state="listening"] #z75Wave,body[data-z55-state="speaking"] #z75Wave{opacity:1!important;visibility:visible!important;display:block!important}
 #z86Version{position:fixed;right:10px;bottom:8px;z-index:9999;font:600 11px/1 Manrope,system-ui;color:rgba(255,255,255,.72);text-shadow:0 1px 8px #000;pointer-events:none;letter-spacing:.08em}
 </style>
-<div id="z86Version" aria-label="Version zoha127">zoha127</div>
+<div id="z86Version" aria-label="Version zoha128">zoha128</div>
 <script>window.__zoha109Test={version:"zoha109",cacheKill:true,swUnregister:true,pwaStart:"zoha109",visibleVersion:true,exactFullViewport:true,spinOnlyRingsOrbitAurora:true};</script>
 
 
@@ -8659,7 +8659,7 @@ function createDGpu() {
     "  vec2 raw=pos-moon.xy;",
     "  vec2 d=raw/(1.+energy*.105);",
     "  float r=length(d), r0=moon.z;",
-    "  float rim=1.-smoothstep(r0*.91,r0*.995,r);",
+    "  float rim=1.-smoothstep(r0*.965,r0,r);",
     "  float theta=atan(d.y,d.x+.0001);",
     "  vec2 tangent=vec2(-d.y,d.x)/max(1.,r);",
     "  float rear=sin(theta*3.+r*.15-t*2.3);",
@@ -8669,11 +8669,25 @@ function createDGpu() {
     "  vec2 dustPos=moon.xy+d+tangent*vec2(1.65,.78)*flow;",
     "  vec3 dust=texture2D(design,dustPos/vec2(490.,211.)).rgb;",
     "  float z=sqrt(max(0.,r0*r0-dot(d,d)));",
-    "  float turn=sin(spin)*.38;",
-    "  float sx=d.x*cos(turn)-z*sin(turn);",
-    "  vec2 moonPos=moon.xy+vec2(sx,d.y);",
-    "  vec3 terrain=texture2D(design,moonPos/vec2(490.,211.)).rgb;",
-    "  vec3 color=mix(dust,terrain,rim);",
+    "  vec3 normal=normalize(vec3(d,z)+vec3(0.,0.,.0001));",
+    "  float longitude=atan(normal.x,normal.z)+spin;",
+    "  float latitude=normal.y;",
+    "  float circle=sqrt(max(0.,1.-latitude*latitude));",
+    "  vec3 ground=vec3(sin(longitude)*circle,latitude,cos(longitude)*circle);",
+    "  vec2 moonPos=moon.xy+vec2(ground.x,ground.y)*r0*.94;",
+    "  vec2 moonUV=moonPos/vec2(490.,211.);",
+    "  vec3 source=texture2D(design,moonUV).rgb;",
+    "  vec3 key=normalize(vec3(-.62,-.47,.63));",
+    "  float baked=max(0.,dot(vec3(ground.x,ground.y,abs(ground.z)),key));",
+    "  float lighting=.29+.71*pow(max(0.,dot(normal,key)),.72);",
+    "  float sourceLight=.43+.57*pow(baked,.76);",
+    "  vec3 albedo=clamp(source/sourceLight,0.,1.23);",
+    "  float high=hash(floor(ground.xy*162.+ground.z*36.));",
+    "  vec3 terrain=albedo*lighting*(.94+high*.13);",
+    "  float limb=pow(1.-max(normal.z,0.),4.)*.135;",
+    "  terrain+=mix(source,vec3(1.,.94,.84),.35)*limb;",
+    "  float foreground=pow(max(0.,sin(theta+r0*.017)),4.)*.22*(1.-smoothstep(3.,14.,abs(r-r0*.96)));",
+    "  vec3 color=mix(dust,mix(terrain,dust,foreground),rim);",
     "  vec2 cell=floor((dustPos+tangent*t*17.)*2.1);",
     "  float grain=hash(cell);",
     "  float flicker=(grain-.5)*(.11+energy*.16)*(1.-still);",
@@ -8776,14 +8790,14 @@ function drawVisibleDFlow(art,x,y,scale,energy,compact) {
     ctx.beginPath();
     for(let j=band;j<limit;j+=3){
       const [phase,width,brightness,depth]=dFlows[j];
-      const radius=r*(1.30+band*.37+width*.39+energy*.19);
+      const radius=r*(1.21+band*.41+width*.48+energy*.26);
       const angle=phase*tau+voiceTime*(.35+band*.075+depth*.12);
       const across=Math.cos(angle),rise=Math.sin(angle);
       const px=across*radius*(1.38+band*.12), py=rise*radius*.57;
       if(rise<.04&&Math.hypot(px,py)<r*.99)continue;
       const wobble=Math.sin(angle*4+width*8-voiceTime*1.15)*(2.3+energy*5)*scale;
       const gx=x+px*c-(py+wobble)*s, gy=y+px*s+(py+wobble)*c;
-      const trail=(.65+brightness*1.65+energy*2.7)*scale;
+      const trail=(.76+brightness*2.18+energy*3.4)*scale;
       ctx.moveTo(gx,gy);
       ctx.lineTo(gx+(-rise*c-across*s*.41)*trail,gy+(-rise*s+across*c*.41)*trail);
     }
@@ -8850,7 +8864,7 @@ function paintDust(width, height, theme, signal, status, elapsed, quality, reduc
   dEnergy += (voice-dEnergy)*damping;
   if (!reduce) {
     dTime += elapsed * (1.16 + dEnergy * 1.85) / 1000;
-    dSpin += elapsed * (.16 + dEnergy * .43) / 1000;
+    dSpin += elapsed * (.30 + dEnergy * .63) / 1000;
   }
   const energy = reduce ? 0 : dEnergy;
   const compact = quality === "eco" || width < 640;
@@ -9713,7 +9727,7 @@ window.__zoha109Fix={composerReserveRow:true,latestFullAboveComposer:true,stopDo
 window.__zoha109Test={version:"zoha109",composerReserve:true,chatLatestVisible:true,stopMicCentre:true};
 })();
 </script>
-<style id="zoha127-controls">
+<style id="zoha128-controls">
 /* The D artwork has no baked-in microphone. Keep the real control readable at rest. */
 html body:not(.zoha-chat-open) #z55 .z55-controls {
   opacity:1!important; visibility:visible!important; pointer-events:auto!important;
@@ -9740,7 +9754,7 @@ html body[data-z55-state="speaking"] #z55 #z55MicSlot :is(#micBtn,#zohaMicBtn) {
   box-shadow:0 0 28px rgba(var(--z70-rgb,153,204,255),.55)!important;
 }
 </style>
-<style id="zoha127-chat">
+<style id="zoha128-chat">
 html body.zoha-chat-open #historySheet:not([hidden]) {
   top:auto!important; bottom:max(76px,env(safe-area-inset-bottom) + 68px)!important;
   left:14px!important; right:auto!important; width:min(450px,calc(100vw - 28px))!important;
@@ -9787,7 +9801,7 @@ html body.zoha-chat-open #z55 #z55MicSlot :is(#micBtn,#zohaMicBtn) { visibility:
   new MutationObserver(focusComposer).observe(panel,{attributes:true,attributeFilter:["hidden"]});
 })();
 </script>
-<style id="zoha127-voice-align">
+<style id="zoha128-voice-align">
 html body #z55 #z55MicSlot{display:grid!important;place-items:center!important}
 html body #z55 #z55MicSlot :is(#micBtn,#zohaMicBtn){margin:0!important}
 </style>
