@@ -1,10 +1,10 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "11.8",
-  "laptop_sha256": "229db714d61c64ad12270738bcd4ff2accc85cfe08d345ca9443ab7db96dee04",
+  "laptop_version": "11.9",
+  "laptop_sha256": "2a93df3b6aaa66998d47bc35c992f82a9882307855d4e2e31bae84291411e434",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha116",
-  "notes": "Approved Galaxy D art with a spinning central Moon and fixed Z."
+  "website_version": "zoha117",
+  "notes": "All three Moon themes rendered with moving voice-reactive dust particles."
 }
