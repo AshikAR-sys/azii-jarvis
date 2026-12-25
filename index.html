@@ -5121,63 +5121,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
       + '<section><h2>Enga services</h2><div class="grid">'+cards+'</div></section>'
       + '<section><h2>Yen engala choose pannanum?</h2><div class="note">✓ Friendly customer support<br>✓ Quality-ku mukkiyam<br>✓ Fair & clear guidance<br>✓ '+(biz.place?bizEsc(biz.place)+' makkaluku easy-a reach aagalam':'Easy-a contact pannalam')+'</div></section>'
       + '<section><h2>Visit / Contact</h2><div class="note"><b>'+bizEsc(biz.name)+'</b>'+(biz.place?'<br>'+bizEsc(biz.place):'')+(biz.phone?'<br>'+bizEsc(biz.phone):'<br>Phone / address / timing owner confirm panna apram add pannalam.')+'</div>'+contact+'</section></main>'
-      + '<footer>'+bizEsc(biz.name)+' · '+bizEsc(biz.type)+'<br><small>Demo website preview — final details business owner confirm pannina apram publish pannalam.</small></footer>
-<style>/* zoha64: exact orb crop only, baked HUD illa, real overlay once */
-#z55 .z55-bg{inset:auto!important;left:8%!important;top:0!important;width:84%!important;height:90%!important;
- object-fit:contain!important;object-position:50% 50%!important;z-index:0}
-#z59Nebula{z-index:1!important}#z55Canvas{z-index:2!important}
-#z64Sat{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;
- transition:transform .5s ease;transform-origin:50% 45%}
-body[data-z55-state="speaking"] #z64Sat{transform:scaleX(1.34) scaleY(1.05)}
-body[data-z55-state="listening"] #z64Sat{transform:scaleX(1.18) scaleY(1.02)}
-body[data-z55-state="thinking"] #z64Sat,body[data-z55-state="working"] #z64Sat{transform:scaleX(1.26) scaleY(1.03)}
-#z63Z{z-index:5!important;font-weight:800!important;animation:z64Zglow 2.6s ease-in-out infinite!important}
-@keyframes z64Zglow{0%,100%{opacity:.78;text-shadow:0 0 10px rgba(245,197,107,.55),0 0 30px rgba(245,197,107,.3)}
- 22%{opacity:1;text-shadow:0 0 24px rgba(245,197,107,.95),0 0 64px rgba(245,197,107,.65),0 0 110px rgba(245,197,107,.35)}
- 45%{opacity:.85;text-shadow:0 0 14px rgba(245,197,107,.6),0 0 40px rgba(245,197,107,.35)}
- 68%{opacity:1;text-shadow:0 0 26px rgba(245,197,107,1),0 0 72px rgba(245,197,107,.7),0 0 120px rgba(245,197,107,.4)}}
-html[data-identity="aurora"] #z63Z{animation-name:z64ZglowB!important;font-style:normal!important}
-@keyframes z64ZglowB{0%,100%{opacity:.8;text-shadow:0 0 12px rgba(56,189,248,.6),0 0 34px rgba(56,189,248,.35)}
- 25%{opacity:1;text-shadow:0 0 26px rgba(56,189,248,1),0 0 70px rgba(56,189,248,.7),0 0 120px rgba(56,189,248,.4)}
- 50%{opacity:.86;text-shadow:0 0 16px rgba(56,189,248,.65),0 0 44px rgba(56,189,248,.4)}
- 75%{opacity:1;text-shadow:0 0 28px rgba(56,189,248,1),0 0 78px rgba(56,189,248,.75)}}
-html[data-identity="bloom"] #z63Z{animation-name:z64ZglowR!important}
-@keyframes z64ZglowR{0%,100%{opacity:.8;text-shadow:0 0 12px rgba(253,164,175,.6),0 0 34px rgba(253,164,175,.35)}
- 25%{opacity:1;text-shadow:0 0 26px rgba(253,164,175,1),0 0 70px rgba(253,164,175,.7),0 0 120px rgba(253,164,175,.4)}
- 50%{opacity:.86;text-shadow:0 0 16px rgba(253,164,175,.65),0 0 44px rgba(253,164,175,.4)}
- 75%{opacity:1;text-shadow:0 0 28px rgba(253,164,175,1),0 0 78px rgba(253,164,175,.75)}}
-body[data-z55-state="speaking"] #z63Z{opacity:1} /* Z stable, glow continue */
-#z55 .z55-left,#z55 .z55-right{z-index:6}
-</style>
-<script>/* zoha64 satellites + rings continuous rotate, Z stable */
-(function(){var stage=document.querySelector("#z55 .z55-stage");if(!stage)return;
-var cv=document.createElement("canvas");cv.id="z64Sat";cv.setAttribute("aria-hidden","true");
-var z=document.getElementById("z63Z");stage.insertBefore(cv,z||null);
-var ctx=cv.getContext("2d");
-var COL={aurora:["#7dd3fc","#e0f2fe"],bloom:["#fda4af","#fff1f2"],orbit:["#f5c56b","#fff7e0"]};
-function draw(now){requestAnimationFrame(draw);if(document.hidden)return;
- var W=stage.clientWidth,H=stage.clientHeight;if(!W)return;
- if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
- ctx.clearRect(0,0,W,H);
- var id=document.documentElement.getAttribute("data-identity")||"orbit";
- var cols=COL[id]||COL.orbit,s=document.body.dataset.z55State||"idle";
- var CX=W*.5,CY=H*.45,R=Math.min(W,H)*.335;
- var sp=s==="speaking"?3.4:s==="listening"?2.2:(s==="thinking"||s==="working")?2.6:1.8;
- ctx.globalCompositeOperation="lighter";
- for(var k=0;k<3;k++){var tilt=-.42+k*.3,rx=R*(1.22+k*.16),ry=R*(.44+k*.11);
-  ctx.beginPath();ctx.ellipse(CX,CY,rx,ry,tilt,0,6.283);
-  ctx.strokeStyle=cols[0];ctx.globalAlpha=.28;ctx.lineWidth=1;
-  ctx.setLineDash([2,8]);ctx.lineDashOffset=-now/(16-k*3)*sp;ctx.stroke();ctx.setLineDash([]);
-  for(var j=0;j<3;j++){var a=now/(1500+k*550)*sp*(k%2?-1:1)+j*2.094+k;
-   var ex=Math.cos(a)*rx,ey=Math.sin(a)*ry;
-   var x=CX+ex*Math.cos(tilt)-ey*Math.sin(tilt),y=CY+ex*Math.sin(tilt)+ey*Math.cos(tilt);
-   var r=j===0?3.2:2;ctx.globalAlpha=.95;ctx.fillStyle=cols[1];
-   ctx.shadowColor=cols[0];ctx.shadowBlur=14;
-   ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.fill();ctx.shadowBlur=0;}}
- ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";}
-requestAnimationFrame(draw);})();
-</script>
-</body></html>';
+      + '<footer>'+bizEsc(biz.name)+' · '+bizEsc(biz.type)+'<br><small>Demo website preview — final details business owner confirm pannina apram publish pannalam.</small></footer></body></html>';
   }
   function bizShareDraft(biz){
     return "Vanakkam, naan Ashik. Unga " + biz.name + " (" + biz.type + (biz.place ? ", " + biz.place : "") + ") business-ku oru sample premium website preview ready panniruken. "
