@@ -1,10 +1,10 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "11.5",
-  "laptop_sha256": "e7baa3271b9f8ae0b02563272b008d32369a716f603b2d117fab44af0be252e4",
+  "laptop_version": "11.6",
+  "laptop_sha256": "99f41974c6e788b0bad85e89d89dc7501db88588fadbdb078747b515939587dd",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha113",
-  "notes": "Blue, Rose and Gold particle clouds, voice response motion and improved Tanglish intent context."
+  "website_version": "zoha114",
+  "notes": "Voice transcription selection, complete mic alternatives, clearer question/action routing and Windows recent conversation memory; three dust themes."
 }
