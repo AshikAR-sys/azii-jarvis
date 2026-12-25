@@ -1,10 +1,10 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "10.9",
-  "laptop_sha256": "808bed1dce3fd83789ae7340af1e16c148ee6e0d548f5d2d44328da2e417624e",
+  "laptop_version": "11.0",
+  "laptop_sha256": "32b4e07d96cdae19bf541159f17615e9df0ffd01b7389b2a771db1039f6a54a1",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha100",
-  "notes": "zoha100: baked waveform removed from theme images, all waveform sources hidden idle, live narrow voice-only above mic, dock glass no empty row, chat header solid, TEAM Run clear; only slow rings+Z shine+voice; PersonaPlex-style cloud, NOCA ideas."
+  "website_version": "zoha101",
+  "notes": "zoha101: idle bars zero theme101, dock single-row glass colored dots, idle rings discernible, TEAM previous results scroll, no identity spam, chat first bubble clear; voice agent only."
 }
