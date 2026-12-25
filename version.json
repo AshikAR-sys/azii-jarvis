@@ -2,9 +2,9 @@
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
   "laptop_version": "10.0",
-  "laptop_sha256": "8607417855863e74a3573bfdd5b63c51a9cef0e17fe0e601278a6a3d7fbe5bd0",
+  "laptop_sha256": "8521d9d72a60e32fdb18c59f8ea11a7a7b43290cdd5d6098163420be9a49d4cc",
   "versionCode": 44,
   "versionName": "5.3",
   "website_version": "zoha91",
-  "notes": "zoha91 glossy minimum exact: mic consistent all themes no disc/clip, composer clear of dock, Play clear of label, theme-switch TTS debounced + Play retry, Z stable no lag."
+  "notes": "zoha91 glossy minimum exact 3 images: reel particles gather/respond voice only, no face; mic consistent no disc/clip, composer clear dock, Play clear label, theme TTS debounced, Z stable no lag."
 }

@@ -8285,16 +8285,18 @@ function sprite(col){if(_sprites[col])return _sprites[col];
  gr.addColorStop(0,"rgba(255,255,255,1)");gr.addColorStop(.18,col);
  gr.addColorStop(.45,col+"66");gr.addColorStop(1,col+"00");
  g.fillStyle=gr;g.fillRect(0,0,64,64);_sprites[col]=c;return c;}
-var angle=0,frames=0,lastDraw=0,expand=1,expandVel=0,assemble=1,assembleT0=0,animT=0;
+var angle=0,frames=0,lastDraw=0,expand=1,expandVel=0,assemble=1,assembleFrom=0.6,assembleT0=0,animT=0;
 var pulses=[],prevState=state(),rafOn=false,frameDts=[],tier="balanced",freqData=null;
 function period(st){if(reduced)return 28000;
  return st==="speaking"?14000:st==="listening"?16000:st==="thinking"?20000:st==="working"?16000:48000; /* zoha91 idle very slow */}
 function pulse(kind){pulses.push({t0:performance.now(),kind:kind||"complete"});if(pulses.length>8)pulses.shift();}
 window.__zoha91Pulse=pulse;window.__zoha86Pulse=pulse;
-function wake(){assemble=0.6;assembleT0=performance.now();pulse("wake");} /* single subtle pulse */
+function wake(){assemble=assembleFrom=0.6;assembleT0=performance.now();pulse("wake");} /* reel: particles gather, no face */
+function gather(){assemble=assembleFrom=0.84;assembleT0=performance.now();} /* voice start: particles gather then respond to amp */
 function onState(st){if(st===prevState)return;var was=prevState;prevState=st;
  if((was==="sleep"||was==="sleeping")&&st!=="sleep"&&st!=="sleeping")wake();
  if(st==="entrance")wake();
+ if((st==="listening"||st==="speaking")&&was!=="listening"&&was!=="speaking")gather();
  if(was==="working"&&st==="idle")pulse("complete");
  if(st!=="sleep"&&st!=="sleeping")start();}
 try{new MutationObserver(function(){onState(state());}).observe(document.body,{attributes:true,attributeFilter:["data-z55-state"]});}catch(e){}
@@ -8335,7 +8337,7 @@ function draw(now){
  expandVel+=((target-expand)*(active?.10:.045)-expandVel*(active?.20:.16));expand+=expandVel;
  if((st==="sleep"||st==="sleeping")&&expand<0.58){
   window.__zoha91Spin={version:"zoha91",angle:angle,frames:frames,state:st,suspended:true,expand:expand,theme:tid(),kind:kind,zStable:true,canvasId:"zoha91Canvas"};return;}
- if(assemble<1){var p=Math.min(1,(now-assembleT0)/900);assemble=0.6+0.4*(1-Math.pow(1-p,3));}
+ if(assemble<1){var p=Math.min(1,(now-assembleT0)/900);assemble=assembleFrom+(1-assembleFrom)*(1-Math.pow(1-p,3));}
  var scale=expand*assemble,CX=W*.5,CY=H*.46;
  var spreadX=kind==="solar"?scale:1+(scale-1)*1.5;
  var spreadY=kind==="solar"?scale:1+(scale-1)*.55;
