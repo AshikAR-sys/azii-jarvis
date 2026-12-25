@@ -7,13 +7,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha68" />
+<meta name="azii-version" content="zoha69" />
 <meta name="theme-color" content="#150826" />
 
 
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha68"){q.set("v","zoha68");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha69"){q.set("v","zoha69");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -26,12 +26,12 @@ var st=localStorage.getItem("jarvis_style");
 if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.setAttribute("data-style",st);
 }catch(e){}})();
 </script>
-<link rel="icon" type="image/png" href="/api/icon?v=zoha68" />
+<link rel="icon" type="image/png" href="/api/icon?v=zoha69" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Azii Zoha" />
-<link rel="apple-touch-icon" href="/api/icon?v=zoha68" />
+<link rel="apple-touch-icon" href="/api/icon?v=zoha69" />
 <title>Azii Zoha</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1435,7 +1435,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
 </style></head>
 <body>
 <button id="briefBtn" type="button" aria-expanded="false" aria-controls="briefSheet" aria-label="Morning Brief dashboard open pannu"><span class="sun" aria-hidden="true">☀</span><span>Morning Brief</span></button>
-<button id="installDesktopBtn" type="button" aria-label="Install Azii Zoha to Desktop"><span class="dl">⬇</span><span>Install to Desktop</span></button>
+<button id="installDesktopBtn" type="button" aria-label="Install Azii Zoha for Windows"><span class="dl">⬇</span><span>Install for Windows</span></button>
 
 <div class="ambient" aria-hidden="true"></div>
 <canvas id="starCanvas" aria-hidden="true"></canvas>
@@ -7221,25 +7221,23 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
 <script>
 (function(){
 var deferred=null,btn=document.getElementById("installDesktopBtn");
+var dialog=document.createElement("dialog");
+dialog.style.cssText="color:#f2f5ff;background:#101724;border:1px solid #627c9b;border-radius:20px;padding:24px;width:min(420px,calc(100vw - 32px));max-height:90vh;box-shadow:0 25px 90px #000a;font:15px/1.55 system-ui";
+dialog.innerHTML='<h2 style="margin:0 0 10px;font-size:22px">Install Azii Zoha</h2><p>Install the web app in Chrome or Edge. Website updates load automatically when you reopen it.</p><button type="button" id="zohaInstallWeb" style="display:block;width:100%;padding:12px;border-radius:10px;background:#c2e6ff;color:#101724;border:0;font-weight:700">Install web app</button><p id="zohaInstallStatus" role="status" style="font-size:13px"></p><hr style="opacity:.25"><p style="font-size:13px">Need local Windows commands? Download the separate native desktop package.</p><button type="button" id="zohaInstallNative" style="width:100%;padding:10px;border:1px solid #627c9b;border-radius:10px;background:transparent;color:inherit">Download native desktop ZIP</button><button type="button" id="zohaInstallClose" style="margin-top:12px;padding:8px;background:transparent;color:inherit;border:0">Close</button>';
+document.body.appendChild(dialog);
+var web=dialog.querySelector("#zohaInstallWeb"), native=dialog.querySelector("#zohaInstallNative"), status=dialog.querySelector("#zohaInstallStatus");
+function standalone(){return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}
+function updateInstall(){web.disabled=standalone();web.textContent=standalone()?"Web app installed":"Install web app";if(standalone())status.textContent="You are already using the installed app."}
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;});
-window.addEventListener("appinstalled",function(){deferred=null;if(btn)btn.querySelector("span:last-child").textContent="Installed ✓";});
+window.addEventListener("appinstalled",function(){deferred=null;web.disabled=true;web.textContent="Installed";status.textContent="Azii Zoha was installed.";});
 try{ initCloudLocalTelegram(); }catch(e){}
-if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(function(){});}
-  try{ updateConnUI(); setTimeout(flushQueue,1800); }catch(e){}
-function downloadZip(){
-  btn.disabled=true;btn.querySelector("span:last-child").textContent="Downloading…";
-  fetch("https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64").then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(t){
-    var bin=atob(t.replace(/\s/g,"")),bytes=new Uint8Array(bin.length);
-    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([bytes],{type:"application/zip"}));a.download="Azii-Zoha-Laptop.zip";document.body.appendChild(a);a.click();a.remove();
-    btn.querySelector("span:last-child").textContent="Downloaded ✓";
-    alert("Azii Zoha desktop app download aayiduchu Ashik. D: drive-la unzip panni start.bat double-click pannu.");
-  }).catch(function(){btn.querySelector("span:last-child").textContent="Install to Desktop";alert("Download mudiyala Ashik. Chrome menu ⋮ → Install Azii Zoha / Add to Home screen try pannu.");}).finally(function(){btn.disabled=false;});
-}
-btn.addEventListener("click",function(){
-  if(deferred){deferred.prompt();deferred.userChoice.then(function(c){if(c.outcome!=="accepted")downloadZip();deferred=null;});}
-  else downloadZip();
-});
+if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js",{updateViaCache:"none"}).catch(function(){});}
+try{ updateConnUI(); setTimeout(flushQueue,1800); }catch(e){}
+btn.addEventListener("click",function(){updateInstall();if(!dialog.open)dialog.showModal()});
+dialog.querySelector("#zohaInstallClose").onclick=function(){dialog.close()};
+web.onclick=async function(){if(!deferred){status.textContent="In Chrome: use the install icon in the address bar or menu → Cast, save and share → Install page as app. In Edge: menu → Apps → Install this site as an app.";return}try{var prompt=deferred;deferred=null;await prompt.prompt();var result=await prompt.userChoice;status.textContent=result.outcome==="accepted"?"Install accepted.":"Install cancelled."}catch(e){status.textContent="Use the browser menu to install this site."}};
+native.onclick=async function(){native.disabled=true;status.textContent="Downloading native package…";try{var m=await fetch("/version.json",{cache:"no-store"});if(!m.ok)throw Error("Manifest");var info=await m.json();var expected="https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64";if(info.laptop_url!==expected||!/^[a-f0-9]{64}$/.test(info.laptop_sha256))throw Error("Invalid release");var r=await fetch(expected,{cache:"no-store"});if(!r.ok)throw Error("Download");var bin=atob((await r.text()).replace(/\s/g,"")),bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));var digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),n=>n.toString(16).padStart(2,"0")).join("");if(digest!==info.laptop_sha256)throw Error("Checksum mismatch");var a=document.createElement("a");var url=URL.createObjectURL(new Blob([bytes],{type:"application/zip"}));a.href=url;a.download="Azii-Zoha-Laptop-v"+info.laptop_version+".zip";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);status.textContent="Downloaded. Extract the ZIP and open start.bat."}catch(e){status.textContent="Download unavailable or checksum mismatch. Try again later."}finally{native.disabled=false}};
+
 })();
 </script>
 
