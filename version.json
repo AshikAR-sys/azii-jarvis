@@ -1,10 +1,10 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "10.0",
-  "laptop_sha256": "8521d9d72a60e32fdb18c59f8ea11a7a7b43290cdd5d6098163420be9a49d4cc",
+  "laptop_version": "10.1",
+  "laptop_sha256": "1ff5464c2d9b136b0b2ee6ac99362d4819c327aedf9ecf22423fd696b4751b5a",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha91",
-  "notes": "zoha91 glossy minimum exact 3 images: reel particles gather/respond voice only, no face; mic consistent no disc/clip, composer clear dock, Play clear label, theme TTS debounced, Z stable no lag."
+  "website_version": "zoha92",
+  "notes": "zoha92: Electric Blue baked mic fully raised/unclipped (aurora object-position 96%, hotspot aligned, no dark disc); theme-switch TTS guarded voices-present + wider cancel/retry gaps, no synthesis-failed; minimum glossy exact 3 images, reel voice particles only, Z stable."
 }
