@@ -1,10 +1,10 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "10.4",
-  "laptop_sha256": "4337e2b420df92dd2469d31f1ed2c0bb5b54bf1c21a61fd8c6ffeb9428c00a50",
+  "laptop_version": "10.5",
+  "laptop_sha256": "d4473a90e8d160296a7b765269c642fc2e1575f3045ae71fdb86855384dfae68",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha95",
-  "notes": "zoha95: correct animations only Z stable shine slow rings/orbit voice expand/glow/waveform subtle petals/aurora/gold; excess particles/disc/duplicate waveform/over-animation removed; PersonaPlex-style cloud only, NOCA ideas only; exact glossy."
+  "website_version": "zoha96",
+  "notes": "zoha96: correct animations only; Rose/Gold mic unclipped, dock clear STOP/waveform voice states, chat latest fully visible, TEAM Run/board inside panel + provider 502 retry/reviewer fallback; PersonaPlex-style cloud only, NOCA ideas only; exact glossy."
 }
