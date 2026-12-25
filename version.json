@@ -5,6 +5,6 @@
   "laptop_sha256": "cc42a7509ca503c7bff4e3955c2219256ca2779618e99e9ad413d715c5bb4198",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha109",
-  "notes": "zoha109 composer reserve row: chat panel max-height leaves composer row + gap, latest reply full above composer. STOP/dock pass kept. Talk-only voice agent, exact themes, correct animations."
+  "website_version": "zoha110",
+  "notes": "zoha110: owner voice gate restored, selected speech language respected, voice final-only, saved keys retained, provider failure visible, duplicate UI polling reduced; existing native v11.2 and APK v5.3 unchanged."
 }
