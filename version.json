@@ -1,10 +1,10 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "9.5",
-  "laptop_sha256": "a125840f5e30e30b08aed648652a59fe9c9ffce2707698795e5bfb257fae8cc0",
+  "laptop_version": "9.6",
+  "laptop_sha256": "ba34c4545a615551738e1464229315d426a5ece7cfdb6950d02283e0b70f6a32",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha86",
-  "notes": "zoha86 region animation: Z stable glow/shine only, Rose wide aurora+petals, Electric S-aurora+rings opposite, Gold circular solar plasma/flares+rings, voice spread along paths/gold circular expand, spring return idle."
+  "website_version": "zoha87",
+  "notes": "zoha87 no-lag: dead hidden canvas loops killed, idle30/active60fps, DPR cap 1.25/1.5/1, per-particle shadow removed, adaptive eco at avg>20/p95>34, sleep RAF stops. Visual lock/Z stable/region animation preserved."
 }
