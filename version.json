@@ -1,10 +1,10 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "12.0",
-  "laptop_sha256": "9f576e1cf85e53ba0afcef839af3f73ecb82879fa75a27906f19043bc0ead116",
+  "laptop_version": "12.1",
+  "laptop_sha256": "784bb144aa2128cf587282b93d3f2394661158b1be2ce9f18d3cf6cca3d0d3b8",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha118",
-  "notes": "Original Galaxy D, Rose D and Tech D artwork animated with rotating lunar terrain and a voice-reactive Z."
+  "website_version": "zoha119",
+  "notes": "Sharper original D panels, smoother edges and softer animated dust grain."
 }
