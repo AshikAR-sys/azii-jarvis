@@ -7,13 +7,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha80" />
+<meta name="azii-version" content="zoha81" />
 <meta name="theme-color" content="#150826" />
 
 
 <script>
 (function(){try{
-if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha80"){q.set("v","zoha80");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
+if(location.protocol.indexOf("http")===0){var q=new URLSearchParams(location.search);if(q.get("v")!=="zoha81"){q.set("v","zoha81");location.replace(location.pathname+"?"+q.toString()+location.hash);return;}}
 }catch(e){}})();
 </script>
 <script>
@@ -8696,6 +8696,78 @@ setInterval(function(){var bg=document.getElementById("z55Bg");
 window.__zoha80Test={version:"zoha80",fullViewport:true,objectFit:"cover",inset:false,
  dockCoversMic:false,statusOverlapsMic:false,voiceOffClearsSpeaking:true,dedupeIdentity:true,
  spinAllThemes:true,exact:true};
+})();
+</script>
+<style>/* zoha81 ELEGANT SPIN: kill weird disc flip/wobble/flatten.
+   Old stacked spin canvases + scaleX fighting removed. Exact image/Z stable.
+   Only ONE orbital layer: rings/satellites/particles/petals glide on ellipses. */
+#z75Rot,#z78Fx,#z66Sat,#z59Nebula,#z55Canvas{display:none!important;transform:none!important;animation:none!important}
+#z55 .z55-bg{transform:scale(1)!important;animation:none!important;filter:none!important}
+#z81Orbit{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:7!important;pointer-events:none!important;transform:none!important;contain:strict}
+body.z79-suspended #z81Orbit{opacity:0!important}
+@media(prefers-reduced-motion:reduce){#z81Orbit{display:none!important}}
+</style>
+<script>/* zoha81 single cinematic orbital spin, depth fade, voice-wide radii (no canvas stretch) */
+(function(){"use strict";
+var stage=document.querySelector("#z55 .z55-stage");if(!stage)return;
+var cv=document.createElement("canvas");cv.id="z81Orbit";cv.setAttribute("aria-hidden","true");stage.appendChild(cv);
+var ctx=cv.getContext("2d");
+var THEME={aurora:{col:"#7dd3fc",col2:"#a78bfa",tilt:-0.12,petal:false},
+ bloom:{col:"#fda4af",col2:"#f9a8b8",tilt:-0.20,petal:true},
+ orbit:{col:"#f5c56b",col2:"#ffe9c9",tilt:-0.16,petal:false}};
+function tid(){var i=document.documentElement.getAttribute("data-identity")||"orbit";return THEME[i]?i:"orbit";}
+/* deterministic particles: ring 0/1/2, angle, size, speed factor */
+var parts=[],seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+for(var i=0;i<90;i++)parts.push({ring:i%3,a:rnd()*6.283,s:.75+rnd()*.5,z:.4+rnd()*.6});
+var sats=[];for(var k=0;k<3;k++)for(var j=0;j<2;j++)sats.push({ring:k,a:j*3.14+k*1.05});
+var angle=0,last=0,wide=1,wideTarget=1,frame=0;
+function draw(now){requestAnimationFrame(draw);
+ var gate=window.__zohaOrbitPerf==="eco"?50:window.__zohaOrbitPerf==="ultra"?16:33;
+ if(document.hidden||document.body.classList.contains("z79-suspended")||now-last<gate)return;
+ var dt=Math.min(80,now-(frame||now));frame=now;last=now;
+ var W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;
+ var dpr=Math.min(window.__zohaOrbitPerf==="eco"?1:1.5,window.devicePixelRatio||1);
+ if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=W*dpr;cv.height=H*dpr;}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ var t=THEME[tid()],st=document.body.dataset.z55State||"idle";
+ var amp=window.__zoha77Amp||window.__zoha75Amp||0;
+ /* slow-medium cinematic: full orbit ~44s idle, ~30s listening, ~26s speaking */
+ var period=st==="speaking"?26000:st==="listening"?30000:st==="thinking"?22000:44000;
+ angle+=(6.283*dt/period);
+ wideTarget=st==="speaking"?1.10+amp*.10:st==="listening"?1.06+amp*.12:st==="thinking"?1.05:1;
+ wide+=(wideTarget-wide)*.045; /* smooth return, no snap/wobble */
+ var CX=W*.5,CY=H*.46,RX=Math.min(W*.405,H*.72)*wide,RY=Math.min(H*.295,W*.185)*(1+(wide-1)*.35);
+ var rings=[{rx:.84,ry:.84,dir:1,alpha:.34},{rx:.96,ry:.98,dir:-1,alpha:.26},{rx:1.08,ry:1.13,dir:1,alpha:.18}];
+ ctx.globalCompositeOperation="lighter";ctx.lineCap="round";
+ function pos(ring,a){var r=rings[ring],ex=Math.cos(a)*RX*r.rx,ey=Math.sin(a)*RY*r.ry;
+  return{x:CX+ex*Math.cos(t.tilt)-ey*Math.sin(t.tilt),
+         y:CY+ex*Math.sin(t.tilt)+ey*Math.cos(t.tilt),
+         depth:(Math.sin(a)+1)/2};} /* 0 back, 1 front */
+ function drawP(p,isSat){var r=rings[p.ring],a=p.a+angle*r.dir*(isSat?1:p.s);
+  var q=pos(p.ring,a),d=q.depth;
+  if(isSat){ctx.globalAlpha=.35+d*.65;ctx.fillStyle="#fff";ctx.shadowColor=t.col;ctx.shadowBlur=4+d*8;
+   ctx.beginPath();ctx.arc(q.x,q.y,1.6+d*2.4,0,6.283);ctx.fill();ctx.shadowBlur=0;}
+  else if(t.petal&&p.ring===1){ctx.save();ctx.translate(q.x,q.y);ctx.rotate(a+t.tilt);
+   ctx.globalAlpha=.18+d*.55;ctx.fillStyle=t.col2;
+   ctx.beginPath();ctx.ellipse(0,0,(4+p.z*5)*(.6+d*.6),(2+p.z*2)*(.6+d*.6),0,0,6.283);ctx.fill();ctx.restore();}
+  else{ctx.globalAlpha=.10+d*.55;ctx.fillStyle=p.ring===1?t.col2:t.col;
+   ctx.beginPath();ctx.arc(q.x,q.y,(.7+p.z*1.4)*(.55+d*.7),0,6.283);ctx.fill();}}
+ /* back half -> rings -> front half = real depth, no flip */
+ parts.filter(function(p){return pos(p.ring,p.a+angle*rings[p.ring].dir*p.s).depth<.5;}).forEach(function(p){drawP(p,false);});
+ sats.filter(function(p){return pos(p.ring,p.a+angle*rings[p.ring].dir).depth<.5;}).forEach(function(p){drawP(p,true);});
+ rings.forEach(function(r,k){ctx.beginPath();
+  ctx.ellipse(CX,CY,RX*r.rx,RY*r.ry,t.tilt,0,6.283);
+  ctx.strokeStyle=k===1?t.col2:t.col;ctx.globalAlpha=r.alpha;ctx.lineWidth=1;
+  ctx.setLineDash([2,14]);ctx.lineDashOffset=-angle*46*r.dir;ctx.stroke();ctx.setLineDash([]);});
+ parts.filter(function(p){return pos(p.ring,p.a+angle*rings[p.ring].dir*p.s).depth>=.5;}).forEach(function(p){drawP(p,false);});
+ sats.filter(function(p){return pos(p.ring,p.a+angle*rings[p.ring].dir).depth>=.5;}).forEach(function(p){drawP(p,true);});
+ ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";
+ window.__zoha81Spin={angle:angle,wide:wide,period:period,theme:tid()};}
+requestAnimationFrame(draw);
+window.__zoha81Test={version:"zoha81",singleOrbitLayer:true,oldSpinCanvasesHidden:true,
+ discFlip:false,wobble:false,flatten:false,wholeImageRotation:false,zStable:true,
+ exactImageStable:true,depthFade:true,allThemes:["aurora","bloom","orbit"],
+ idleOrbitSeconds:44,noLagAdaptive:true};
 })();
 </script>
 </body>

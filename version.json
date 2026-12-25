@@ -1,10 +1,10 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "8.9",
-  "laptop_sha256": "f33bb51c411a7540a3e2cde75b0fce1c29784292534228214dbfd2116bda7351",
+  "laptop_version": "9.0",
+  "laptop_sha256": "9798732a1813c4064be67fe09fe1bfaed5686934848f2c36d6172e1924556daa",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha80",
-  "notes": "zoha80 live fail fix: exact image full-viewport cover no inset, baked ghosts cleaned, dock/status off mic, Voice OFF clears speaking, dedupe Identity. Spin+adaptive perf+super female voice preserved."
+  "website_version": "zoha81",
+  "notes": "zoha81 elegant spin: single orbital layer, no disc flip/wobble/flatten, exact image/Z stable, depth fade, cinematic slow-medium, voice-wide radii, adaptive no-lag."
 }
