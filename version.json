@@ -1,10 +1,10 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "8.6",
-  "laptop_sha256": "84082b94cd0ab15d66a506005341dcf483205d5df4aca1bb3bb27a37ec5e432a",
+  "laptop_version": "8.7",
+  "laptop_sha256": "2a736d0a6df4b47ddb70289ec318ddc925cbe7645ec2d7a610cfca09bd7af394",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha77",
-  "notes": "zoha77 root fix: zoha76 block moved out of main JS string; chat/Enter/theme dots/voice/mic restored; pink .72 aurora .50 gold .62; bottom rectangle removed."
+  "website_version": "zoha78",
+  "notes": "zoha78 exact image interface: 3 speaking-wide images full-viewport scale 1.00, aligned overlay animation, transparent mic hotspot, discreet dock, overlap/voice-off fixes."
 }
