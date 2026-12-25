@@ -1,10 +1,10 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "9.1",
-  "laptop_sha256": "dc541700716db72f67a699538eeb1976fe0e79b9a6611e6f44df710d497dc7d5",
+  "laptop_version": "9.2",
+  "laptop_sha256": "405b2370db2aec6c5f346410dfcec048ce9fde60918b23c00549fb8843f6a12f",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha82",
-  "notes": "zoha82 exact cover full viewport, cleaned baked HUD no ghosts, only rings/orbit/aurora particles spin perceptible 18s, dock/mic in viewport, page 100dvh no scroll, chat stacking, dedupe, Voice OFF immediate, waveform visible."
+  "website_version": "zoha83",
+  "notes": "zoha83 cache-kill: fixed stale zoha81 head redirect + zoha35 PWA start causing old error/format; SW kill-switch/unregister/cache clear; visible zoha83; exact full viewport; rings/orbit/aurora only spin."
 }
