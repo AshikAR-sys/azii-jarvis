@@ -1,10 +1,10 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "10.1",
-  "laptop_sha256": "1ff5464c2d9b136b0b2ee6ac99362d4819c327aedf9ecf22423fd696b4751b5a",
+  "laptop_version": "10.2",
+  "laptop_sha256": "c8f674b78407620e87cec1fb7005da7d1de0030189d7f549ddd05d196955bd41",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha92",
-  "notes": "zoha92: Electric Blue baked mic fully raised/unclipped (aurora object-position 96%, hotspot aligned, no dark disc); theme-switch TTS guarded voices-present + wider cancel/retry gaps, no synthesis-failed; minimum glossy exact 3 images, reel voice particles only, Z stable."
+  "website_version": "zoha93",
+  "notes": "zoha93: mic hotspot over baked mic no second disc, narrow waveform pill above mic, chat/TEAM below weather, chat reply dedupe fix + no bubble clip, Voice OFF clears listening; exact minimum glossy reel voice."
 }

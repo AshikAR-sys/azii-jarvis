@@ -7,13 +7,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha92" />
+<meta name="azii-version" content="zoha93" />
 <meta name="theme-color" content="#150826" />
 
 
-<script>/* zoha92 cache kill: old SW/PWA/local layout must not resurrect old format */
+<script>/* zoha93 cache kill: old SW/PWA/local layout must not resurrect old format */
 (function(){try{
-var V="zoha92";
+var V="zoha93";
 ["zoha_compact","zoha_holo_desk","__z59","jarvis_theme"].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
 if(location.protocol.indexOf("http")===0){
  var q=new URLSearchParams(location.search);
@@ -37,12 +37,12 @@ var st=localStorage.getItem("jarvis_style");
 if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.setAttribute("data-style",st);
 }catch(e){}})();
 </script>
-<link rel="icon" type="image/png" href="/api/icon?v=zoha92" />
-<link rel="manifest" href="/manifest.webmanifest?v=zoha92" />
+<link rel="icon" type="image/png" href="/api/icon?v=zoha93" />
+<link rel="manifest" href="/manifest.webmanifest?v=zoha93" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Azii Zoha" />
-<link rel="apple-touch-icon" href="/api/icon?v=zoha92" />
+<link rel="apple-touch-icon" href="/api/icon?v=zoha93" />
 <title>Azii Zoha</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2658,7 +2658,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
       if(wakePhase==="barge"){ stopWakeRecognition(); wakePhase="wake"; }
       if(onDone){ onDone(); return; }
       if(wakeEnabled && convoActive && typeof convoListen==="function"){ convoListen(); } else if(wakeEnabled && (wakePhase === "wake" || wakePhase === "barge")){ wakePhase="wake"; startWakeRecognition("wake"); }
-      else if(!listening && !busy) idleStatus();
+      else if(!busy) idleStatus();
     }
     function speakChunk(idx, attempt){
       if(mySeq !== ttsSeq || finished) return;
@@ -2866,14 +2866,14 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
     try{ localStorage.setItem(LS.identity, id); }catch(e){}
     if(announce){
       logStep("ok", "Identity maathiten: " + IDENTITIES[id].name);
-      /* zoha92: rapid theme switch-la ovvoru reply-um TTS cancel panni synthesis-failed
+      /* zoha93: rapid theme switch-la ovvoru reply-um TTS cancel panni synthesis-failed
          aachu; last theme mattum 550ms apram pesu, naduvula switch-na pazhasu cancel */
-      clearTimeout(window.__zoha92ThemeTts);
-      window.__zoha92ThemeTts=setTimeout(function(){
+      clearTimeout(window.__zoha93ThemeTts);
+      window.__zoha93ThemeTts=setTimeout(function(){
         if(currentIdentity!==id) return;
         var hasVoices=false;
         try{ hasVoices=("speechSynthesis" in window) && (window.speechSynthesis.getVoices()||[]).length>0; }catch(e){}
-        /* zoha92: voices illadha browser-la theme TTS synthesis-failed log varum;
+        /* zoha93: voices illadha browser-la theme TTS synthesis-failed log varum;
            appadi-na text/caption mattum, fail log illa. Voices irundha pesum. */
         reply(IDENTITIES[id].say + " Customize-la marupadiyum maathikalam.", { speak:hasVoices });
       },280);
@@ -6121,7 +6121,7 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
   voiceToggle.addEventListener("click", function(){
     setVoice(!voiceOn);
     if(voiceOn) speak("Seri Ashik, voice reply on panniten. Ippo Tanglish-la pesuven.");
-    else if(!listening && !busy) idleStatus();
+    else if(!busy) idleStatus();
   });
   langSelect.addEventListener("change", function(){
     try{ localStorage.setItem(LS.lang, langSelect.value); }catch(e){}
@@ -7723,7 +7723,7 @@ function draw(now){
   wctx.fillRect(x2,15-hh/2,2.4,hh);}
  wctx.globalAlpha=1;
 }
-function loop(now){raf=0;return; /* zoha92 waveform in clean renderer */
+function loop(now){raf=0;return; /* zoha93 waveform in clean renderer */
  var gap=66;if(now-last<gap){raf=requestAnimationFrame(loop);return;}
  last=now;draw(now);
  raf=requestAnimationFrame(loop);}
@@ -7803,7 +7803,7 @@ body.zoha-chat-open #z55ChatSlot,body.zoha-chat-open #z63StyleBtn{opacity:1!impo
  body.zoha-chat-open #historySheet{bottom:78px!important;max-height:48dvh!important}
  body.zoha-chat-open #historySheet .chat{max-height:calc(48dvh - 72px)!important}}
 </style>
-<script>/* zoha92: chat handlers kept, sat canvas deleted */
+<script>/* zoha93: chat handlers kept, sat canvas deleted */
 (function(){
 /* CHAT: history above input together */
  var chatBtn=document.getElementById("historyBtn");
@@ -8007,7 +8007,7 @@ body:not(.zoha-chat-open) .sheet.open{z-index:400!important;max-height:calc(100d
 })();
 </script>
 
-<style>/* zoha92 CLEAN consolidated layer (replaces zoha74-81 patch stack).
+<style>/* zoha93 CLEAN consolidated layer (replaces zoha74-81 patch stack).
    Exact image stable; only rings/orbit/aurora spin in zoha82 layer below. */
 *,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 #z75Voice,#z75VoiceSet{height:40px;padding:0 13px;border-radius:10px;border:1px solid rgba(var(--z70-rgb),.45);background:rgba(var(--z70-rgb),.1);color:var(--z70-ink);font:600 12px system-ui;cursor:pointer;white-space:nowrap}
@@ -8021,7 +8021,7 @@ body[data-z55-state="speaking"] #z75Speak{display:block}
 #z77Search{width:100%;margin:8px 0;box-sizing:border-box}
 body.z79-suspended *,body.z79-suspended *::before,body.z79-suspended *::after{animation-play-state:paused!important;transition:none!important}
 </style>
-<script>/* zoha92 clean: voice toggle/play/pill, waveform+mic amp (NO bg transform),
+<script>/* zoha93 clean: voice toggle/play/pill, waveform+mic amp (NO bg transform),
    shortcuts/tools/search, adaptive perf governor. Female voice order preserved. */
 (function(){"use strict";
 var vt=document.getElementById("voiceToggle");
@@ -8051,7 +8051,7 @@ play.onclick=function(){if(!lastReply||!("speechSynthesis" in window))return;
    else document.body.dataset.z55State="idle";};
   if(speechSynthesis.paused)speechSynthesis.resume();
   speechSynthesis.speak(u);}catch(e){if(attempt<1)setTimeout(function(){go(1);},300);else document.body.dataset.z55State="idle";}}
- /* zoha92: cancel pannitu udane speak panna synthesis-failed varum; gap vittu pesu */
+ /* zoha93: cancel pannitu udane speak panna synthesis-failed varum; gap vittu pesu */
  try{speechSynthesis.cancel();}catch(e){}
  setTimeout(function(){go(0);},240);};
 /* waveform + real mic amp; image NEVER transformed */
@@ -8111,8 +8111,8 @@ document.addEventListener("visibilitychange",suspend);
 try{new MutationObserver(suspend).observe(document.body,{attributes:true,attributeFilter:["data-z55-state"]});}catch(e){}
 suspend();
 window.__zoha79Perf=function(){var avg=frames.length?frames.reduce(function(a,b){return a+b;},0)/frames.length:0;
- return{version:"zoha92",mode:mode,effective:eff,avgFrameMs:Math.round(avg*10)/10,fps:avg?Math.round(1000/avg):0,samples:frames.length,suspended:document.body.classList.contains("z79-suspended")};}
-window.__zoha92Clean={removedPatchStack:"zoha74-81",voiceOrder:["Pallavi","Neerja","Veena","Heera"],tanglishOnly:true,bgTransform:false};
+ return{version:"zoha93",mode:mode,effective:eff,avgFrameMs:Math.round(avg*10)/10,fps:avg?Math.round(1000/avg):0,samples:frames.length,suspended:document.body.classList.contains("z79-suspended")};}
+window.__zoha93Clean={removedPatchStack:"zoha74-81",voiceOrder:["Pallavi","Neerja","Veena","Heera"],tanglishOnly:true,bgTransform:false};
 })();
 </script>
 <style>/* zoha82 ROOT FIX: exact image full viewport, cleaned baked HUD, dock in viewport,
@@ -8190,10 +8190,11 @@ function enforceVoice(){var on=voiceOn();
  document.body.classList.toggle("z82-voice-off",!on);
  document.body.classList.toggle("z78-voice-off",!on);
  if(!on){if(window.speechSynthesis)speechSynthesis.cancel();
-  if(document.body.dataset.z55State==="speaking"){document.body.dataset.z55State="idle";
+  if(document.body.dataset.z55State==="speaking"||document.body.dataset.z55State==="listening"){document.body.dataset.z55State="idle";
    var c=document.getElementById("z55Caption");if(c)c.textContent="Voice OFF Ashik — text-la pesalam";}
+  var mb=document.getElementById("micBtn");if(mb)mb.classList.remove("listening");
   ["z75Wave","z75Speak","z75Play"].forEach(function(i){var e=document.getElementById(i);
-   if(e){e.style.setProperty("display","none","important");e.style.setProperty("opacity","0","important");}});}
+   if(e){e.style.removeProperty("display");e.style.removeProperty("opacity");e.style.removeProperty("visibility");}});}
  else{["z75Wave"].forEach(function(i){var e=document.getElementById(i);
    if(e){e.style.removeProperty("display");e.style.removeProperty("opacity");}});}}
 document.addEventListener("click",function(e){
@@ -8209,7 +8210,7 @@ function dedupe(){var chat=document.getElementById("chat");if(!chat)return;
  chat.querySelectorAll(".msg").forEach(function(m){
   var t=(m.textContent||"").replace(/\s+/g," ").trim().toLowerCase();if(!t)return;
   var key=t.slice(0,180);
-  if(t===prev||(seen[key]&&/identity|rose cosmos|electric blue|champagne gold|aurora z|bloom|theme|vanakkam|hi zoha|ready ashik/.test(t))){m.remove();}
+  if(seen[key]&&m!==chat.lastElementChild&&/identity maathiten|theme.*ready|rose cosmos ready|electric blue ready|champagne gold ready/.test(t)){m.remove();}
   else{seen[key]=1;prev=t;}});}
 var chatEl=document.getElementById("chat");
 if(chatEl){try{new MutationObserver(dedupe).observe(chatEl,{childList:true});}catch(e){}dedupe();}
@@ -8220,10 +8221,12 @@ setInterval(function(){exact();
   if(r.bottom>innerHeight||r.top<0){dock.style.setProperty("bottom","10px","important");
    dock.style.setProperty("top","auto","important");dock.style.setProperty("transform","none","important");}}
  var st=document.body.dataset.z55State||"idle",w=document.getElementById("z75Wave");
- if(w&&voiceOn()&&(st==="listening"||st==="speaking")&&!document.body.classList.contains("zoha-chat-open")){
+ var teamEl=document.getElementById("z67Team"),panel=document.body.classList.contains("zoha-chat-open")||(teamEl&&teamEl.classList.contains("open"));
+ if(w&&voiceOn()&&(st==="listening"||st==="speaking")&&!panel){
   w.style.setProperty("display","block","important");
   w.style.setProperty("opacity","1","important");
   w.style.setProperty("visibility","visible","important");}
+ else if(w){w.style.removeProperty("display");w.style.removeProperty("opacity");w.style.removeProperty("visibility");}
  dedupe();},500);
 window.__zoha82Test={version:"zoha82",exactFullViewport:true,objectFit:"cover",cleanedBakedHud:true,
  spinOnlyRingsOrbitParticles:true,imageStable:true,zStable:true,hudStable:true,micStable:true,
@@ -8231,7 +8234,7 @@ window.__zoha82Test={version:"zoha82",exactFullViewport:true,objectFit:"cover",c
  chatStacking:true,dedupeGreeting:true,voiceOffImmediate:true,waveformVisible:true,themes:SRC};
 })();
 </script>
-<style>/* zoha92 final format guard */
+<style>/* zoha93 final format guard */
 html,body,.app{width:100dvw!important;max-width:none!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;overflow:hidden!important}
 body.zoha-chat-open #z70Dock{opacity:.92!important;z-index:440!important;max-width:min(340px,calc(100vw - 20px))!important}
 body.zoha-chat-open #historySheet{bottom:252px!important;z-index:460!important}
@@ -8242,28 +8245,28 @@ body.zoha-chat-open .lower{bottom:168px!important;z-index:470!important}
 body[data-z55-state="listening"] #z75Wave,body[data-z55-state="speaking"] #z75Wave{opacity:1!important;visibility:visible!important;display:block!important}
 #z86Version{position:fixed;right:10px;bottom:8px;z-index:9999;font:600 11px/1 Manrope,system-ui;color:rgba(255,255,255,.72);text-shadow:0 1px 8px #000;pointer-events:none;letter-spacing:.08em}
 </style>
-<div id="z86Version" aria-label="Version zoha92">zoha92</div>
-<script>window.__zoha92Test={version:"zoha92",cacheKill:true,swUnregister:true,pwaStart:"zoha92",visibleVersion:true,exactFullViewport:true,spinOnlyRingsOrbitAurora:true};</script>
+<div id="z86Version" aria-label="Version zoha93">zoha93</div>
+<script>window.__zoha93Test={version:"zoha93",cacheKill:true,swUnregister:true,pwaStart:"zoha93",visibleVersion:true,exactFullViewport:true,spinOnlyRingsOrbitAurora:true};</script>
 
 
 
 
-<style>/* zoha92 CLEAN REBUILD: one renderer only. Old UI/animation patch layers
+<style>/* zoha93 CLEAN REBUILD: one renderer only. Old UI/animation patch layers
    (z51 swirl, z59 nebula, z66 sat, z82 orbit, z84 orbit, z86 region) deleted.
    Exact 3 images full-viewport, baked HUD cleaned in image, real HUD above.
    Z stable glow/shine only. Gold solar / Electric S-aurora / Rose petals. */
-#zoha92Canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:25!important;pointer-events:none!important;display:block!important}
+#zoha93Canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:25!important;pointer-events:none!important;display:block!important}
 #z55Canvas,#z55Wave,#z63Z{display:none!important}
-body[data-z55-state="sleep"] #zoha92Canvas,body[data-z55-state="sleeping"] #zoha92Canvas{opacity:.35}
+body[data-z55-state="sleep"] #zoha93Canvas,body[data-z55-state="sleeping"] #zoha93Canvas{opacity:.35}
 </style>
-<script>/* zoha92 clean renderer (from scratch, single canvas, single RAF).
+<script>/* zoha93 clean renderer (from scratch, single canvas, single RAF).
    Region spec: black Z stable+shine; Rose wide aurora+petals; Electric
    S-aurora+rings opposite; Gold circular solar plasma+rings, not aurora.
    No lag: idle 30fps, active 60fps, eco 20fps, DPR cap, no per-particle
    shadow, adaptive tier by measured avg/p95, sleep RAF stops, hidden pause. */
 (function(){"use strict";
 var stage=document.querySelector("#z55 .z55-stage");if(!stage)return;
-var cv=document.createElement("canvas");cv.id="zoha92Canvas";
+var cv=document.createElement("canvas");cv.id="zoha93Canvas";
 cv.setAttribute("aria-hidden","true");stage.appendChild(cv);
 var ctx=cv.getContext("2d",{alpha:true});if(!ctx)return;
 var reduced=false;try{reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
@@ -8293,9 +8296,9 @@ function sprite(col){if(_sprites[col])return _sprites[col];
 var angle=0,frames=0,lastDraw=0,expand=1,expandVel=0,assemble=1,assembleFrom=0.6,assembleT0=0,animT=0;
 var pulses=[],prevState=state(),rafOn=false,frameDts=[],tier="balanced",freqData=null;
 function period(st){if(reduced)return 28000;
- return st==="speaking"?14000:st==="listening"?16000:st==="thinking"?20000:st==="working"?16000:48000; /* zoha92 idle very slow */}
+ return st==="speaking"?14000:st==="listening"?16000:st==="thinking"?20000:st==="working"?16000:48000; /* zoha93 idle very slow */}
 function pulse(kind){pulses.push({t0:performance.now(),kind:kind||"complete"});if(pulses.length>8)pulses.shift();}
-window.__zoha92Pulse=pulse;window.__zoha86Pulse=pulse;
+window.__zoha93Pulse=pulse;window.__zoha86Pulse=pulse;
 function wake(){assemble=assembleFrom=0.6;assembleT0=performance.now();pulse("wake");} /* reel: particles gather, no face */
 function gather(){assemble=assembleFrom=0.84;assembleT0=performance.now();} /* voice start: particles gather then respond to amp */
 function onState(st){if(st===prevState)return;var was=prevState;prevState=st;
@@ -8315,7 +8318,7 @@ function audio(){var an=window.__zoha86Analyser||null;
  return out;}
 function counts(){return tier==="eco"?{stars:14,flow:20,plasma:18,petals:5,dpr:1,gate:66}
  :tier==="ultra"?{stars:40,flow:60,plasma:56,petals:12,dpr:1.5,gate:50}
- :{stars:24,flow:36,plasma:32,petals:8,dpr:1.25,gate:66};} /* zoha92 minimum particles */
+ :{stars:24,flow:36,plasma:32,petals:8,dpr:1.25,gate:66};} /* zoha93 minimum particles */
 function draw(now){
  var st=state();onState(st);
  if((st==="sleep"||st==="sleeping")&&expand<0.58&&frames>10){rafOn=false;return;}
@@ -8324,7 +8327,7 @@ function draw(now){
  var C=counts(),gate=tier==="eco"?66:((st==="listening"||st==="speaking")?16:(st==="thinking"||st==="working")?33:66); /* idle 15fps subtle, voice 60fps */
  if(lastDraw&&now-lastDraw<gate)return;
  var dt=lastDraw?Math.min(250,now-lastDraw):16;
- var drawT0=performance.now(); /* zoha92 measure draw cost, not gate interval */
+ var drawT0=performance.now(); /* zoha93 measure draw cost, not gate interval */
  lastDraw=now;frames++;
  if(st!=="sleep"&&st!=="sleeping")angle+=6.283185307*dt/period(st);
  var active=(st==="listening"||st==="speaking"),act=active?1:(st==="thinking"||st==="working")?.45:.16;
@@ -8341,7 +8344,7 @@ function draw(now){
  else if(st==="sleep"||st==="sleeping")target=0.55;
  expandVel+=((target-expand)*(active?.10:.045)-expandVel*(active?.20:.16));expand+=expandVel;
  if((st==="sleep"||st==="sleeping")&&expand<0.58){
-  window.__zoha92Spin={version:"zoha92",angle:angle,frames:frames,state:st,suspended:true,expand:expand,theme:tid(),kind:kind,zStable:true,canvasId:"zoha92Canvas"};return;}
+  window.__zoha93Spin={version:"zoha93",angle:angle,frames:frames,state:st,suspended:true,expand:expand,theme:tid(),kind:kind,zStable:true,canvasId:"zoha93Canvas"};return;}
  if(assemble<1){var p=Math.min(1,(now-assembleT0)/900);assemble=assembleFrom+(1-assembleFrom)*(1-Math.pow(1-p,3));}
  var scale=expand*assemble,CX=W*.5,CY=H*.46;
  var spreadX=kind==="solar"?scale:1+(scale-1)*1.5;
@@ -8471,33 +8474,33 @@ function draw(now){
   else if(avg<4&&p95<8&&(navigator.hardwareConcurrency||4)>=6)tier="ultra";
   else if(avg<7)tier="balanced";
   var CC=counts();
-  window.__zoha92Perf={version:"zoha92",mode:tier,tier:tier,
+  window.__zoha93Perf={version:"zoha93",mode:tier,tier:tier,
    avgFrameMs:Math.round(avg*10)/10,p95FrameMs:Math.round(p95*10)/10,
    fps:gate?Math.round(1000/gate):0,drawMs:Math.round(avg*10)/10,targetFps:60,frames:frames,
    dpr:Math.min(CC.dpr,window.devicePixelRatio||1),
    particles:kind==="solar"?CC.plasma:CC.flow,stars:CC.stars,
    gateMs:gate,canvasMpx:Math.round(cv.width*cv.height/1e5)/10,
    singleRenderer:true,deadLoops:0,perParticleShadow:false};}
- window.__zoha92Spin={version:"zoha92",angle:angle,frames:frames,period:period(st),
+ window.__zoha93Spin={version:"zoha93",angle:angle,frames:frames,period:period(st),
   theme:tid(),kind:kind,state:st,expand:expand,assemble:assemble,
   reducedMotion:reduced,suspended:false,zStable:true,zGlowShineOnly:true,
   petals:kind==="rose",solarCircular:kind==="solar",amp:au.amp,low:au.low,
   mid:au.mid,high:au.high,realMic:au.real,
   speakingAudio:"tts-envelope-honest-no-real-amplitude",
-  perfMode:tier,canvasId:"zoha92Canvas",visible:true,act:act,animT:Math.round(animT),minimalIdle:!active,
+  perfMode:tier,canvasId:"zoha93Canvas",visible:true,act:act,animT:Math.round(animT),minimalIdle:!active,
   clientW:cv.clientWidth,clientH:cv.clientHeight};
 }
 function start(){if(!rafOn)requestAnimationFrame(draw);}
 start();
-window.__zoha92Test={version:"zoha92",cleanRebuild:true,singleRenderer:true,
+window.__zoha93Test={version:"zoha93",cleanRebuild:true,singleRenderer:true,
  oldPatchLayersDeleted:true,visualLock:true,exactThreeImages:true,
  goldSolar:true,electricSAurora:true,rosePetals:true,
  zStableGlowShineOnly:true,bakedValuesCleanedRealHud:true,noDuplicates:true,
- adaptivePerf:true,targetFps:60,canvasId:"zoha92Canvas",minimalIdle:true,idlePeriodMs:48000,idleGateMs:66,voiceReactiveExpand:true,noFakeListeningAmp:true};
+ adaptivePerf:true,targetFps:60,canvasId:"zoha93Canvas",minimalIdle:true,idlePeriodMs:48000,idleGateMs:66,voiceReactiveExpand:true,noFakeListeningAmp:true};
 })();
 </script>
 
-<style>/* zoha92 minor overlap fix: chat offset, caption pill, single baked mic */
+<style>/* zoha93 minor overlap fix: chat offset, caption pill, single baked mic */
 body.zoha-chat-open #historySheet{left:14px!important;right:auto!important;transform:none!important;top:33%!important;bottom:196px!important;width:min(400px,34vw)!important;z-index:460!important}
 body.zoha-chat-open .lower{left:14px!important;right:auto!important;transform:none!important;bottom:118px!important;width:min(400px,34vw)!important;z-index:470!important}
 html[data-identity] #z55 .z55-caption{bottom:19.8%!important;width:auto!important;max-width:min(620px,86vw)!important;padding:7px 16px!important;border-radius:999px!important;background:rgba(0,0,0,.58)!important;border:1px solid rgba(255,255,255,.14)!important;backdrop-filter:none!important;text-shadow:0 1px 6px #000!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
@@ -8512,7 +8515,7 @@ html[data-identity="bloom"] #z55 .z55-controls{bottom:8.0%!important}
 html[data-identity="orbit"] #z55 .z55-controls{bottom:10.8%!important}
 @media(max-width:900px){body.zoha-chat-open #historySheet{left:10px!important;top:22%!important;width:calc(100vw - 20px)!important;bottom:210px!important}body.zoha-chat-open .lower{left:10px!important;width:calc(100vw - 20px)!important;bottom:132px!important}}
 </style>
-<style>/* zoha92: mic disc/clip, caption contrast, chat header clip */
+<style>/* zoha93: mic disc/clip, caption contrast, chat header clip */
 #z55 .z55-controls{overflow:visible!important;background:transparent!important}
 #z55StopSlot:empty{display:none!important}
 #z55MicSlot button,#micBtn{width:clamp(54px,6.2dvh,68px)!important;height:clamp(54px,6.2dvh,68px)!important;background:transparent!important;background-color:transparent!important;border:1px solid transparent!important;box-shadow:none!important}
@@ -8531,7 +8534,7 @@ body.zoha-chat-open #historySheet .chat{order:3!important;padding:14px 4px 16px!
 body.zoha-chat-open #historySheet .chat .msg:first-child{margin-top:2px!important}
 </style>
 
-<style>/* zoha92 glossy neat premium + mic/chat/theme fixes (final layer) */
+<style>/* zoha93 glossy neat premium + mic/chat/theme fixes (final layer) */
 /* HUD glass pills, neat, no clutter */
 #z55 .z55-left,#z55 .z55-right{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 45%,rgba(0,0,0,.38))!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:18px!important;padding:14px 18px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.05),0 18px 44px rgba(0,0,0,.45)!important}
 #z55 .z55-right{padding:14px 16px!important}
@@ -8563,18 +8566,18 @@ body[data-z55-state="speaking"] #z55MicSlot button,body[data-z55-state="speaking
 #z55StopSlot button{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(60,8,16,.72))!important;border:1px solid rgba(255,190,190,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 12px 30px rgba(0,0,0,.5)!important}
 #z86Version{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(0,0,0,.55))!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:999px!important;padding:4px 9px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)!important}
 </style>
-<script>/* zoha92: preload exact themes so switch never shows old bg; chat scroll to latest fully */
+<script>/* zoha93: preload exact themes so switch never shows old bg; chat scroll to latest fully */
 (function(){"use strict";
 ["/api/theme82-aurora","/api/theme82-rose","/api/theme82-solar"].forEach(function(u){var im=new Image();im.decoding="async";im.src=u;if(im.decode)im.decode().catch(function(){});});
 function scrollLatest(){var c=document.querySelector("#historySheet .chat");if(c)c.scrollTop=c.scrollHeight;}
 document.addEventListener("click",function(e){if(e.target.closest("#historyBtn")){setTimeout(scrollLatest,80);setTimeout(scrollLatest,320);}},true);
 var chat=document.getElementById("chat");
 if(chat){try{new MutationObserver(function(){if(document.body.classList.contains("zoha-chat-open"))setTimeout(scrollLatest,30);}).observe(chat,{childList:true});}catch(e){}}
-window.__zoha92Glossy={glossyNeatPremium:true,micNoDarkDisc:true,micNeverClipped:true,chatLatestClear:true,themesPreloaded:true};
+window.__zoha93Glossy={glossyNeatPremium:true,micNoDarkDisc:true,micNeverClipped:true,chatLatestClear:true,themesPreloaded:true};
 })();
 </script>
 
-<style>/* zoha92: mic consistent/no disc/no clip, composer clear of dock, Play clear of label */
+<style>/* zoha93: mic consistent/no disc/no clip, composer clear of dock, Play clear of label */
 #z55 .z55-controls{height:60px!important;overflow:visible!important;background:transparent!important}
 html[data-identity="aurora"] #z55 .z55-controls{bottom:max(76px,9.2dvh)!important}
 html[data-identity="bloom"] #z55 .z55-controls{bottom:max(78px,9.4dvh)!important}
@@ -8597,11 +8600,11 @@ body.zoha-chat-open #z70Dock{max-height:180px!important;z-index:440!important}
 #z86Version{right:10px!important;bottom:8px!important}
 @media(max-width:900px){body.zoha-chat-open .lower{bottom:232px!important}body.zoha-chat-open #historySheet{bottom:310px!important;top:16%!important}}
 </style>
-<script>/* zoha92: theme-switch TTS debounce is in applyIdentity; Play retry guard */
-window.__zoha92Fix={micConsistentAllThemes:true,micNoDiscNoClip:true,composerClearOfDock:true,playClearOfLabel:true,themeSwitchTtsDebounced:true,minimumGlossyExact:true};
+<script>/* zoha93: theme-switch TTS debounce is in applyIdentity; Play retry guard */
+window.__zoha93Fix={micConsistentAllThemes:true,micNoDiscNoClip:true,composerClearOfDock:true,playClearOfLabel:true,themeSwitchTtsDebounced:true,minimumGlossyExact:true};
 </script>
 
-<style>/* zoha92: Electric Blue baked mic is lower in exact image than Rose/Gold;
+<style>/* zoha93: Electric Blue baked mic is lower in exact image than Rose/Gold;
    cover-crop clipped its disc at wide aspect. Shift ONLY aurora bg down-anchor
    (object-position 96%) so baked mic ring+glyph sit fully inside viewport,
    hotspot aligned over it, transparent, NO dark disc overlay ever. */
@@ -8613,9 +8616,86 @@ html[data-identity="aurora"] #z75Wave{bottom:calc(max(62px,7dvh) + 72px)!importa
 body[data-z55-state="listening"] #z55MicSlot button,body[data-z55-state="listening"] #micBtn{background:transparent!important;border-color:rgba(255,255,255,.8)!important;box-shadow:0 0 0 2px rgba(var(--z70-rgb),.55),0 0 22px 6px rgba(var(--z70-rgb),.55),inset 0 1px 0 rgba(255,255,255,.5)!important}
 body[data-z55-state="speaking"] #z55MicSlot button,body[data-z55-state="speaking"] #micBtn{background:transparent!important;border-color:rgba(255,255,255,.7)!important;box-shadow:0 0 0 2px rgba(var(--z70-rgb),.45),0 0 20px 6px rgba(var(--z70-rgb),.48),inset 0 1px 0 rgba(255,255,255,.45)!important}
 </style>
-<script>/* zoha92: theme-switch TTS guard is in applyIdentity (voices-present only,
+<script>/* zoha93: theme-switch TTS guard is in applyIdentity (voices-present only,
    short debounce inside click gesture); speak() cancel/retry gaps widened. */
-window.__zoha92Fix={blueMicFullyRaised:true,blueBakedMicUnclipped:true,micNoDarkDisc:true,themeSwitchTtsGuarded:true,minimumGlossyExact:true};
+window.__zoha93Fix={blueMicFullyRaised:true,blueBakedMicUnclipped:true,micNoDarkDisc:true,themeSwitchTtsGuarded:true,minimumGlossyExact:true};
+</script>
+
+<style>/* zoha93 thorough-fix geometry: hotspot exactly over baked mic (no second disc),
+   narrow waveform pill above mic, chat/TEAM left panels below weather HUD,
+   dock/composer/waveform never cross. Exact images/minimum glossy unchanged. */
+#z55 .z55-controls{height:132px!important;width:132px!important;overflow:visible!important;background:transparent!important}
+html[data-identity="aurora"] #z55 .z55-controls{bottom:22px!important}
+html[data-identity="bloom"] #z55 .z55-controls{bottom:10px!important}
+html[data-identity="orbit"] #z55 .z55-controls{bottom:32px!important}
+#z55MicSlot{display:block!important;width:132px!important;height:132px!important;background:transparent!important}
+#z55MicSlot button,#micBtn{width:132px!important;height:132px!important;min-width:132px!important;min-height:132px!important;border-radius:50%!important;background:transparent!important;background-color:transparent!important;background-image:none!important;border:1px solid transparent!important;box-shadow:none!important;color:transparent!important;outline:none!important}
+#z55MicSlot button svg,#micBtn svg{display:none!important;opacity:0!important}
+#z55MicSlot button:hover,#z55MicSlot button:focus,#z55MicSlot button:focus-visible,#z55MicSlot button:active,#micBtn:hover,#micBtn:focus,#micBtn:focus-visible,#micBtn:active{background:transparent!important;background-color:transparent!important;background-image:none!important;box-shadow:none!important;outline:none!important}
+body[data-z55-state="listening"] #z55MicSlot button,body[data-z55-state="listening"] #micBtn{background:transparent!important;border-color:transparent!important;box-shadow:0 0 34px 10px rgba(var(--z70-rgb),.55),0 0 78px 26px rgba(var(--z70-rgb),.30)!important}
+body[data-z55-state="speaking"] #z55MicSlot button,body[data-z55-state="speaking"] #micBtn{background:transparent!important;border-color:transparent!important;box-shadow:0 0 30px 8px rgba(var(--z70-rgb),.48),0 0 68px 22px rgba(var(--z70-rgb),.26)!important}
+#z55StopSlot{display:none!important}
+body[data-z55-state="speaking"] #z55StopSlot,body[data-z55-state="listening"] #z55StopSlot{display:block!important;position:absolute!important;right:calc(100% + 10px)!important;top:50%!important;transform:translateY(-50%)!important;width:38px!important;height:38px!important}
+#z55StopSlot button{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;padding:0!important;border-radius:50%!important;background:rgba(0,0,0,.28)!important;border:1px solid rgba(255,190,190,.65)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 18px rgba(255,120,140,.35)!important;color:#ffd7d7!important;font-size:0!important;display:grid!important;place-items:center!important}
+#z55StopSlot button svg{width:13px!important;height:13px!important;display:block!important;opacity:1!important}
+/* narrow glossy waveform pill: centre only, above mic, never dock/bottom/mic */
+#z75Wave{position:fixed!important;left:50%!important;transform:translateX(-50%)!important;width:min(280px,34vw)!important;height:26px!important;z-index:45!important;pointer-events:none!important;border-radius:999px!important;border:1px solid rgba(255,255,255,.18)!important;background:rgba(0,0,0,.42)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 28px rgba(0,0,0,.45)!important;opacity:0!important;visibility:hidden!important}
+html[data-identity="aurora"] #z75Wave{bottom:166px!important}
+html[data-identity="bloom"] #z75Wave{bottom:154px!important}
+html[data-identity="orbit"] #z75Wave{bottom:176px!important}
+body[data-z55-state="listening"] #z75Wave,body[data-z55-state="speaking"] #z75Wave{opacity:1!important;visibility:visible!important;display:block!important}
+html[data-identity="aurora"] #z55 .z55-caption{bottom:204px!important}
+html[data-identity="bloom"] #z55 .z55-caption{bottom:192px!important}
+html[data-identity="orbit"] #z55 .z55-caption{bottom:214px!important}
+/* dock compact 2 rows max, clear of centre mic */
+#z70Dock{left:10px!important;bottom:10px!important;max-width:min(560px,calc(100vw - 20px))!important;max-height:112px!important;z-index:440!important}
+body.zoha-chat-open #z70Dock{max-width:min(560px,calc(100vw - 20px))!important;max-height:112px!important}
+/* chat + TEAM: left panel below weather HUD, above composer/dock, Z/mic clear */
+body.zoha-chat-open #historySheet{left:14px!important;right:auto!important;transform:none!important;top:252px!important;bottom:196px!important;width:min(400px,34vw)!important;z-index:460!important}
+body.zoha-chat-open .lower{left:14px!important;right:auto!important;transform:none!important;bottom:126px!important;width:min(400px,34vw)!important;z-index:480!important}
+#z67Team{position:fixed!important;left:14px!important;right:auto!important;transform:none!important;top:252px!important;bottom:126px!important;width:min(400px,34vw)!important;max-height:none!important;overflow-y:auto!important;z-index:460!important;border-radius:22px!important;background:linear-gradient(165deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 40%,rgba(2,6,16,.90))!important;border:1px solid rgba(255,255,255,.20)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 28px 70px rgba(0,0,0,.62)!important;backdrop-filter:none!important}
+#z67Team.open{display:block!important}
+/* chat bubbles never flex-shrink/clip under search */
+body.zoha-chat-open #historySheet .chat{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;padding:18px 6px 24px!important;scroll-padding-top:18px!important;scroll-padding-bottom:24px!important}
+body.zoha-chat-open #historySheet .chat .msg{flex:none!important;flex-shrink:0!important}
+body.zoha-chat-open #z77Search{flex:none!important;margin:4px 2px 0!important}
+/* panels/voice-off: waveform/caption/pill/play/stop fully hidden, no inline override */
+body.zoha-chat-open #z75Wave,body.zoha-chat-open #z75Play,body.zoha-chat-open #z75Speak,
+body:has(#z67Team.open) #z75Wave,body:has(#z67Team.open) #z75Play,body:has(#z67Team.open) #z75Speak,body:has(#z67Team.open) #z55 .z55-caption,
+body.z82-voice-off #z75Wave,body.z82-voice-off #z75Speak,body.z82-voice-off #z75Play,body.z82-voice-off #z55StopSlot{display:none!important;opacity:0!important;visibility:hidden!important}
+body.z82-voice-off #z55MicSlot button,body.z82-voice-off #micBtn{box-shadow:none!important;border-color:transparent!important}
+@media(max-width:900px){
+ body.zoha-chat-open #historySheet{left:10px!important;top:210px!important;bottom:196px!important;width:calc(100vw - 20px)!important}
+ body.zoha-chat-open .lower{left:10px!important;bottom:126px!important;width:calc(100vw - 20px)!important}
+ #z67Team{left:10px!important;top:210px!important;bottom:126px!important;width:calc(100vw - 20px)!important}
+ #z70Dock{max-width:calc(100vw - 20px)!important}
+ #z75Wave{width:min(240px,62vw)!important}
+}
+</style>
+<script>/* zoha93: panel/voice-off waveform guard + chat latest fully visible */
+(function(){"use strict";
+function hideWave(){var w=document.getElementById("z75Wave");if(w){w.style.removeProperty("display");w.style.removeProperty("opacity");w.style.removeProperty("visibility");}}
+function scrollLatest(){var c=document.querySelector("#historySheet .chat");if(c)requestAnimationFrame(function(){c.scrollTop=c.scrollHeight;});}
+function panelOpen(){var t=document.getElementById("z67Team");return document.body.classList.contains("zoha-chat-open")||(t&&t.classList.contains("open"));}
+function guard(){if(panelOpen()||document.body.classList.contains("z82-voice-off"))hideWave();if(document.body.classList.contains("zoha-chat-open"))scrollLatest();}
+document.addEventListener("click",function(e){
+ if(e.target.closest("#historyBtn,#z67TeamBtn")){setTimeout(guard,60);setTimeout(guard,320);}
+ if(e.target.closest("#z75Voice,#z75VoiceSet,#voiceToggle"))setTimeout(function(){
+  var v=document.getElementById("voiceToggle");
+  if(v&&v.getAttribute("aria-checked")!=="true"){
+   document.body.classList.add("z82-voice-off");
+   if(document.body.dataset.z55State==="listening"||document.body.dataset.z55State==="speaking")document.body.dataset.z55State="idle";
+   var c=document.getElementById("z55Caption");if(c)c.textContent="Voice OFF Ashik — text-la pesalam";
+   var m=document.getElementById("micBtn");if(m)m.classList.remove("listening");
+   hideWave();
+  }},60);
+},true);
+var chat=document.getElementById("chat");
+if(chat){try{new MutationObserver(function(){if(document.body.classList.contains("zoha-chat-open"))setTimeout(scrollLatest,40);}).observe(chat,{childList:true});}catch(e){}}
+var team=document.getElementById("z67Team");
+if(team){try{new MutationObserver(guard).observe(team,{attributes:true,attributeFilter:["class"]});}catch(e){}}
+window.__zoha93Fix={micHotspotOverBakedMic:true,noSecondDisc:true,waveformNarrowPillAboveMic:true,chatTeamBelowWeather:true,chatReplyNotDeduped:true,voiceOffClearsListening:true,minimumGlossyExact:true};
+})();
 </script>
 </body>
 </html>
