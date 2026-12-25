@@ -1,10 +1,10 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "8.3",
-  "laptop_sha256": "d3d7266f8d7b9ba578c15c9cf5d5151cd18693c29fc929bfa3200d0da509c738",
+  "laptop_version": "8.4",
+  "laptop_sha256": "4c57bcc36e7c4b947f7a69255d8cc0e09ec2fc7af5a48d1b9b749231d2630520",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha74",
-  "notes": "Checklist P0: explicit owner enroll only (first click/toggle enroll illa), voice OFF no TTS mic release text usable, Enter busy queue pending no drop, free AI timeout/cancel/retry, key profile persistence + Windows DPAPI, exact speaking-wide Aurora/Rose/Solar themes animated Z stable. Native Windows unverified."
+  "website_version": "zoha75",
+  "notes": "Pink scale reference: Aurora/Solar shrink .80 match Rose, seamless feathered starfield HUD masks no rectangles, visible idle rotation rings/satellites/particles, chat layout no overlap/clip, clear Voice ON/OFF dock+settings, Play voice + speaking pill. P0 preserved."
 }
