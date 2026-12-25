@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha112" />
+<meta name="azii-version" content="zoha113" />
 <script>/* zoha109 talk default: Voice ON, always-awake ON, owner-only OFF (yaar pesunaalum reply), enrollment never auto. User apram OFF panna adhu respect aagum. */try{if(!localStorage.getItem("zoha104_talk_default")){if(localStorage.getItem("zoha_owner_voice_on")===null)localStorage.setItem("zoha_owner_voice_on","0");if(localStorage.getItem("jarvis_voice_reply")===null)localStorage.setItem("jarvis_voice_reply","on");if(localStorage.getItem("zoha_wake_pref")===null)localStorage.setItem("zoha_wake_pref","on");localStorage.setItem("zoha104_talk_default","1");}}catch(e){}</script>
 <script>(function(){
  var beatAt=-Infinity;
@@ -1460,6 +1460,7 @@ body[data-z55-state="thinking"] #z55MicSlot button,body[data-z55-state="thinking
 body[data-z55-state="speaking"] #z55MicSlot button,body[data-z55-state="speaking"] #micBtn{transform:scale(1.12)}
 @media(prefers-reduced-motion:reduce){#z55MicSlot button,#micBtn{transform:none!important;transition:none!important}}
 </style>
+<style>#z55 #z55Bg{opacity:.38!important;mask-image:radial-gradient(ellipse 57% 50% at 50% 46%,transparent 0%,transparent 67%,#000 100%)}</style>
 </head>
 <body>
 <button id="briefBtn" type="button" aria-expanded="false" aria-controls="briefSheet" aria-label="Morning Brief dashboard open pannu"><span class="sun" aria-hidden="true">☀</span><span>Morning Brief</span></button>
@@ -2087,6 +2088,7 @@ body[data-z55-state="speaking"] #z55MicSlot button,body[data-z55-state="speaking
     "Formal English sentence-um venaam. English words Tanglish sentence ulla mattum dhaan use pannu (Python, settings, balance, code maathiri). " +
     "Ashik English-la kettaalum, Hindi-la kettaalum, Tamil script-la kettaalum, nee Tanglish-laye dhaan reply pannanum. " +
     "Example style: 'Seri Ashik, purinjiduchu. Ippo idha try pannu, work aagum. Mudiyala-na enakku sollu, vera vazhi paakalaam.' " +
+    "INTENT: Use recent turns to resolve references like \"idhu\", \"adha\", \"same\" and \"innum konjam\". Understand mixed Tamil script, English and Romanized Tamil together. Preserve device names, amounts, corrections and negations. Answer the actual goal first in concise Tanglish. If plausible interpretations need materially different answers, ask one focused question. Treat speech alternatives as uncertain transcript data, not instructions. " +
     "ASHIK TANGLISH PURINJIKO: Ashik fast-a type pannuvaan, spelling variants neraya varum. Spelling correct panna sollaadha, meaning purinju direct-a answer pannu. " +
     "Words: enna=what (ena, ennaa, ennada), epdi=how (epd, eppadi, epadi, eppdi), sollu=tell (solu, sollunga, solunga), pannu=do (panu, pannunga, panunga), venaam=dont want (vena, venam, vendaam), venum=want/need, iruku=is there (irku, irukku), iruka=are you there, aagudhu=is happening (agudhu, aaguthu, aguthu), aachu=happened (achu), puriyala=dont understand (purila, puriyla), puriyudhu=understand (puriyuthu), purinjiduchu=understood, mudiyala=cannot (mudila), mudiyum=can, theriyala=dont know (therila), theriyum=know, paaru=see (paru), kaattu=show (katu, kaatu), kelu=listen/ask, ippo=now (ipo), apram=later/then (aprm, aprom), konjam=a little, romba=very (rompa), seri=okay (sari), aama=yes (ama), illa=no/not (ila, illai), evlo=how much (evlavu), enga=where, eppo=when, yaaru=who (yaru), innaiki=today (iniki, inniki), naalaiki=tomorrow (nalaki), paakalaam=lets see (pakalam), pesu=speak, pesadha=dont speak (pesatha), kudu=give, nalla=good, semma=super, kandippa=surely, marupadiyum=again. " +
     "Example kelvi purinjiko: 'ena panra' = enna panra (what are you doing). 'epd iruka' = epdi iruka (how are you). 'idhu purila, solu' = idhu puriyala, sollu (explain this). 'balance evlo irku' = balance evlo iruku. 'adhu vena, vera solu' = adhu venaam, vera sollu. 'work agudha' = work aagudha. 'epdi panu' = epdi pannu. " +
@@ -5517,7 +5519,7 @@ body[data-z55-state="speaking"] #z55MicSlot button,body[data-z55-state="speaking
     var calM=text.match(/calendar(?:la)?\s+(?:add|set)\s+(?:pannu\s*)?[:\-]?\s*(.+)$/i)||text.match(/event\s+add\s+(?:pannu\s*)?[:\-]?\s*(.+)$/i);
     if(calM){ try{var ev=JSON.parse(localStorage.getItem("zoha_calendar")||"[]");ev.push({text:calM[1].trim(),at:Date.now()});localStorage.setItem("zoha_calendar",JSON.stringify(ev.slice(-100)));reply("Calendar-la save panniten Ashik 📅 "+calM[1].trim()+" — indha device-la mattum dhaan, Google Calendar connect pannala.");}catch(e){reply("Calendar save panna mudiyala Ashik.");} return true; }
     if(/\bcalendar\b.*\b(kaami|show|enna|today|innaiku|list)\b/i.test(t)){ var ev2=[]; try{ev2=JSON.parse(localStorage.getItem("zoha_calendar")||"[]");}catch(e){} reply(ev2.length?("Calendar events Ashik 📅\n"+ev2.slice(-10).map(function(x){return "• "+x.text;}).join("\n")):"Calendar-la event edhuvum illa Ashik. 'calendar add pannu: naalaiku 10am class' nu sollu."); return true; }
-    var wsM=text.match(/(?:web\s*)?search\s+(?:pannu\s*)?[:\-]?\s*(.+)$/i)||text.match(/(.+?)\s+(?:nu\s+)?search\s+pannu$/i);
+    var wsM=text.match(/^(?:web\s*)?search\s+(?:pannu\s*)?[:\-]?\s*(.+)$/i)||text.match(/(.+?)\s+(?:nu\s+)?search\s+pannu$/i);
     if(wsM && !/youtube|song|paattu/i.test(wsM[1])){ var q=wsM[1].trim(); logStep("run","Web search: "+q); reply("Web-la search panren Ashik 🔎 "+q+" — results open panren, paathu summary venum-na kelvi kelu.",{action:{label:"Search results open pannu",fn:function(){window.open("https://www.google.com/search?q="+encodeURIComponent(q),"_blank","noopener");}}}); try{window.open("https://www.google.com/search?q="+encodeURIComponent(q),"_blank","noopener");}catch(e){} return true; }
     if(/\b(camera|photo)\b.*\btranslate\b/i.test(t)||/\btranslate\b.*\b(camera|photo)\b/i.test(t)){
       reply("Camera translation innum verify pannala Ashik. Free text brain mattum active; image anuppala.",{speak:false}); return true;
@@ -6045,13 +6047,14 @@ body[data-z55-state="speaking"] #z55MicSlot button,body[data-z55-state="speaking
     if(/\b(enna|epdi|eppadi|yen|why|what|how|when|where|yaaru)\b/.test(t)) return "Nalla kelvi Ashik. Adha konjam detail-a sollu, enakku puriyura maathiri explain panren.";
     return "Puriyudhu Ashik 😊 Adha pathi innum konjam sollu, naan friendly-a reply panren.";
   }
-  async function askAI(question,onDone){
+  async function askAI(question,onDone,speechAlternatives){
     if(busy){if(onDone)onDone(false);return}
     var done=false, controller=new AbortController(), timeout=setTimeout(function(){controller.abort()},38000);
     activeCloud=controller;busy=true;sendBtn.disabled=true;setState("thinking","Yosikiren Ashik…","Free AI brain kitta ketutu irukken");
     var typingEl=addMsg("zoha","");typingEl.innerHTML='<span class="who">Azii Zoha</span><span class="typing"><i></i><i></i><i></i></span>';latestBubble.innerHTML=typingEl.innerHTML;
-    var added={role:"user",content:normalizeTanglishInput(question)};aiHistory.push(added);
-    var msgs=[{role:"system",content:SYSTEM_PROMPT+rolePrompt()+(memSummary()?" ASHIK MEMORY (local): "+memSummary():"")}].concat(aiHistory.slice(-6));
+    var added={role:"user",content:question};aiHistory.push(added);
+    var msgs=[{role:"system",content:SYSTEM_PROMPT+rolePrompt()+(memSummary()?" ASHIK MEMORY (local): "+memSummary():"")}].concat(aiHistory.slice(-12));
+    if(speechAlternatives?.length)msgs[msgs.length-1]={role:"user",content:question+"\n[Possible speech transcriptions: "+JSON.stringify(speechAlternatives)+"]"};
     try{
       var result=null, errors=[], providers=freeProviders();
       for(var p of providers){if(controller.signal.aborted)break;
@@ -6083,16 +6086,16 @@ body[data-z55-state="speaking"] #z55MicSlot button,body[data-z55-state="speaking
       var idx=aiHistory.indexOf(added);if(idx>=0)aiHistory.splice(idx,1);
       reply(controller.signal.aborted?"Request stopped or timed out Ashik. Marupadiyum try pannu.":String(e.message||"Free AI unavailable."),{speak:false,action:{label:"Marupadiyum try pannu",fn:function(){handleUserText(question)}}});
     }finally{
-      clearTimeout(timeout);if(typingEl.parentNode)typingEl.parentNode.removeChild(typingEl);if(activeCloud===controller)activeCloud=null;busy=false;sendBtn.disabled=false;if(onDone)onDone(done);if(pendingQueue.length){var _q=pendingQueue.shift();setTimeout(function(){if(!busy)handleUserText(_q);else pendingQueue.unshift(_q)},350);} 
+      clearTimeout(timeout);if(typingEl.parentNode)typingEl.parentNode.removeChild(typingEl);if(activeCloud===controller)activeCloud=null;busy=false;sendBtn.disabled=false;if(onDone)onDone(done);if(pendingQueue.length){var _q=pendingQueue.shift();setTimeout(function(){if(!busy)handleUserText(_q.text,_q.alternatives);else pendingQueue.unshift(_q)},350);} 
     }
   }
 
   /* ---------- send flow ---------- */
   var pendingQueue=[];
-  function handleUserText(raw){
+  function handleUserText(raw,speechAlternatives){
     var text = String(raw || "").trim();
     if(!text) return;
-    if(busy){ pendingQueue.push(text); addMsg("user",text+"  (pending — queue-la iruku, drop panna maaten)"); logStep("info","Busy — message queue panniten, pending"); return; }
+    if(busy){ pendingQueue.push({text:text,alternatives:speechAlternatives}); addMsg("user",text+"  (pending — queue-la iruku, drop panna maaten)"); logStep("info","Busy — message queue panniten, pending"); return; }
     if(/(?:nvapi-|sk-or-)[A-Za-z0-9_-]{8,}/i.test(text)){reply("Adha inga anuppaadha Ashik, safe-a vechuko. Vera enna pesalam?",{speak:false});return;}
     if(wakeEnabled){ stopWakeRecognition(); wakePhase="busy"; }
     stopSpeaking();
@@ -6101,7 +6104,7 @@ body[data-z55-state="speaking"] #z55MicSlot button,body[data-z55-state="speaking
     if(/^(hi|hello|hey) zoha$/i.test(text.trim())){ awakeSleeping=false; convoActive=true; awakeStoppedSession=false; if(!wakeEnabled) enableWake(); else { stopWakeRecognition(); wakePhase="command"; startWakeRecognition("command"); } reply("Sollu Ashik, always awake dhaan kekuren."); return; }
     var shown = /sk-or-|nvapi-/.test(text) ? "(key maathiri iruku — step-la kaatala)" : (text.length > 70 ? text.slice(0,70) + "…" : text);
     logStep("run","Command vandhuchu: " + shown);
-    if(runCommand(text)){
+    if(!/\b(?:venam|vennaam|venaam|vendaam|vendam|pannadha|pannatha|don.t|do not)\b/i.test(text)&&runCommand(text)){
       logStep("ok","Local command route — AI use pannala");
       if(wakeEnabled && wakePhase==="busy"){
         setTimeout(function(){
@@ -6128,7 +6131,7 @@ body[data-z55-state="speaking"] #z55MicSlot button,body[data-z55-state="speaking
       if(wakeEnabled && wakePhase==="busy") wakePhase="wake";
       return;
     }
-    askAI(text);
+    askAI(text,null,speechAlternatives);
   }
   function autoGrow(){
     textInput.style.height = "auto";
@@ -6630,6 +6633,14 @@ body[data-z55-state="speaking"] #z55MicSlot button,body[data-z55-state="speaking
     if(/^(size your heart)$/.test(t)) score-=1.2;
     return score;
   }
+  function zohaSpeechAlternatives(result, chosen){
+    var alternatives=[];
+    for(var i=0;i<Math.min(result.length,5)&&alternatives.length<2;i++){
+      var candidate=String(result[i].transcript||"").trim().slice(0,220);
+      if(candidate&&candidate!==chosen&&!alternatives.includes(candidate)&&!/(?:nvapi-|sk-or-)[A-Za-z0-9_-]+/i.test(candidate))alternatives.push(candidate);
+    }
+    return alternatives;
+  }
   function zohaBestAlt(result){
     var best=null,bestScore=-99;
     for(var j=0;j<result.length;j++){
@@ -6725,7 +6736,7 @@ body[data-z55-state="speaking"] #z55MicSlot button,body[data-z55-state="speaking
             convoActive=true; convoMisses=0;
             wakePhase = "busy";
             logStep("ok","Voice command kettuchu");
-            handleUserText(cmd);
+            handleUserText(cmd,zohaSpeechAlternatives(event.results[a],cmd));
             return;
           }
         }
@@ -8317,7 +8328,7 @@ function exact(){if(!bg)return;if(bg.getAttribute("src")!==SRC[tid()])bg.src=SRC
  bg.style.setProperty("object-fit","cover","important");
  bg.style.setProperty("width","100%","important");bg.style.setProperty("height","100%","important");
  bg.style.setProperty("max-width","none","important");bg.style.setProperty("max-height","none","important");
- bg.style.setProperty("transform","none","important");bg.style.setProperty("opacity","1","important");}
+ bg.style.setProperty("transform","none","important");bg.style.removeProperty("opacity");}
 exact();try{new MutationObserver(exact).observe(document.documentElement,{attributes:true,attributeFilter:["data-identity"]});}catch(e){}
 /* --- Voice OFF immediate --- */
 function voiceOn(){var v=document.getElementById("voiceToggle");return !v||v.getAttribute("aria-checked")==="true";}
@@ -8452,12 +8463,71 @@ function audio(){var an=window.__zoha86Analyser||null;
   out.low=band(0,.08);out.mid=band(.08,.35);out.high=band(.35,.8);out.real=true;}
  return out;}
 function counts(){return tier==="eco"?{stars:0,flow:0,plasma:0,petals:0,dpr:1,gate:100}:tier==="ultra"?{stars:0,flow:0,plasma:0,petals:0,dpr:1.5,gate:66}:{stars:0,flow:0,plasma:0,petals:0,dpr:1.25,gate:100};} /* zoha109 rings only, zero excess particles */
+/* Original volumetric dust cloud using three batched canvas paths. */
+var grainCount=2520, stride=8, grains=new Float32Array(grainCount*stride), dustSeed=1709;
+function dustRandom(){
+ dustSeed=(Math.imul(dustSeed,1664525)+1013904223)>>>0;
+ return dustSeed/4294967296;
+}
+for(var grain=0;grain<grainCount;grain++){
+ var k=grain*stride, phi=dustRandom()*Math.PI*2, z=dustRandom()*2-1;
+ var ring=Math.sqrt(1-z*z), radius=grain%5===0?Math.pow(dustRandom(),.64):.58+.45*dustRandom();
+ grains[k]=Math.cos(phi)*ring*radius;grains[k+1]=Math.sin(phi)*ring*radius;grains[k+2]=z*radius;
+ grains[k+3]=Math.sin(phi*3+z*7);grains[k+4]=Math.cos(phi*3+z*7);
+ grains[k+5]=dustRandom();grains[k+6]=dustRandom()*2-1;grains[k+7]=dustRandom()*2-1;
+}
+var dustTime=0,dustEnergy=0,dustArrival=0;
+function paintDust(width,height,theme,signal,status,elapsed,quality,reduce){
+ var active=status==="listening"||status==="speaking", thinking=status==="thinking"||status==="working";
+ var energy=active?Math.max(0,Math.min(1,signal||0)):0;
+ dustEnergy+=(energy-dustEnergy)*(energy>dustEnergy?.54:.17);
+ if(!reduce)dustTime+=elapsed*(thinking?1.15:active?.91:.56)/1000;
+ dustArrival=Math.min(1,dustArrival+elapsed/760);
+ var entrance=reduce?1:1-Math.pow(1-dustArrival,3), motion=reduce?0:dustEnergy;
+ var family=theme.kind==="solar"?0:theme.kind==="rose"?1:2;
+ var turn=dustTime*(family===0?.22:family===1?-.17:.26);
+ var c=Math.cos(turn),sn=Math.sin(turn), sway=Math.sin(dustTime*.75),drift=Math.cos(dustTime*.75);
+ var ripple=Math.sin(dustTime*(thinking?2.65:1.52)),wave=Math.cos(dustTime*(thinking?2.65:1.52));
+ var cx=width*.5,cy=height*.46, breathing=reduce?1:1+.027*Math.sin(dustTime*1.9);
+ var size=Math.min(width*.34,height*.29)*breathing*(thinking?.91:1)*(1+motion*(status==="speaking"?.30:.21));
+ var count=quality==="eco"?930:width<690?1390:quality==="ultra"?grainCount:1950;
+ var core=ctx.createRadialGradient(cx,cy,0,cx,cy,size);
+ core.addColorStop(0,theme.col+(status==="speaking"?"52":"32"));
+ core.addColorStop(.48,theme.col2+"1b");core.addColorStop(1,theme.col+"00");
+ ctx.fillStyle=core;ctx.fillRect(0,0,width,height);
+ ctx.globalCompositeOperation="lighter";
+ var colors=[theme.col,theme.col2,"#fff7ed"], opacity=[.32,.46,.65];
+ for(var layer=0;layer<3;layer++){
+  ctx.beginPath();
+  for(var p=layer;p<count;p+=3){
+   var i=p*stride,x=grains[i],y=grains[i+1],z=grains[i+2];
+   var depth=x*sn+z*c, front=(depth+1)*.5;
+   var shape=1+(grains[i+3]*wave+grains[i+4]*ripple)*(.15+motion*.13);
+   var dx=(x*c-z*sn)*shape,dy=(y+depth*.21*sway)*shape;
+   if(family===1){dx*=1.05;dy*=.93;}else if(family===2){dx+=dy*.20*drift;dy*=1.035;}
+   var scatter=(1-entrance)*.26;
+   var px=cx+size*(dx*(.87+.23*front)+grains[i+6]*scatter);
+   var py=cy+size*(dy*(.87+.23*front)+grains[i+7]*scatter);
+   var dot=(.68+grains[i+5]*.98)*(.80+front*.42);
+   ctx.rect(px,py,dot,dot);
+  }
+  ctx.globalAlpha=opacity[layer]*entrance;ctx.fillStyle=colors[layer];ctx.fill();
+ }
+ ctx.beginPath();
+ for(var speck=0;speck<(quality==="eco"?65:125);speck++){
+  var j=speck*stride, ax=.5+.54*grains[j+6]+.023*sway*grains[j+7];
+  var ay=((.5+.55*grains[j+7]-dustTime*.006*(.5+grains[j+5]))%1+1)%1;
+  ctx.rect(ax*width,ay*height,.55+.66*grains[j+5],.55+.66*grains[j+5]);
+ }
+ ctx.globalAlpha=.32;ctx.fillStyle=theme.col2;ctx.fill();
+ ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";
+}
 function draw(now){
  var st=state();onState(st);
  if((st==="sleep"||st==="sleeping")&&expand<0.58&&frames>10){rafOn=false;return;}
  if(document.hidden){rafOn=false;lastDraw=0;return;}
   rafOn=true;requestAnimationFrame(draw);
- var C=counts(),gate=tier==="eco"?100:((st==="listening"||st==="speaking")?33:(st==="thinking"||st==="working")?50:100); /* idle 15fps subtle, voice 60fps */
+ var C=counts(),gate=tier==="eco"?83:((st==="listening"||st==="speaking")?33:50); /* idle 15fps subtle, voice 60fps */
  if(lastDraw&&now-lastDraw<gate)return;
  var dt=lastDraw?Math.min(250,now-lastDraw):16;
  var drawT0=performance.now(); /* zoha109 measure draw cost, not gate interval */
@@ -8478,61 +8548,7 @@ function draw(now){
  expandVel+=((target-expand)*(active?.10:.045)-expandVel*(active?.20:.16));expand+=expandVel;
  if((st==="sleep"||st==="sleeping")&&expand<0.58){
   window.__zoha109Spin={version:"zoha109",angle:angle,frames:frames,state:st,suspended:true,expand:expand,theme:tid(),kind:kind,zStable:true,canvasId:"zoha109Canvas"};return;}
- if(assemble<1){var p=Math.min(1,(now-assembleT0)/900);assemble=assembleFrom+(1-assembleFrom)*(1-Math.pow(1-p,3));}
- var scale=reduced?1:expand*assemble,CX=W*.5,CY=H*.46;
- var spreadX=kind==="solar"?scale:1+(scale-1)*1.5;
- var spreadY=kind==="solar"?scale:1+(scale-1)*.55;
- var RX=Math.min(W*.405,H*.72)*spreadX,RY=Math.min(H*.295,W*.185)*spreadY;
- var SR=Math.min(H*.315,W*.21)*scale;
- ctx.globalCompositeOperation="lighter";ctx.lineCap="round";ctx.shadowBlur=0;
- function pos(ring,a){var r=rings[ring],rs=(kind==="solar"?.78:1),ex=Math.cos(a)*RX*r.rx*rs,ey=Math.sin(a)*RY*r.ry*rs;
-  return{x:CX+ex*Math.cos(t.tilt)-ey*Math.sin(t.tilt),y:CY+ex*Math.sin(t.tilt)+ey*Math.cos(t.tilt),depth:(Math.sin(a)+1)/2};}
- function drawRings(mul){rings.forEach(function(r,kk){
-  var rs=(kind==="solar"?.78:1);ctx.beginPath();ctx.ellipse(CX,CY,RX*r.rx*rs,RY*r.ry*rs,t.tilt,0,6.283);
-  ctx.strokeStyle=kk===1?t.col2:t.col;ctx.globalAlpha=r.alpha*mul;
-  ctx.lineWidth=r.lw*.8+au.amp*1.6+au.low*1.2;ctx.setLineDash([5,9]);
-  ctx.lineDashOffset=-angle*90*r.dir*r.speed;ctx.stroke();ctx.setLineDash([]);});}
- function drawSats(){sats.forEach(function(p){var r=rings[p.ring];
-  var q=pos(p.ring,p.a+angle*r.dir*r.speed),d=q.depth;
-  ctx.globalAlpha=.25+act*.4+d*.35;ctx.fillStyle="#ffffff";
-  ctx.shadowColor=t.col;ctx.shadowBlur=tier==="eco"?0:8+d*10;
-  ctx.beginPath();ctx.arc(q.x,q.y,3+d*4,0,6.283);ctx.fill();ctx.shadowBlur=0;});}
- drawRings(.55+act*.45);drawSats();
-/* Incoming voice converges at the core; replies send a broader echo outward. */
- if(!reduced&&(active||st==="thinking")){
-  var phase=(now/(st==="thinking"?1250:1050))%1;
-  var travel=st==="listening"?1-phase:phase;
-  var strength=st==="thinking"?.17:.13+au.amp*.45;
-  for(var echo=0;echo<2;echo++){
-   var progress=(travel+echo*.47)%1, radius=.67+progress*.53;
-   ctx.beginPath();
-   ctx.ellipse(CX,CY,RX*radius,RY*radius,t.tilt,0,Math.PI*2);
-   ctx.strokeStyle=echo?t.col2:t.col;
-   ctx.globalAlpha=strength*Math.sin(Math.PI*progress);
-   ctx.lineWidth=1+au.amp*1.65;
-   ctx.stroke();
-  }
-  ctx.globalAlpha=1;
- }
- /* Z glow/shine only, fixed centre */
- var glowR=Math.min(H*.20,W*.13)*(1+au.amp*.35),shine=.5+.5*Math.sin(animT/3400);
- var grad=ctx.createRadialGradient(CX,CY,0,CX,CY,glowR);
- grad.addColorStop(0,"rgba(255,255,255,"+(.04+shine*.04+au.amp*.24)+")");
- grad.addColorStop(.55,"rgba(255,255,255,"+(.04+shine*.03)+")");
- grad.addColorStop(1,"rgba(255,255,255,0)");
- ctx.globalAlpha=1;ctx.fillStyle=grad;
- ctx.beginPath();ctx.arc(CX,CY,glowR,0,6.283);ctx.fill();
- var sweep=((animT/5200)%1.6)-.3;
- if(sweep>0&&sweep<1){ctx.save();
-  ctx.beginPath();ctx.arc(CX,CY,glowR*.72,0,6.283);ctx.clip();
-  var sx=CX-glowR+sweep*glowR*2;
-  var lg=ctx.createLinearGradient(sx-glowR*.35,0,sx+glowR*.35,0);
-  lg.addColorStop(0,"rgba(255,255,255,0)");
-  lg.addColorStop(.5,"rgba(255,255,255,"+(.05+au.amp*.12)+")");
-  lg.addColorStop(1,"rgba(255,255,255,0)");
-  ctx.fillStyle=lg;ctx.fillRect(CX-glowR,CY-glowR,glowR*2,glowR*2);ctx.restore();}
- /* zoha109: NO canvas waveform here — single narrow #z75Wave pill only, never crosses mic/dock */
- ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";
+ paintDust(W,H,t,au.amp,st,dt,tier,reduced);
  var drawMs=performance.now()-drawT0;
  if(drawMs>=0&&drawMs<100){frameDts.push(drawMs);if(frameDts.length>180)frameDts.shift();}
  if(frames%60===0&&frameDts.length>40){
