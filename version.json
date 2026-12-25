@@ -5,6 +5,6 @@
   "laptop_sha256": "6259734afd0d7f62de898cbf7e571940adf63355ecc778dff4d4d8ac37a6a005",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha124",
-  "notes": "Refined original D artwork, visible mic with focus and active states, and clearer provider errors."
+  "website_version": "zoha125",
+  "notes": "Single responsive chat panel with an attached composer, input focus, and refined voice controls."
 }
