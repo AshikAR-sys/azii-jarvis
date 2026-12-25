@@ -1,10 +1,10 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "9.7",
-  "laptop_sha256": "28fd8e459c7173dbcc0b8736038f1e1a09ef9804ebc662762b7336ec9fc70230",
+  "laptop_version": "9.8",
+  "laptop_sha256": "ada2c4f71f4368d962823df3f60ca2baead93aa0a1e9116bd5885bacb45db52a",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha88",
-  "notes": "zoha88 animation quality up + overlaps zero: aurora/petals/gold plasma visible flow, voice expand stronger, chat offset Z/system clear, caption pill, single baked mic, gold orbit clear of Network, adaptive no-lag."
+  "website_version": "zoha89",
+  "notes": "zoha89 mic disc/clip + caption contrast + chat header clip + glow-sprite particles, no-lag exact Z stable."
 }
