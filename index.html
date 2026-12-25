@@ -7,8 +7,17 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha110" />
+<meta name="azii-version" content="zoha111" />
 <script>/* zoha109 talk default: Voice ON, always-awake ON, owner-only OFF (yaar pesunaalum reply), enrollment never auto. User apram OFF panna adhu respect aagum. */try{if(!localStorage.getItem("zoha104_talk_default")){if(localStorage.getItem("zoha_owner_voice_on")===null)localStorage.setItem("zoha_owner_voice_on","0");if(localStorage.getItem("jarvis_voice_reply")===null)localStorage.setItem("jarvis_voice_reply","on");if(localStorage.getItem("zoha_wake_pref")===null)localStorage.setItem("zoha_wake_pref","on");localStorage.setItem("zoha104_talk_default","1");}}catch(e){}</script>
+<script>(function(){
+ var beatAt=-Infinity;
+ window.__zohaVoiceBeat=function(){beatAt=performance.now();};
+ window.__zohaVoiceEnvelope=function(now){
+  if(!window.speechSynthesis?.speaking)return 0;
+  var age=now-beatAt;
+  return age<650 ? Math.exp(-Math.max(0,age)/170) : .32+.22*Math.sin(now/170);
+ };
+})();</script>
 <meta name="theme-color" content="#150826" />
 
 
@@ -1444,7 +1453,14 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
 .step-panel.zoha-steps-live{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
 .brand small{display:none!important}
 .hud-weather .w-sub{display:none!important}
-</style></head>
+</style><style>
+#z55MicSlot button,#micBtn{transition:transform 260ms cubic-bezier(.2,.8,.2,1)}
+body[data-z55-state="listening"] #z55MicSlot button,body[data-z55-state="listening"] #micBtn{transform:scale(1.07)}
+body[data-z55-state="thinking"] #z55MicSlot button,body[data-z55-state="thinking"] #micBtn{transform:scale(.91)}
+body[data-z55-state="speaking"] #z55MicSlot button,body[data-z55-state="speaking"] #micBtn{transform:scale(1.12)}
+@media(prefers-reduced-motion:reduce){#z55MicSlot button,#micBtn{transform:none!important;transition:none!important}}
+</style>
+</head>
 <body>
 <button id="briefBtn" type="button" aria-expanded="false" aria-controls="briefSheet" aria-label="Morning Brief dashboard open pannu"><span class="sun" aria-hidden="true">☀</span><span>Morning Brief</span></button>
 <button id="installDesktopBtn" type="button" aria-label="Install Azii Zoha for Windows"><span class="dl">⬇</span><span>Install for Windows</span></button>
@@ -2670,8 +2686,10 @@ body.zoha-chrome header .head-actions,body.zoha-chrome header #menuBtn,body.zoha
       else u.lang = "en-IN"; // Tanglish fallback, Hindi default-ku poagaadhu
       u.rate = 0.98; u.pitch = 1.0; // fluent Tanglish-mixed Tamil, natural pace
       var started = false, settled = false;
+      u.onboundary=function(){if(mySeq===ttsSeq)window.__zohaVoiceBeat?.();};
       u.onstart = function(){
         started = true;
+        window.__zohaVoiceBeat?.();
         if(idx === 0){ logStep("info","Voice-la pesuren"); if(!listening) setState("speaking","Pesuren Ashik…","Interrupt panna mic tap pannu, illa Hi Zoha / stop sollu"); }
       };
       u.onend = function(){
@@ -8131,12 +8149,12 @@ play.onclick=function(){if(!lastReply||!("speechSynthesis" in window))return;
  try{speechSynthesis.cancel();}catch(e){}
  setTimeout(function(){go(0);},240);};
 /* waveform + real mic amp; image NEVER transformed */
-var amp=0,analyser=null,stream=null;
+var amp=0,analyser=null,stream=null,voiceSamples=new Uint8Array(512);
 var wave=document.createElement("canvas");wave.id="z75Wave";wave.width=420;wave.height=44;document.body.appendChild(wave);
 var wctx=wave.getContext("2d");
 setInterval(function(){if(document.hidden)return;var st=document.body.dataset.z55State||"idle",target=0;
- if(st==="speaking")target=.55+.45*Math.abs(Math.sin(Date.now()/160)); /* TTS envelope, honest: no real TTS amplitude */
- else if(analyser&&(st==="listening"||st==="working")){var d=new Uint8Array(analyser.frequencyBinCount);analyser.getByteTimeDomainData(d);var sum=0;for(var i=0;i<d.length;i++){var v=(d[i]-128)/128;sum+=v*v;}target=Math.min(1,Math.sqrt(sum/d.length)*6);}
+ if(st==="speaking")target=window.__zohaVoiceEnvelope(performance.now()); /* TTS envelope, honest: no real TTS amplitude */
+ else if(analyser&&(st==="listening"||st==="working")){var d=voiceSamples;analyser.getByteTimeDomainData(d);var sum=0;for(var i=0;i<d.length;i++){var v=(d[i]-128)/128;sum+=v*v;}target=Math.max(0,Math.min(1,(Math.sqrt(sum/d.length)-.009)*8));}
  else if(st==="thinking")target=.14;
  else target=0; /* idle/listening-without-mic: no fake voice motion */
  amp+=(target-amp)*(target>amp?.55:.22); /* fast attack on voice, smooth return */window.__zoha77Amp=amp;window.__zoha75Amp=amp;
@@ -8144,9 +8162,36 @@ setInterval(function(){if(document.hidden)return;var st=document.body.dataset.z5
  wctx.fillStyle=id==="bloom"?"#fda4af":id==="aurora"?"#7dd3fc":"#f5c56b";
  for(var b=0;b<42;b++){var h=2+amp*40*Math.abs(Math.sin(Date.now()/130+b*.55))*(0.4+0.6*Math.abs(Math.sin(b*1.7)));
   wctx.globalAlpha=.9;if(wctx.roundRect){wctx.beginPath();wctx.roundRect(b*10+2,(44-h)/2,5,h,2.5);wctx.fill();}else wctx.fillRect(b*10+2,(44-h)/2,5,h);}},66);
-function hook(){if(stream||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return;
- navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){stream=s;var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;var ac=new AC(),src=ac.createMediaStreamSource(s);analyser=ac.createAnalyser();analyser.fftSize=512;src.connect(analyser);window.__zoha86Analyser=analyser;}).catch(function(){});}
-document.addEventListener("click",function(e){if(e.target.closest("#z55MicSlot,#micBtn"))hook();},true);
+/* The visual meter follows listening and releases its own microphone track. */
+var meterContext=null, pendingMeter=false, meterBlocked=false;
+function meterWanted(){
+ return !document.hidden && document.body.dataset.z55State==="listening";
+}
+function updateVoiceMeter(){
+ if(!meterWanted()){
+  meterBlocked=false;
+  if(stream){stream.getTracks().forEach(function(track){track.stop();});stream=null;analyser=null;}
+  if(meterContext){meterContext.close().catch(function(){});meterContext=null;}
+  return;
+ }
+ var Audio=window.AudioContext||window.webkitAudioContext;
+ if(stream||pendingMeter||meterBlocked||!Audio||!navigator.mediaDevices?.getUserMedia)return;
+ pendingMeter=true;
+ navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}).then(function(input){
+  if(!meterWanted()){input.getTracks().forEach(function(track){track.stop();});return;}
+  stream=input;meterContext=new Audio();
+  analyser=meterContext.createAnalyser();analyser.fftSize=512;
+  meterContext.createMediaStreamSource(input).connect(analyser);
+  if(meterContext.state==="suspended")meterContext.resume().catch(function(){});
+ }).catch(function(){meterBlocked=true;if(stream){stream.getTracks().forEach(function(track){track.stop();});stream=null;}analyser=null;if(meterContext){meterContext.close().catch(function(){});meterContext=null;}})
+ .finally(function(){pendingMeter=false;});
+}
+new MutationObserver(updateVoiceMeter).observe(document.body,{attributes:true,attributeFilter:["data-z55-state"]});
+document.addEventListener("visibilitychange",updateVoiceMeter);
+document.addEventListener("pointerdown",function(){
+ if(meterContext?.state==="suspended")meterContext.resume().catch(function(){});
+},true);
+updateVoiceMeter();
 document.addEventListener("keydown",function(e){
  if(e.ctrlKey&&e.code==="Space"){e.preventDefault();var b=document.getElementById("historyBtn");if(b)b.click();}
  else if(e.ctrlKey&&(e.key==="m"||e.key==="M")){e.preventDefault();var v=document.getElementById("z75Voice");if(v)v.click();}
@@ -8413,14 +8458,14 @@ function draw(now){
  var t=THEME[tid()],au=audio(),kind=t.kind,slow=reduced?.45:1,target=1;
  if(st==="listening")target=1.01+au.amp*.42+au.low*.12;
  else if(st==="speaking")target=1.03+au.amp*.30;
- else if(st==="thinking")target=0.96;
+ else if(st==="thinking")target=.89+.035*Math.sin(now/240);
  else if(st==="working")target=1.02;
  else if(st==="sleep"||st==="sleeping")target=0.55;
  expandVel+=((target-expand)*(active?.10:.045)-expandVel*(active?.20:.16));expand+=expandVel;
  if((st==="sleep"||st==="sleeping")&&expand<0.58){
   window.__zoha109Spin={version:"zoha109",angle:angle,frames:frames,state:st,suspended:true,expand:expand,theme:tid(),kind:kind,zStable:true,canvasId:"zoha109Canvas"};return;}
  if(assemble<1){var p=Math.min(1,(now-assembleT0)/900);assemble=assembleFrom+(1-assembleFrom)*(1-Math.pow(1-p,3));}
- var scale=expand*assemble,CX=W*.5,CY=H*.46;
+ var scale=reduced?1:expand*assemble,CX=W*.5,CY=H*.46;
  var spreadX=kind==="solar"?scale:1+(scale-1)*1.5;
  var spreadY=kind==="solar"?scale:1+(scale-1)*.55;
  var RX=Math.min(W*.405,H*.72)*spreadX,RY=Math.min(H*.295,W*.185)*spreadY;
@@ -8439,6 +8484,22 @@ function draw(now){
   ctx.shadowColor=t.col;ctx.shadowBlur=tier==="eco"?0:8+d*10;
   ctx.beginPath();ctx.arc(q.x,q.y,3+d*4,0,6.283);ctx.fill();ctx.shadowBlur=0;});}
  drawRings(.55+act*.45);drawSats();
+/* Incoming voice converges at the core; replies send a broader echo outward. */
+ if(!reduced&&(active||st==="thinking")){
+  var phase=(now/(st==="thinking"?1250:1050))%1;
+  var travel=st==="listening"?1-phase:phase;
+  var strength=st==="thinking"?.17:.13+au.amp*.45;
+  for(var echo=0;echo<2;echo++){
+   var progress=(travel+echo*.47)%1, radius=.67+progress*.53;
+   ctx.beginPath();
+   ctx.ellipse(CX,CY,RX*radius,RY*radius,t.tilt,0,Math.PI*2);
+   ctx.strokeStyle=echo?t.col2:t.col;
+   ctx.globalAlpha=strength*Math.sin(Math.PI*progress);
+   ctx.lineWidth=1+au.amp*1.65;
+   ctx.stroke();
+  }
+  ctx.globalAlpha=1;
+ }
  /* Z glow/shine only, fixed centre */
  var glowR=Math.min(H*.20,W*.13)*(1+au.amp*.35),shine=.5+.5*Math.sin(animT/3400);
  var grad=ctx.createRadialGradient(CX,CY,0,CX,CY,glowR);
