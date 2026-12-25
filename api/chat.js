@@ -23,43 +23,33 @@ module.exports = async (req, res) => {
   const key = typeof body.key === "string" ? body.key.trim() : "";
   const model = typeof body.model === "string" ? body.model : "";
   const messages = Array.isArray(body.messages) ? body.messages : null;
-  if (!key) { res.status(401).json({ error: "key illa" }); return; }
+  if (!/^nvapi-[A-Za-z0-9_-]{20,250}$/.test(key)) { res.status(401).json({ error: "key illa" }); return; }
   if (!ALLOWED_MODELS.has(model)) {
     res.status(400).json({ error: "indha model free allowlist-la illa" });
     return;
   }
-  if (!messages || !messages.length || messages.length > 30) {
+  if (!messages || !messages.length || messages.length > 30 || messages.some(m => !m || !["system","user","assistant"].includes(m.role) || typeof m.content !== "string" || m.content.length > 16000) || JSON.stringify(messages).length > 80000) {
     res.status(400).json({ error: "messages sari illa" });
     return;
   }
-  const maxTokens = Math.min(Math.max(parseInt(body.max_tokens, 10) || 800, 1), 4000);
-  const temperature = typeof body.temperature === "number" ? body.temperature : 0.5;
-  // zoha96: upstream 502/503/504 or network fail-na oru retry, apram dhaan error.
-  let lastStatus = 502, lastText = JSON.stringify({ error: "NVIDIA reach panna mudiyala" });
-  for (let attempt = 0; attempt < 2; attempt++) {
-    try {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 25000);
-      const upstream = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": "Bearer " + key
-        },
-        body: JSON.stringify({ model, messages, max_tokens: maxTokens, temperature, chat_template_kwargs: { enable_thinking: false } }),
-        signal: ctrl.signal
-      });
-      clearTimeout(timer);
-      lastStatus = upstream.status;
-      lastText = await upstream.text();
-      if (![502, 503, 504].includes(lastStatus)) break;
-    } catch (e) {
-      lastStatus = 502;
-      lastText = JSON.stringify({ error: "NVIDIA reach panna mudiyala" });
-    }
-    if (attempt === 0) await new Promise(r => setTimeout(r, 700));
-  }
-  res.status(lastStatus);
+  const maxTokens = Math.min(Math.max(parseInt(body.max_tokens, 10) || 800, 1), 1200);
+  const temperature = typeof body.temperature === "number" && Number.isFinite(body.temperature) ? Math.max(0, Math.min(body.temperature, 1)) : 0.5;
+  // One bounded attempt: client can cancel or try the explicit free fallback.
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 14000);
+  res.setHeader("Cache-Control", "no-store");
   res.setHeader("Content-Type", "application/json");
-  res.send(lastText);
+  try {
+    const upstream = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
+      method: "POST", headers: {"Content-Type":"application/json","Authorization":"Bearer "+key},
+      body: JSON.stringify({model,messages,max_tokens:maxTokens,temperature,chat_template_kwargs:{enable_thinking:false}}),
+      signal: ctrl.signal
+    });
+    if (!upstream.ok) {res.status(upstream.status).json({error:"NVIDIA provider unavailable",status:upstream.status});return;}
+    const data = await upstream.json();
+    const content = data?.choices?.[0]?.message?.content;
+    if (typeof content !== "string" || !content.trim()) {res.status(502).json({error:"Empty AI reply"});return;}
+    res.status(200).json({choices:[{message:{content}}],usage:data.usage});
+  } catch(e) {res.status(ctrl.signal.aborted?504:502).json({error:ctrl.signal.aborted?"Provider timeout":"NVIDIA unreachable"});}
+  finally {clearTimeout(timer);}
 };
