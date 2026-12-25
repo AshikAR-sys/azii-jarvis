@@ -2,9 +2,9 @@
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
   "laptop_version": "9.9",
-  "laptop_sha256": "36ff9941f4a476387e3047cb791290485ae3661751ca5d9fecbb90c71bee1514",
+  "laptop_sha256": "4e9a5ba9e32fee373ee1d0966ace6bbd9c9f308fe2c12ea8f06639a5a596f60f",
   "versionCode": 44,
   "versionName": "5.3",
   "website_version": "zoha90",
-  "notes": "zoha90 minimum animations: idle very subtle slow, voice amplitude expand/glow/waveform + smooth return, no over particles, exact Z stable no lag."
+  "notes": "zoha90 minimum glossy premium: idle subtle slow, voice expand/glow/waveform, mic no disc/clip, chat latest clear, themes preloaded, exact Z stable no lag."
 }
