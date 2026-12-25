@@ -1,10 +1,10 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "10.8",
-  "laptop_sha256": "e4908c57edc6e0adae216a1d80c994038eb8e78ca63292cfbb9f63cef5a347af",
+  "laptop_version": "10.9",
+  "laptop_sha256": "808bed1dce3fd83789ae7340af1e16c148ee6e0d548f5d2d44328da2e417624e",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha99",
-  "notes": "zoha99: overlap animation root fix - baked waveform strip masked mic hole clear, live waveform voice-only above mic, chat/TEAM below clock; only slow rings+Z shine+voice; PersonaPlex-style cloud, NOCA ideas."
+  "website_version": "zoha100",
+  "notes": "zoha100: baked waveform removed from theme images, all waveform sources hidden idle, live narrow voice-only above mic, dock glass no empty row, chat header solid, TEAM Run clear; only slow rings+Z shine+voice; PersonaPlex-style cloud, NOCA ideas."
 }
