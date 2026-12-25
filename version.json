@@ -1,10 +1,10 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "11.4",
-  "laptop_sha256": "30cf9756ff068cd69043721afa3a62b86dce1827738904b7cb760313acf21b64",
+  "laptop_version": "11.5",
+  "laptop_sha256": "e7baa3271b9f8ae0b02563272b008d32369a716f603b2d117fab44af0be252e4",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha112",
-  "notes": "Voice-reactive UI plus NVIDIA free-model fallback and clearer connection status."
+  "website_version": "zoha113",
+  "notes": "Blue, Rose and Gold particle clouds, voice response motion and improved Tanglish intent context."
 }
