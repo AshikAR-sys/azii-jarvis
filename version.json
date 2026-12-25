@@ -5,6 +5,6 @@
   "laptop_sha256": "cc42a7509ca503c7bff4e3955c2219256ca2779618e99e9ad413d715c5bb4198",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha104",
-  "notes": "zoha104 voice recognition fix: Voice ON + always-awake default, en-IN/ta-IN alternate Tanglish, best alternative, continuous interim/final, heard text live, mic permission state + first-tap start, hi/hello valid, owner block removed yaar pesunaalum reply."
+  "website_version": "zoha105",
+  "notes": "zoha105 voice recognition Tanglish alternate all voices + neat voice area: empty waveform pill removed, caption neat, STOP aligned, mic theme-color voice rings listening/speaking, idle calm."
 }
