@@ -58,11 +58,14 @@ module.exports = async (req, res) => {
     }
   }
 
-  let result = await infer(model, model === FALLBACK_MODEL ? 14000 : 8000);
-  if (model !== FALLBACK_MODEL && [400,404,422,500,502,503,504].includes(result.status)) {
-    result = await infer(FALLBACK_MODEL, 6000);
+  let result = await infer(model, model === FALLBACK_MODEL ? 15000 : 10000);
+  if (model !== FALLBACK_MODEL && [400,403,404,422,500,502,503,504].includes(result.status)) {
+    const primaryStatus = result.status;
+    result = await infer(FALLBACK_MODEL, 9000);
+    if (result.status !== 200 && primaryStatus === 403 && [500,502,503,504].includes(result.status)) result.status = 403;
   }
   if (result.status === 200) return res.status(200).json(result.data);
   console.warn("NVIDIA chat request returned status", result.status);
-  return res.status(result.status).json({error:"NVIDIA request failed",status:result.status});
+  const errors={401:"Saved NVIDIA key rejected",403:"NVIDIA access denied for available models",429:"NVIDIA rate limit or quota reached",504:"NVIDIA response timed out",502:"NVIDIA did not return a usable reply"};
+  return res.status(result.status).json({error:errors[result.status]||"NVIDIA request failed",status:result.status});
 };
