@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha134" />
+<meta name="azii-version" content="zoha135" />
 <script>/* zoha109 talk default: Voice ON, always-awake ON, owner-only OFF (yaar pesunaalum reply), enrollment never auto. User apram OFF panna adhu respect aagum. */try{if(!localStorage.getItem("zoha104_talk_default")){if(localStorage.getItem("zoha_owner_voice_on")===null)localStorage.setItem("zoha_owner_voice_on","0");if(localStorage.getItem("jarvis_voice_reply")===null)localStorage.setItem("jarvis_voice_reply","on");if(localStorage.getItem("zoha_wake_pref")===null)localStorage.setItem("zoha_wake_pref","on");localStorage.setItem("zoha104_talk_default","1");}}catch(e){}</script>
 <script>(function(){
  var beatAt=-Infinity;
@@ -23,7 +23,7 @@
 
 <script>/* zoha109 cache kill: old SW/PWA/local layout must not resurrect old format */
 (function(){try{
-var V="zoha134";
+var V="zoha135";
 ["zoha_compact","zoha_holo_desk","__z59","jarvis_theme"].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
 if(location.protocol.indexOf("http")===0){
  var q=new URLSearchParams(location.search);
@@ -43,7 +43,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
 }catch(e){}})();
 </script>
 <link rel="icon" type="image/png" href="/api/icon?v=zoha109" />
-<link rel="manifest" href="/manifest.webmanifest?v=zoha134" />
+<link rel="manifest" href="/manifest.webmanifest?v=zoha135" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Azii Zoha" />
@@ -7109,6 +7109,8 @@ body[data-z55-state="speaking"] #z55MicSlot button,body[data-z55-state="speaking
         reply("Mic permission kudukala Ashik. Browser settings-la indha site-ku mic permission kuduthu marupadiyum try pannu — illa type panni sollu, ellame seiven.");
       }else if(event.error === "no-speech"){
         reply("Onnum kekala Ashik. Mic tap panni konjam saththama pesu, illa type pannu.");
+      }else if(event.error === "language-not-supported"){
+        reply("Indha speech language browser support pannala Ashik. Settings-la Tanglish / English (India) select panni retry pannu.",{speak:false});
       }else if(event.error === "aborted"){
         idleStatus();
       }else{
@@ -7121,14 +7123,22 @@ body[data-z55-state="speaking"] #z55MicSlot button,body[data-z55-state="speaking
       listening = false;
       micBtn.classList.remove("listening");
       micBtn.setAttribute("aria-label", "Mic tap panni direct-a pesu");
-      var text = recognitionFailed ? "" : finalText.trim();
-      if(text && !ownerGate()){textInput.value="";autoGrow();idleStatus();return;}
+      /* Chrome sila neram final result kudukkama interim mattum kuduthu end aagum;
+         lastPreview-ai safe fallback-aa use panni silent-a drop panna koodadhu. */
+      var fallbackHeard = (!recognitionFailed && lastPreview && lastPreview !== draftBefore) ? lastPreview.trim() : "";
+      var text = recognitionFailed ? "" : (finalText.trim() || fallbackHeard);
+      if(text && !ownerGate()){
+        textInput.value="";autoGrow();idleStatus();
+        reply("Voice match clear-a verify aagala Ashik. Settings-la En voice mattum OFF panni retry pannu, illa type pannu.",{speak:false});
+        return;
+      }
       if(text) logStep("ok","Voice command kettuchu");
       if(text){
         if(textInput.value===lastPreview){textInput.value=draftBefore;autoGrow();}
         handleUserText(text,finalAlternatives);
       }else if(wasListening && !busy){
         idleStatus();
+        reply("Voice clear-a capture aagala Ashik. Mic tap panni konjam slow-aa marupadiyum pesu, illa type pannu.",{speak:false});
       }
     };
     try{
@@ -8576,7 +8586,7 @@ body.zoha-chat-open .lower{bottom:168px!important;z-index:470!important}
 body[data-z55-state="listening"] #z75Wave,body[data-z55-state="speaking"] #z75Wave{opacity:1!important;visibility:visible!important;display:block!important}
 #z86Version{position:fixed;right:10px;bottom:8px;z-index:9999;font:600 11px/1 Manrope,system-ui;color:rgba(255,255,255,.72);text-shadow:0 1px 8px #000;pointer-events:none;letter-spacing:.08em}
 </style>
-<div id="z86Version" aria-label="Version zoha134">zoha134</div>
+<div id="z86Version" aria-label="Version zoha135">zoha135</div>
 <script>window.__zoha109Test={version:"zoha109",cacheKill:true,swUnregister:true,pwaStart:"zoha109",visibleVersion:true,exactFullViewport:true,spinOnlyRingsOrbitAurora:true};</script>
 
 
@@ -9299,7 +9309,7 @@ body.z82-voice-off #z55MicSlot button,body.z82-voice-off #micBtn{box-shadow:none
 <script>/* zoha109: panel/voice-off waveform guard + chat latest fully visible */
 (function(){"use strict";
 function hideWave(){var w=document.getElementById("z75Wave");if(w){w.style.removeProperty("display");w.style.removeProperty("opacity");w.style.removeProperty("visibility");}}
-function scrollLatest(){var c=document.querySelector("#historySheet .chat");if(!c)return;[0,80,320,700].forEach(function(d){setTimeout(function(){c.scrollTop=c.scrollHeight;},d);});}
+function scrollLatest(){var c=document.querySelector("#historySheet .chat");if(!c||c.dataset.manualScroll)return;[0,80,320,700].forEach(function(d){setTimeout(function(){if(!c.dataset.manualScroll)c.scrollTop=c.scrollHeight;},d);});}
 function panelOpen(){var t=document.getElementById("z67Team");return document.body.classList.contains("zoha-chat-open")||(t&&t.classList.contains("open"));}
 function guard(){if(panelOpen()||document.body.classList.contains("z82-voice-off"))hideWave();if(document.body.classList.contains("zoha-chat-open"))scrollLatest();}
 document.addEventListener("click",function(e){
@@ -9705,7 +9715,7 @@ function orderChat(){var sheet=document.getElementById("historySheet");if(!sheet
  parts.forEach(function(el){if(el.parentNode===sheet)sheet.appendChild(el);});
  if(c)c.scrollTop=saved;}
 function scrollLatest(){var c=document.getElementById("chat"),q=document.getElementById("z77Search");
- if(!c||!document.body.classList.contains("zoha-chat-open"))return;
+ if(!c||c.dataset.manualScroll||!document.body.classList.contains("zoha-chat-open"))return;
  if(q&&(q.value||"").trim())return;
  c.scrollTop=c.scrollHeight;}
 function schedule(){requestAnimationFrame(scrollLatest);[60,180,420,800].forEach(function(d){setTimeout(scrollLatest,d);});}
@@ -9770,7 +9780,7 @@ function orderChat(){var sheet=document.getElementById("historySheet");if(!sheet
  parts.forEach(function(el){if(el.parentNode===sheet)sheet.appendChild(el);});
  if(c)c.scrollTop=saved;}
 function scrollLatest(){var c=document.getElementById("chat"),q=document.getElementById("z77Search");
- if(!c||!document.body.classList.contains("zoha-chat-open"))return;
+ if(!c||c.dataset.manualScroll||!document.body.classList.contains("zoha-chat-open"))return;
  if(q&&(q.value||"").trim())return;
  c.scrollTop=c.scrollHeight;}
 function schedule(){requestAnimationFrame(scrollLatest);[60,180,420,800,1400].forEach(function(d){setTimeout(scrollLatest,d);});}
@@ -9816,7 +9826,7 @@ function order(){var sheet=document.getElementById("historySheet"),title=documen
  if(q.previousElementSibling!==title)sheet.insertBefore(q,c);
  if(c.previousElementSibling!==q)sheet.appendChild(c);}
 function scrollLatest(){var c=document.getElementById("chat"),q=document.getElementById("z77Search");
- if(!c||!document.body.classList.contains("zoha-chat-open"))return;
+ if(!c||c.dataset.manualScroll||!document.body.classList.contains("zoha-chat-open"))return;
  if(q&&(q.value||"").trim())return;
  var max=c.scrollHeight-c.clientHeight;
  c.scrollTop=max>2?max:0;}
@@ -9854,7 +9864,7 @@ html body.zoha-chat-open .lower>.composer{box-sizing:border-box!important;height
    panel reserve dhaan pudhu fix. */
 (function(){"use strict";
 function scrollLatest(){var c=document.getElementById("chat"),q=document.getElementById("z77Search");
- if(!c||!document.body.classList.contains("zoha-chat-open"))return;
+ if(!c||c.dataset.manualScroll||!document.body.classList.contains("zoha-chat-open"))return;
  if(q&&(q.value||"").trim())return;
  var max=c.scrollHeight-c.clientHeight;
  c.scrollTop=max>2?max:0;}
@@ -9867,7 +9877,7 @@ window.__zoha109Fix={composerReserveRow:true,latestFullAboveComposer:true,stopDo
 window.__zoha109Test={version:"zoha109",composerReserve:true,chatLatestVisible:true,stopMicCentre:true};
 })();
 </script>
-<style id="zoha134-controls">
+<style id="zoha135-controls">
 /* The D artwork has no baked-in microphone. Keep the real control readable at rest. */
 html body:not(.zoha-chat-open) #z55 .z55-controls {
   opacity:1!important; visibility:visible!important; pointer-events:auto!important;
@@ -9894,7 +9904,7 @@ html body[data-z55-state="speaking"] #z55 #z55MicSlot :is(#micBtn,#zohaMicBtn) {
   box-shadow:0 0 28px rgba(var(--z70-rgb,153,204,255),.55)!important;
 }
 </style>
-<style id="zoha134-chat">
+<style id="zoha135-chat">
 html body.zoha-chat-open #historySheet:not([hidden]) {
   top:auto!important; bottom:max(76px,env(safe-area-inset-bottom) + 68px)!important;
   left:14px!important; right:auto!important; width:min(450px,calc(100vw - 28px))!important;
@@ -9941,11 +9951,11 @@ html body.zoha-chat-open #z55 #z55MicSlot :is(#micBtn,#zohaMicBtn) { visibility:
   new MutationObserver(focusComposer).observe(panel,{attributes:true,attributeFilter:["hidden"]});
 })();
 </script>
-<style id="zoha134-voice-align">
+<style id="zoha135-voice-align">
 html body #z55 #z55MicSlot{display:grid!important;place-items:center!important}
 html body #z55 #z55MicSlot :is(#micBtn,#zohaMicBtn){margin:0!important}
 </style>
-<script id="zoha134-chat-scroll-fix">
+<script id="zoha135-chat-scroll-fix">
 (function(){
   var chat=document.getElementById("chat");
   if(!chat) return;
