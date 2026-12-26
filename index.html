@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha132" />
+<meta name="azii-version" content="zoha133" />
 <script>/* zoha109 talk default: Voice ON, always-awake ON, owner-only OFF (yaar pesunaalum reply), enrollment never auto. User apram OFF panna adhu respect aagum. */try{if(!localStorage.getItem("zoha104_talk_default")){if(localStorage.getItem("zoha_owner_voice_on")===null)localStorage.setItem("zoha_owner_voice_on","0");if(localStorage.getItem("jarvis_voice_reply")===null)localStorage.setItem("jarvis_voice_reply","on");if(localStorage.getItem("zoha_wake_pref")===null)localStorage.setItem("zoha_wake_pref","on");localStorage.setItem("zoha104_talk_default","1");}}catch(e){}</script>
 <script>(function(){
  var beatAt=-Infinity;
@@ -23,7 +23,7 @@
 
 <script>/* zoha109 cache kill: old SW/PWA/local layout must not resurrect old format */
 (function(){try{
-var V="zoha132";
+var V="zoha133";
 ["zoha_compact","zoha_holo_desk","__z59","jarvis_theme"].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
 if(location.protocol.indexOf("http")===0){
  var q=new URLSearchParams(location.search);
@@ -43,7 +43,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
 }catch(e){}})();
 </script>
 <link rel="icon" type="image/png" href="/api/icon?v=zoha109" />
-<link rel="manifest" href="/manifest.webmanifest?v=zoha132" />
+<link rel="manifest" href="/manifest.webmanifest?v=zoha133" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Azii Zoha" />
@@ -2548,7 +2548,8 @@ body[data-z55-state="speaking"] #z55MicSlot button,body[data-z55-state="speaking
     window.speechSynthesis.getVoices();
     if(window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener("voiceschanged", populateVoices);
     else window.speechSynthesis.onvoiceschanged = populateVoices;
-    populateVoices();
+    /* First paint priority: voice list can arrive late, so don't block startup. */
+    setTimeout(populateVoices, 120);
   }
   function spokenTanglish(text){
     // TTS-ku mattum: chat text maaradhu. Simple short sentences, phonetic spelling,
@@ -7136,11 +7137,17 @@ body[data-z55-state="speaking"] #z55MicSlot button,body[data-z55-state="speaking
 
   /* ---------- init ---------- */
   refreshKeyUI(true);
-  initCloudLocalTelegram();
   updateConnUI();
-  setTimeout(flushQueue,1800);
   idleStatus();
-  aiHistory=restoreContext();scheduleReminderCheck();initBatteryAlerts();
+  aiHistory=restoreContext();
+  /* Non-critical startup work runs after the first paint / idle slot. */
+  var zohaIdle = window.requestIdleCallback || function(cb){ setTimeout(cb, 220); };
+  zohaIdle(function(){
+    initCloudLocalTelegram();
+    scheduleReminderCheck();
+    initBatteryAlerts();
+    setTimeout(flushQueue, 900);
+  });
   var keyReady = hasAnyKey();
   addMsg("zoha",
     "Vanakkam Ashik! Sollu, enna pannanum?",
@@ -7480,7 +7487,8 @@ function updateInstall(){web.disabled=standalone();web.textContent=standalone()?
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;});
 window.addEventListener("appinstalled",function(){deferred=null;web.disabled=true;web.textContent="Installed";status.textContent="Azii Zoha was installed.";});
 if("serviceWorker" in navigator){
-  navigator.serviceWorker.register("/sw.js",{updateViaCache:"none"}).catch(function(){});
+  /* Cache/update work is useful, but must not delay the first screen. */
+  setTimeout(function(){ navigator.serviceWorker.register("/sw.js",{updateViaCache:"none"}).catch(function(){}); }, 1400);
 }
 function openInstall(){
   if (!dialog.open) {
@@ -8563,7 +8571,7 @@ body.zoha-chat-open .lower{bottom:168px!important;z-index:470!important}
 body[data-z55-state="listening"] #z75Wave,body[data-z55-state="speaking"] #z75Wave{opacity:1!important;visibility:visible!important;display:block!important}
 #z86Version{position:fixed;right:10px;bottom:8px;z-index:9999;font:600 11px/1 Manrope,system-ui;color:rgba(255,255,255,.72);text-shadow:0 1px 8px #000;pointer-events:none;letter-spacing:.08em}
 </style>
-<div id="z86Version" aria-label="Version zoha132">zoha132</div>
+<div id="z86Version" aria-label="Version zoha133">zoha133</div>
 <script>window.__zoha109Test={version:"zoha109",cacheKill:true,swUnregister:true,pwaStart:"zoha109",visibleVersion:true,exactFullViewport:true,spinOnlyRingsOrbitAurora:true};</script>
 
 
@@ -9854,7 +9862,7 @@ window.__zoha109Fix={composerReserveRow:true,latestFullAboveComposer:true,stopDo
 window.__zoha109Test={version:"zoha109",composerReserve:true,chatLatestVisible:true,stopMicCentre:true};
 })();
 </script>
-<style id="zoha132-controls">
+<style id="zoha133-controls">
 /* The D artwork has no baked-in microphone. Keep the real control readable at rest. */
 html body:not(.zoha-chat-open) #z55 .z55-controls {
   opacity:1!important; visibility:visible!important; pointer-events:auto!important;
@@ -9881,7 +9889,7 @@ html body[data-z55-state="speaking"] #z55 #z55MicSlot :is(#micBtn,#zohaMicBtn) {
   box-shadow:0 0 28px rgba(var(--z70-rgb,153,204,255),.55)!important;
 }
 </style>
-<style id="zoha132-chat">
+<style id="zoha133-chat">
 html body.zoha-chat-open #historySheet:not([hidden]) {
   top:auto!important; bottom:max(76px,env(safe-area-inset-bottom) + 68px)!important;
   left:14px!important; right:auto!important; width:min(450px,calc(100vw - 28px))!important;
@@ -9928,7 +9936,7 @@ html body.zoha-chat-open #z55 #z55MicSlot :is(#micBtn,#zohaMicBtn) { visibility:
   new MutationObserver(focusComposer).observe(panel,{attributes:true,attributeFilter:["hidden"]});
 })();
 </script>
-<style id="zoha132-voice-align">
+<style id="zoha133-voice-align">
 html body #z55 #z55MicSlot{display:grid!important;place-items:center!important}
 html body #z55 #z55MicSlot :is(#micBtn,#zohaMicBtn){margin:0!important}
 </style>
