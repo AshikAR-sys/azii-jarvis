@@ -5,6 +5,6 @@
   "laptop_sha256": "d87cec18422c1c1e529f210a5870f641c356b2abe4faa601e2886fd165a74d66",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha136",
-  "notes": "Chat scroll/touch + voice fallback fix + faster first paint: voice, service worker, cloud/local checks and reminders deferred after UI. Free NOCA-style Secure Agent Mode unchanged."
+  "website_version": "zoha137",
+  "notes": "Instant theme preload + chat scroll/touch + voice fallback fix: voice, service worker, cloud/local checks and reminders deferred after UI. Free NOCA-style Secure Agent Mode unchanged."
 }
