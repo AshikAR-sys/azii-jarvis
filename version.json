@@ -1,10 +1,10 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "13.1",
-  "laptop_sha256": "eec826c2dd41999573fa401ef3ef563a2e5c30f2e6974571a26a43f4f1353ea6",
+  "laptop_version": "13.2",
+  "laptop_sha256": "89391519a328288fcbc0c0aa5c923d5260d7f2c136cd0282a25d9b33ac6b1d98",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha131",
-  "notes": "Persistent conversational context, selective memory forget, timed reminders, battery alerts, opt-in screen analysis, live web chat streaming, native startup voice command. Existing 3 themes unchanged."
+  "website_version": "zoha132",
+  "notes": "Free NOCA-style Secure Agent Mode with plan, permission, result verification and local audit safeguards. Existing 3 themes unchanged."
 }
