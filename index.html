@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha136" />
+<meta name="azii-version" content="zoha137" />
 <script>/* zoha109 talk default: Voice ON, always-awake ON, owner-only OFF (yaar pesunaalum reply), enrollment never auto. User apram OFF panna adhu respect aagum. */try{if(!localStorage.getItem("zoha104_talk_default")){if(localStorage.getItem("zoha_owner_voice_on")===null)localStorage.setItem("zoha_owner_voice_on","0");if(localStorage.getItem("jarvis_voice_reply")===null)localStorage.setItem("jarvis_voice_reply","on");if(localStorage.getItem("zoha_wake_pref")===null)localStorage.setItem("zoha_wake_pref","on");localStorage.setItem("zoha104_talk_default","1");}}catch(e){}</script>
 <script>(function(){
  var beatAt=-Infinity;
@@ -19,11 +19,12 @@
  };
 })();</script>
 <meta name="theme-color" content="#150826" />
+<link rel="preload" as="image" href="/api/theme?name=aurora" fetchpriority="high" />
 
 
 <script>/* zoha109 cache kill: old SW/PWA/local layout must not resurrect old format */
 (function(){try{
-var V="zoha136";
+var V="zoha137";
 ["zoha_compact","zoha_holo_desk","__z59","jarvis_theme"].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
 if(location.protocol.indexOf("http")===0){
  var q=new URLSearchParams(location.search);
@@ -43,7 +44,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
 }catch(e){}})();
 </script>
 <link rel="icon" type="image/png" href="/api/icon?v=zoha109" />
-<link rel="manifest" href="/manifest.webmanifest?v=zoha136" />
+<link rel="manifest" href="/manifest.webmanifest?v=zoha137" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Azii Zoha" />
@@ -72,7 +73,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
 
   /* ---------- full-bleed cinematic hero ---------- */
   .hero{position:relative;order:2;flex:none;margin:auto auto 4px;width:min(88%,400px,36dvh);aspect-ratio:1;pointer-events:none}
-  .core-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;border-radius:50%;-webkit-mask-image:radial-gradient(circle,#000 56%,rgba(0,0,0,.85) 66%,transparent 74%);mask-image:radial-gradient(circle,#000 56%,rgba(0,0,0,.85) 66%,transparent 74%);filter:brightness(1.08) saturate(1.12) contrast(1.03);transition:opacity .3s ease}
+  .core-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;border-radius:50%;background:radial-gradient(circle at 50% 48%,rgba(255,231,202,.34) 0 18%,rgba(139,124,255,.18) 33%,rgba(0,0,0,0) 66%);-webkit-mask-image:radial-gradient(circle,#000 56%,rgba(0,0,0,.85) 66%,transparent 74%);mask-image:radial-gradient(circle,#000 56%,rgba(0,0,0,.85) 66%,transparent 74%);filter:brightness(1.08) saturate(1.12) contrast(1.03);transition:opacity .3s ease}
   .core-img.swap{opacity:0}
   .hero-fade{display:none}
   .hero .halo{position:absolute;left:50%;top:50%;width:104%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(var(--glow-rgb),.34),transparent 62%);animation:breathe 4.4s ease-in-out infinite}
@@ -1466,7 +1467,7 @@ body[data-z55-state="speaking"] #z55MicSlot button,body[data-z55-state="speaking
 <div class="app">
 
   <div class="hero" id="reactor" data-state="idle" aria-hidden="true">
-    <img class="core-img" id="coreImg" src="/api/theme?name=aurora" decoding="async" fetchpriority="high" alt="">
+      <img class="core-img" id="coreImg" src="/api/theme?name=aurora" decoding="sync" fetchpriority="high" loading="eager" alt="">
     <canvas id="orbCanvas" aria-hidden="true"></canvas>
     <canvas id="zCanvas" aria-hidden="true">Z</canvas>
     <div class="holo-rings" aria-hidden="true"></div>
@@ -8586,7 +8587,7 @@ body.zoha-chat-open .lower{bottom:168px!important;z-index:470!important}
 body[data-z55-state="listening"] #z75Wave,body[data-z55-state="speaking"] #z75Wave{opacity:1!important;visibility:visible!important;display:block!important}
 #z86Version{position:fixed;right:10px;bottom:8px;z-index:9999;font:600 11px/1 Manrope,system-ui;color:rgba(255,255,255,.72);text-shadow:0 1px 8px #000;pointer-events:none;letter-spacing:.08em}
 </style>
-<div id="z86Version" aria-label="Version zoha136">zoha136</div>
+<div id="z86Version" aria-label="Version zoha137">zoha137</div>
 <script>window.__zoha109Test={version:"zoha109",cacheKill:true,swUnregister:true,pwaStart:"zoha109",visibleVersion:true,exactFullViewport:true,spinOnlyRingsOrbitAurora:true};</script>
 
 
@@ -9877,7 +9878,7 @@ window.__zoha109Fix={composerReserveRow:true,latestFullAboveComposer:true,stopDo
 window.__zoha109Test={version:"zoha109",composerReserve:true,chatLatestVisible:true,stopMicCentre:true};
 })();
 </script>
-<style id="zoha136-controls">
+<style id="zoha137-controls">
 /* The D artwork has no baked-in microphone. Keep the real control readable at rest. */
 html body:not(.zoha-chat-open) #z55 .z55-controls {
   opacity:1!important; visibility:visible!important; pointer-events:auto!important;
@@ -9904,7 +9905,7 @@ html body[data-z55-state="speaking"] #z55 #z55MicSlot :is(#micBtn,#zohaMicBtn) {
   box-shadow:0 0 28px rgba(var(--z70-rgb,153,204,255),.55)!important;
 }
 </style>
-<style id="zoha136-chat">
+<style id="zoha137-chat">
 html body.zoha-chat-open #historySheet:not([hidden]) {
   top:auto!important; bottom:max(76px,env(safe-area-inset-bottom) + 68px)!important;
   left:14px!important; right:auto!important; width:min(450px,calc(100vw - 28px))!important;
@@ -9951,11 +9952,11 @@ html body.zoha-chat-open #z55 #z55MicSlot :is(#micBtn,#zohaMicBtn) { visibility:
   new MutationObserver(focusComposer).observe(panel,{attributes:true,attributeFilter:["hidden"]});
 })();
 </script>
-<style id="zoha136-voice-align">
+<style id="zoha137-voice-align">
 html body #z55 #z55MicSlot{display:grid!important;place-items:center!important}
 html body #z55 #z55MicSlot :is(#micBtn,#zohaMicBtn){margin:0!important}
 </style>
-<script id="zoha136-chat-scroll-fix">
+<script id="zoha137-chat-scroll-fix">
 (function(){
   var chat=document.getElementById("chat");
   if(!chat) return;
@@ -9970,7 +9971,7 @@ html body #z55 #z55MicSlot :is(#micBtn,#zohaMicBtn){margin:0!important}
   window.__zohaChatScrollFix={manualScrollPreserved:true,autoScrollOnlyWhenAtBottom:true};
 })();
 </script>
-<style id="zoha136-chat-touch">
+<style id="zoha137-chat-touch">
 html body.zoha-chat-open #historySheet #chat {
   touch-action: pan-y!important;
   -webkit-overflow-scrolling: touch!important;
