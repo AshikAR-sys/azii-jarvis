@@ -1,10 +1,10 @@
 {
   "apk_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha.apk.b64",
   "laptop_url": "https://raw.githubusercontent.com/AshikAR-sys/azii-jarvis/main/Azii-Zoha-Laptop.zip.b64",
-  "laptop_version": "13.0",
-  "laptop_sha256": "1e9822dbd8b9242c4b70ff6816610d51102f02ec6478445a950cd4de1496da78",
+  "laptop_version": "13.1",
+  "laptop_sha256": "eec826c2dd41999573fa401ef3ef563a2e5c30f2e6974571a26a43f4f1353ea6",
   "versionCode": 44,
   "versionName": "5.3",
-  "website_version": "zoha130",
-  "notes": "Voice restart and speech timeout recovery, NVIDIA free-model fallback, clearer chat errors and retry."
+  "website_version": "zoha131",
+  "notes": "Persistent conversational context, selective memory forget, timed reminders, battery alerts, opt-in screen analysis, live web chat streaming, native startup voice command. Existing 3 themes unchanged."
 }
