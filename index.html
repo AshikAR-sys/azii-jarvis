@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha131" />
+<meta name="azii-version" content="zoha132" />
 <script>/* zoha109 talk default: Voice ON, always-awake ON, owner-only OFF (yaar pesunaalum reply), enrollment never auto. User apram OFF panna adhu respect aagum. */try{if(!localStorage.getItem("zoha104_talk_default")){if(localStorage.getItem("zoha_owner_voice_on")===null)localStorage.setItem("zoha_owner_voice_on","0");if(localStorage.getItem("jarvis_voice_reply")===null)localStorage.setItem("jarvis_voice_reply","on");if(localStorage.getItem("zoha_wake_pref")===null)localStorage.setItem("zoha_wake_pref","on");localStorage.setItem("zoha104_talk_default","1");}}catch(e){}</script>
 <script>(function(){
  var beatAt=-Infinity;
@@ -23,7 +23,7 @@
 
 <script>/* zoha109 cache kill: old SW/PWA/local layout must not resurrect old format */
 (function(){try{
-var V="zoha131";
+var V="zoha132";
 ["zoha_compact","zoha_holo_desk","__z59","jarvis_theme"].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
 if(location.protocol.indexOf("http")===0){
  var q=new URLSearchParams(location.search);
@@ -43,7 +43,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
 }catch(e){}})();
 </script>
 <link rel="icon" type="image/png" href="/api/icon?v=zoha109" />
-<link rel="manifest" href="/manifest.webmanifest?v=zoha131" />
+<link rel="manifest" href="/manifest.webmanifest?v=zoha132" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Azii Zoha" />
@@ -3454,6 +3454,7 @@ body[data-z55-state="speaking"] #z55MicSlot button,body[data-z55-state="speaking
   }
   function askConfirm(label, fn){
     pendingConfirm = { label:label, fn:fn, expires:Date.now() + 60000 };
+    if(nocaEnabled()) nocaAudit("confirmation_required",label);
     logStep("run", "Risky action — confirmation kekuren: " + label);
     if(typeof showPlanCard === "function") showPlanCard("Niruthu Ashik — idhu risky action",
       [label, "Allow panna mattum dhaan continue pannuven", "Deny panna cancel, onnum seiya maaten"],
@@ -3466,9 +3467,9 @@ body[data-z55-state="speaking"] #z55MicSlot button,body[data-z55-state="speaking
     var pc = pendingConfirm; pendingConfirm = null;
     if(typeof hidePlanCard === "function") hidePlanCard();
     if(!pc){ reply("Confirm panna onnum waiting illa Ashik."); return true; }
-    if(!yes){ logStep("info", "Confirmation: Illa — cancel panniten: " + pc.label);
+    if(!yes){ if(nocaEnabled()) nocaAudit("denied",pc.label); logStep("info", "Confirmation: Illa — cancel panniten: " + pc.label);
       reply("Seri Ashik, **cancel** panniten. Onnum seiyala."); return true; }
-    logStep("ok", "Confirmation: Aama — " + pc.label);
+    if(nocaEnabled()) nocaAudit("approved",pc.label); logStep("ok", "Confirmation: Aama — " + pc.label);
     pc.fn();
     return true;
   }
@@ -5569,10 +5570,23 @@ body[data-z55-state="speaking"] #z55MicSlot button,body[data-z55-state="speaking
   }
   window.__zohaOfflineTest={localCalc:localCalc,loadQueue:loadQueue,isOnline:isOnline};
 
+  /* NOCA-style secure agent mode: lightweight, local-only guardrail layer. */
+  var LS_NOCA="zoha_noca_secure_mode", LS_NOCA_LOG="zoha_noca_audit_v1";
+  function nocaEnabled(){try{return localStorage.getItem(LS_NOCA)!=="off"}catch(e){return true}}
+  function nocaSet(on){try{localStorage.setItem(LS_NOCA,on?"on":"off")}catch(e){}logStep(on?"ok":"info","Secure Agent Mode "+(on?"ON":"OFF"));return on}
+  function nocaAudit(kind,detail){try{var a=JSON.parse(localStorage.getItem(LS_NOCA_LOG)||"[]");if(!Array.isArray(a))a=[];a.push({kind:String(kind),detail:String(detail||"").slice(0,180),at:Date.now()});localStorage.setItem(LS_NOCA_LOG,JSON.stringify(a.slice(-80)))}catch(e){}}
+  function nocaStatus(){return "Secure Agent Mode "+(nocaEnabled()?"ON":"OFF")+" Ashik. Plan, permission, result verification and local audit active."}
+  window.__zohaNoca={enabled:nocaEnabled,set:nocaSet,audit:nocaAudit,status:nocaStatus};
+
   function runCommand(raw){
     var text=String(raw||"").trim();
     var tamilCommands={"நேரம் என்ன":"time enna","மணி என்ன":"time enna","தேதி என்ன":"date enna","யூடியூப் திற":"youtube open pannu","யூடியூப் ஓபன் பண்ணு":"youtube open pannu","குரலை நிறுத்து":"voice off","குரலை ஆன் பண்ணு":"voice on","கேட்பதை நிறுத்து":"stop awake","திரையை பார்":"screen analyse","திரையை பாரு":"screen analyse"};
     text=tamilCommands[text.replace(/[.!?]+$/,"").trim()]||text;
+    if(/^(?:noca|secure agent|agent mode)\s+(?:on|enable|start|aama|podu)$/i.test(text)){nocaSet(true);reply("Secure Agent Mode ON Ashik. Ippo computer actions plan panni verify pannuven.");return true;}
+    if(/^(?:noca|secure agent|agent mode)\s+(?:off|disable|stop|venam)$/i.test(text)){nocaSet(false);reply("Secure Agent Mode OFF Ashik. Normal Zoha flow continue aagum.");return true;}
+    if(/^(?:noca|secure agent|agent mode)\s+(?:status|enna|iruka)$/i.test(text)){reply(nocaStatus(),{speak:false});return true;}
+    if(/^(?:noca|secure agent|agent mode)\s+(?:log|history)$/i.test(text)){try{var na=JSON.parse(localStorage.getItem(LS_NOCA_LOG)||"[]");reply("Secure Agent audit (local):\n"+(na.slice(-10).map(function(x){return "- "+new Date(x.at).toLocaleTimeString()+" · "+x.kind+" · "+x.detail}).join("\n")||"empty"),{speak:false});}catch(e){reply("Audit read panna mudiyala Ashik.",{speak:false})}return true;}
+    if(nocaEnabled() && /\b(?:open|close|click|type|scroll|search|install|delete|send|create|lock|shutdown|restart|screen)\b/i.test(text)) nocaAudit("request",text);
     var special=handleIntelligenceCommand(text);if(special)return true;
     var t = " " + normalizeTanglishInput(text).toLowerCase().replace(/[?!.,]+$/,"") + " ";
 
@@ -8549,7 +8563,7 @@ body.zoha-chat-open .lower{bottom:168px!important;z-index:470!important}
 body[data-z55-state="listening"] #z75Wave,body[data-z55-state="speaking"] #z75Wave{opacity:1!important;visibility:visible!important;display:block!important}
 #z86Version{position:fixed;right:10px;bottom:8px;z-index:9999;font:600 11px/1 Manrope,system-ui;color:rgba(255,255,255,.72);text-shadow:0 1px 8px #000;pointer-events:none;letter-spacing:.08em}
 </style>
-<div id="z86Version" aria-label="Version zoha131">zoha131</div>
+<div id="z86Version" aria-label="Version zoha132">zoha132</div>
 <script>window.__zoha109Test={version:"zoha109",cacheKill:true,swUnregister:true,pwaStart:"zoha109",visibleVersion:true,exactFullViewport:true,spinOnlyRingsOrbitAurora:true};</script>
 
 
@@ -9840,7 +9854,7 @@ window.__zoha109Fix={composerReserveRow:true,latestFullAboveComposer:true,stopDo
 window.__zoha109Test={version:"zoha109",composerReserve:true,chatLatestVisible:true,stopMicCentre:true};
 })();
 </script>
-<style id="zoha131-controls">
+<style id="zoha132-controls">
 /* The D artwork has no baked-in microphone. Keep the real control readable at rest. */
 html body:not(.zoha-chat-open) #z55 .z55-controls {
   opacity:1!important; visibility:visible!important; pointer-events:auto!important;
@@ -9867,7 +9881,7 @@ html body[data-z55-state="speaking"] #z55 #z55MicSlot :is(#micBtn,#zohaMicBtn) {
   box-shadow:0 0 28px rgba(var(--z70-rgb,153,204,255),.55)!important;
 }
 </style>
-<style id="zoha131-chat">
+<style id="zoha132-chat">
 html body.zoha-chat-open #historySheet:not([hidden]) {
   top:auto!important; bottom:max(76px,env(safe-area-inset-bottom) + 68px)!important;
   left:14px!important; right:auto!important; width:min(450px,calc(100vw - 28px))!important;
@@ -9914,7 +9928,7 @@ html body.zoha-chat-open #z55 #z55MicSlot :is(#micBtn,#zohaMicBtn) { visibility:
   new MutationObserver(focusComposer).observe(panel,{attributes:true,attributeFilter:["hidden"]});
 })();
 </script>
-<style id="zoha131-voice-align">
+<style id="zoha132-voice-align">
 html body #z55 #z55MicSlot{display:grid!important;place-items:center!important}
 html body #z55 #z55MicSlot :is(#micBtn,#zohaMicBtn){margin:0!important}
 </style>
