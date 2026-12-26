@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="azii-version" content="zoha133" />
+<meta name="azii-version" content="zoha134" />
 <script>/* zoha109 talk default: Voice ON, always-awake ON, owner-only OFF (yaar pesunaalum reply), enrollment never auto. User apram OFF panna adhu respect aagum. */try{if(!localStorage.getItem("zoha104_talk_default")){if(localStorage.getItem("zoha_owner_voice_on")===null)localStorage.setItem("zoha_owner_voice_on","0");if(localStorage.getItem("jarvis_voice_reply")===null)localStorage.setItem("jarvis_voice_reply","on");if(localStorage.getItem("zoha_wake_pref")===null)localStorage.setItem("zoha_wake_pref","on");localStorage.setItem("zoha104_talk_default","1");}}catch(e){}</script>
 <script>(function(){
  var beatAt=-Infinity;
@@ -23,7 +23,7 @@
 
 <script>/* zoha109 cache kill: old SW/PWA/local layout must not resurrect old format */
 (function(){try{
-var V="zoha133";
+var V="zoha134";
 ["zoha_compact","zoha_holo_desk","__z59","jarvis_theme"].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
 if(location.protocol.indexOf("http")===0){
  var q=new URLSearchParams(location.search);
@@ -43,7 +43,7 @@ if(["cinematic","hologram","liquid"].indexOf(st)>-1)document.documentElement.set
 }catch(e){}})();
 </script>
 <link rel="icon" type="image/png" href="/api/icon?v=zoha109" />
-<link rel="manifest" href="/manifest.webmanifest?v=zoha133" />
+<link rel="manifest" href="/manifest.webmanifest?v=zoha134" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Azii Zoha" />
@@ -2198,7 +2198,11 @@ body[data-z55-state="speaking"] #z55MicSlot button,body[data-z55-state="speaking
     if(inList) html += "</ul>";
     return html || "<p></p>";
   }
-  function scrollChat(){
+  function chatNearBottom(el){
+    return !el || (el.scrollHeight - el.scrollTop - el.clientHeight) < 56;
+  }
+  function scrollChat(force){
+    if(!force && !chatNearBottom(chatEl)) return;
     requestAnimationFrame(function(){ chatEl.scrollTop = chatEl.scrollHeight; });
   }
   function addMsg(who, text, opts){
@@ -2223,8 +2227,9 @@ body[data-z55-state="speaking"] #z55MicSlot button,body[data-z55-state="speaking
         host.appendChild(b);
       });
     }
+    var stickToBottom = chatNearBottom(chatEl);
     chatEl.appendChild(div);
-    if(!opts.noScroll) scrollChat();
+    if(!opts.noScroll && stickToBottom) scrollChat(true);
     return div;
   }
   function setState(state, main, sub){
@@ -3006,7 +3011,7 @@ body[data-z55-state="speaking"] #z55MicSlot button,body[data-z55-state="speaking
   closeSheets(true); /* zoha19: modal command-la mattum open aagum, load-la illa */
   $("themeBtn").addEventListener("click", function(){ openSheet(themeSheet); });
   $("menuBtn").addEventListener("click", function(){ openSheet(menuSheet); });
-  $("historyBtn").addEventListener("click", function(){ openSheet(historySheet); scrollChat(); });
+  $("historyBtn").addEventListener("click", function(){ openSheet(historySheet); scrollChat(true); });
   $("settingsBtn").addEventListener("click", function(){
     refreshKeyUI(true); openSheet(settingsSheet);
     showSettingsMsg("Settings ready Ashik. Yaar pesunaalum naan reply pannuven.", true);
@@ -8105,7 +8110,7 @@ body.zoha-chat-open #z55ChatSlot,body.zoha-chat-open #z63StyleBtn{opacity:1!impo
  if(chatBtn)chatBtn.addEventListener("click",function(){
    document.body.classList.add("zoha-chat-open","zoha-tools");
    document.body.classList.remove("zoha-idle-hide");
-   setTimeout(function(){var c=document.getElementById("chat");if(c)c.scrollTop=c.scrollHeight;
+   setTimeout(function(){var c=document.getElementById("chat");if(c&&!c.dataset.manualScroll)c.scrollTop=c.scrollHeight;
     var i=document.getElementById("textInput");if(i)i.focus({preventScroll:true});},80);
  },true);
  document.addEventListener("click",function(e){
@@ -8118,7 +8123,7 @@ body.zoha-chat-open #z55ChatSlot,body.zoha-chat-open #z63StyleBtn{opacity:1!impo
  var chat=document.getElementById("chat");
  if(chat&&window.MutationObserver)new MutationObserver(function(){
    if(document.body.classList.contains("zoha-chat-open"))
-     requestAnimationFrame(function(){chat.scrollTop=chat.scrollHeight;});
+     if(!chat.dataset.manualScroll) requestAnimationFrame(function(){chat.scrollTop=chat.scrollHeight;});
  }).observe(chat,{childList:true,subtree:true});
  /* pointer nagandha controls show, chat/picker open-na hide illa */
  var t=0;function show(){document.body.classList.remove("zoha-idle-hide");clearTimeout(t);
@@ -8571,7 +8576,7 @@ body.zoha-chat-open .lower{bottom:168px!important;z-index:470!important}
 body[data-z55-state="listening"] #z75Wave,body[data-z55-state="speaking"] #z75Wave{opacity:1!important;visibility:visible!important;display:block!important}
 #z86Version{position:fixed;right:10px;bottom:8px;z-index:9999;font:600 11px/1 Manrope,system-ui;color:rgba(255,255,255,.72);text-shadow:0 1px 8px #000;pointer-events:none;letter-spacing:.08em}
 </style>
-<div id="z86Version" aria-label="Version zoha133">zoha133</div>
+<div id="z86Version" aria-label="Version zoha134">zoha134</div>
 <script>window.__zoha109Test={version:"zoha109",cacheKill:true,swUnregister:true,pwaStart:"zoha109",visibleVersion:true,exactFullViewport:true,spinOnlyRingsOrbitAurora:true};</script>
 
 
@@ -9184,10 +9189,10 @@ body[data-z55-state="speaking"] #z55MicSlot button,body[data-z55-state="speaking
 <script>/* zoha109: preload exact themes so switch never shows old bg; chat scroll to latest fully */
 (function(){"use strict";
 ["/api/theme101-aurora","/api/theme101-rose","/api/theme101-solar"].forEach(function(u){var im=new Image();im.decoding="async";im.src=u;if(im.decode)im.decode().catch(function(){});});
-function scrollLatest(){var c=document.querySelector("#historySheet .chat");if(c)c.scrollTop=c.scrollHeight;}
+function scrollLatest(){var c=document.querySelector("#historySheet .chat");if(c&&!c.dataset.manualScroll)c.scrollTop=c.scrollHeight;}
 document.addEventListener("click",function(e){if(e.target.closest("#historyBtn")){setTimeout(scrollLatest,80);setTimeout(scrollLatest,320);}},true);
 var chat=document.getElementById("chat");
-if(chat){try{new MutationObserver(function(){if(document.body.classList.contains("zoha-chat-open"))setTimeout(scrollLatest,30);}).observe(chat,{childList:true});}catch(e){}}
+if(chat){try{new MutationObserver(function(){if(document.body.classList.contains("zoha-chat-open")&&!chat.dataset.manualScroll)setTimeout(scrollLatest,30);}).observe(chat,{childList:true});}catch(e){}}
 window.__zoha109Glossy={glossyNeatPremium:true,micNoDarkDisc:true,micNeverClipped:true,chatLatestClear:true,themesPreloaded:true};
 })();
 </script>
@@ -9310,7 +9315,7 @@ document.addEventListener("click",function(e){
   }},60);
 },true);
 var chat=document.getElementById("chat");
-if(chat){try{new MutationObserver(function(){if(document.body.classList.contains("zoha-chat-open"))setTimeout(scrollLatest,40);}).observe(chat,{childList:true});}catch(e){}}
+if(chat){try{new MutationObserver(function(){if(document.body.classList.contains("zoha-chat-open")&&!chat.dataset.manualScroll)setTimeout(scrollLatest,40);}).observe(chat,{childList:true});}catch(e){}}
 var team=document.getElementById("z67Team");
 if(team){try{new MutationObserver(guard).observe(team,{attributes:true,attributeFilter:["class"]});}catch(e){}}
 window.__zoha109Fix={micNoDiscNoGlowRing:true,singleWaveformPillOnly:true,waveformHiddenIdle:true,chatGridLatestClear:true,teamRunStickyClearDock:true,voiceOffClearsListening:true,minimumGlossyExact:true,personaPlexStyleCloudOnly:true,nocaIdeasOnly:true};
@@ -9364,12 +9369,12 @@ body.zoha-chat-open #historySheet .chat .msg:last-child{margin-bottom:18px!impor
 </style>
 <script>/* zoha109: chat latest scrollIntoView + TEAM board scroll */
 (function(){"use strict";
-function scrollLatest(){var c=document.querySelector("#historySheet .chat");if(!c)return;
+function scrollLatest(){var c=document.querySelector("#historySheet .chat");if(!c||c.dataset.manualScroll)return;
  function go(){var last=c.querySelector(".msg:last-child");if(last&&last.scrollIntoView)last.scrollIntoView({block:"end"});c.scrollTop=c.scrollHeight+80;}
  requestAnimationFrame(go);[60,200,500,900].forEach(function(d){setTimeout(go,d);});}
 document.addEventListener("click",function(e){if(e.target.closest("#historyBtn"))scrollLatest();},true);
 var chat=document.getElementById("chat");
-if(chat){try{new MutationObserver(function(){if(document.body.classList.contains("zoha-chat-open"))scrollLatest();}).observe(chat,{childList:true,subtree:true,characterData:true});}catch(e){}}
+if(chat){try{new MutationObserver(function(){if(document.body.classList.contains("zoha-chat-open")&&!chat.dataset.manualScroll)scrollLatest();}).observe(chat,{childList:true,subtree:true,characterData:true});}catch(e){}}
 window.__zoha109Fix={roseGoldMicUnclipped:true,dockClearStopWaveform:true,installHiddenVoiceStates:true,chatLatestFullyVisible:true,teamRunStaticBoardScrolls:true,teamProviderRetry502:true,reviewerFallbackHonest:true,correctAnimationsOnly:true};
 window.__zoha109Test={version:"zoha109",correctAnimationsOnly:true,zStableShine:true,slowRingsOrbit:true,voiceExpandGlowWaveform:true,subtlePetalsAuroraGold:true,excessRemoved:true,exactGlossy:true,personaPlexStyleCloudOnly:true,nocaIdeasOnly:true};
 })();
@@ -9862,7 +9867,7 @@ window.__zoha109Fix={composerReserveRow:true,latestFullAboveComposer:true,stopDo
 window.__zoha109Test={version:"zoha109",composerReserve:true,chatLatestVisible:true,stopMicCentre:true};
 })();
 </script>
-<style id="zoha133-controls">
+<style id="zoha134-controls">
 /* The D artwork has no baked-in microphone. Keep the real control readable at rest. */
 html body:not(.zoha-chat-open) #z55 .z55-controls {
   opacity:1!important; visibility:visible!important; pointer-events:auto!important;
@@ -9889,7 +9894,7 @@ html body[data-z55-state="speaking"] #z55 #z55MicSlot :is(#micBtn,#zohaMicBtn) {
   box-shadow:0 0 28px rgba(var(--z70-rgb,153,204,255),.55)!important;
 }
 </style>
-<style id="zoha133-chat">
+<style id="zoha134-chat">
 html body.zoha-chat-open #historySheet:not([hidden]) {
   top:auto!important; bottom:max(76px,env(safe-area-inset-bottom) + 68px)!important;
   left:14px!important; right:auto!important; width:min(450px,calc(100vw - 28px))!important;
@@ -9936,9 +9941,24 @@ html body.zoha-chat-open #z55 #z55MicSlot :is(#micBtn,#zohaMicBtn) { visibility:
   new MutationObserver(focusComposer).observe(panel,{attributes:true,attributeFilter:["hidden"]});
 })();
 </script>
-<style id="zoha133-voice-align">
+<style id="zoha134-voice-align">
 html body #z55 #z55MicSlot{display:grid!important;place-items:center!important}
 html body #z55 #z55MicSlot :is(#micBtn,#zohaMicBtn){margin:0!important}
 </style>
+<script id="zoha134-chat-scroll-fix">
+(function(){
+  var chat=document.getElementById("chat");
+  if(!chat) return;
+  function bottom(){ return (chat.scrollHeight-chat.scrollTop-chat.clientHeight)<56; }
+  function clearIfBottom(){ if(bottom()) chat.dataset.manualScroll=""; }
+  chat.addEventListener("wheel",function(){ if(!bottom()) chat.dataset.manualScroll="1"; },{passive:true});
+  chat.addEventListener("touchmove",function(){ if(!bottom()) chat.dataset.manualScroll="1"; },{passive:true});
+  chat.addEventListener("scroll",function(){ if(!bottom()) chat.dataset.manualScroll="1"; else clearIfBottom(); },{passive:true});
+  document.addEventListener("click",function(e){
+    if(e.target.closest&&e.target.closest("#historyBtn")) chat.dataset.manualScroll="";
+  },true);
+  window.__zohaChatScrollFix={manualScrollPreserved:true,autoScrollOnlyWhenAtBottom:true};
+})();
+</script>
 </body>
 </html>
